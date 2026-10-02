@@ -7,8 +7,13 @@
 -- 1. Enable Required Extensions
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pg_trgm";
+CREATE EXTENSION IF NOT EXISTS "vector";
 
 -- 2. Drop existing tables if re-initializing (Order matters for Foreign Keys)
+DROP TABLE IF EXISTS agent_traces CASCADE;
+DROP TABLE IF EXISTS user_trip_memories CASCADE;
+DROP TABLE IF EXISTS user_preferences CASCADE;
+DROP TABLE IF EXISTS railway_policy_vectors CASCADE;
 DROP TABLE IF EXISTS message_feedback CASCADE;
 DROP TABLE IF EXISTS search_history CASCADE;
 DROP TABLE IF EXISTS mock_bookings CASCADE;
@@ -191,6 +196,70 @@ CREATE TABLE message_feedback (
     comment TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+-- ====================================================================
+-- TABLE: railway_policy_vectors (Integrated Free RAG Vector Store)
+-- ====================================================================
+CREATE TABLE railway_policy_vectors (
+    id BIGSERIAL PRIMARY KEY,
+    doc_category VARCHAR(64) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    chunk_text TEXT NOT NULL,
+    embedding vector(384),
+    source_circular VARCHAR(255),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_policy_vectors_hnsw ON railway_policy_vectors USING hnsw (embedding vector_cosine_ops);
+
+-- ====================================================================
+-- TABLE: user_preferences (Episodic Profile Memory)
+-- ====================================================================
+CREATE TABLE user_preferences (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    preferred_language VARCHAR(10) DEFAULT 'en',
+    preferred_class VARCHAR(5) DEFAULT '3A',
+    berth_preference VARCHAR(10) DEFAULT 'LB',
+    has_senior_citizen BOOLEAN DEFAULT FALSE,
+    saved_passengers JSONB DEFAULT '[]'::jsonb,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ====================================================================
+-- TABLE: user_trip_memories (Long-Term Semantic Recall Memory)
+-- ====================================================================
+CREATE TABLE user_trip_memories (
+    id BIGSERIAL PRIMARY KEY,
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    train_number VARCHAR(10) NOT NULL,
+    train_name VARCHAR(150),
+    source_code VARCHAR(10),
+    dest_code VARCHAR(10),
+    travel_class VARCHAR(5),
+    trip_summary TEXT NOT NULL,
+    summary_vector vector(384),
+    booked_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_user_trip_vector ON user_trip_memories USING hnsw (summary_vector vector_cosine_ops);
+
+-- ====================================================================
+-- TABLE: agent_traces (Execution & Reasoning Audit Trail)
+-- ====================================================================
+CREATE TABLE agent_traces (
+    id BIGSERIAL PRIMARY KEY,
+    session_id VARCHAR(64) NOT NULL,
+    user_query TEXT NOT NULL,
+    slm_raw_output TEXT NOT NULL,
+    intent_detected VARCHAR(64),
+    tools_planned JSONB NOT NULL,
+    tools_executed JSONB NOT NULL,
+    intermediate_memory JSONB,
+    execution_time_ms INTEGER,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_agent_traces_session ON agent_traces(session_id);
 
 -- ====================================================================
 -- TRIGGER: update_timestamp for users

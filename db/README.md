@@ -1,356 +1,193 @@
-# 🗄️ IRCTC-Query Database Architecture & Setup Guide
+# 🗄️ IRCTC-Query — Complete Agentic Memory & Caching Architecture
+## 100% Free Cloud Infrastructure: Supabase (PostgreSQL 16 + pgvector) + Upstash (Serverless Redis)
 
-This document specifies the complete database architecture for the **IRCTC-Query** system:
-1. **Relational Database**: PostgreSQL 16 (Sessions, Messages, Users, Search History, Mock Bookings, Stations, Trains)
-2. **In-Memory Cache & Session Store**: Redis 7.2 (Real-time token caching, RailRadar API response caching, rate limiting)
-3. **Vector Database**: Qdrant (Semantic search & RAG over railway policy documents, Tatkal rules, cancellation FAQs)
-
----
-
-## 🏗️ High-Level Storage Architecture
-
-```
-                               ┌────────────────────────────────┐
-                               │       FastAPI Application      │
-                               └───────┬──────────┬───────────┬─┘
-                                       │          │           │
-                     Read/Write Models │          │ Realtime  │ Dense Embeddings
-                                       │          │ Cache     │ (Cosine Distance)
-                                       ▼          ▼           ▼
-                      ┌──────────────────┐  ┌───────────┐  ┌───────────────┐
-                      │  PostgreSQL 16   │  │ Redis 7.2 │  │    Qdrant     │
-                      │ Relational Store │  │ Session & │  │ Vector Search │
-                      │  (ACID Engine)   │  │ API Cache │  │ (RAG Policies)│
-                      └──────────────────┘  └───────────┘  └───────────────┘
-```
+> **FOR THE DATA & BACKEND ARCHITECTS:**
+> **How to build a true Autonomous Agent over a Small Language Model (SLM) without hallucination or memory loss.**
+> This document details the 4-tier Agentic Memory system and 2-tier intelligent caching engine, running 100% in the cloud at **$0 cost**.
 
 ---
 
-## 🚀 Quick Start with Docker Compose
+## 🧠 The 4-Tier Agentic Memory System
 
-To start the entire database infrastructure with a single command:
+A domain-specific SLM becomes a true **Agent** when it has structured memory. Our architecture divides memory into 4 operational tiers:
 
-```bash
-cd db
-docker compose up -d
 ```
-
-Verify that all services are healthy:
-```bash
-docker compose ps
-```
-
-| Service | Port | Default Credentials | Purpose |
-|---|---|---|---|
-| **PostgreSQL** | `5432` | User: `irctc_user`, Pass: `irctc_password`, DB: `irctc_query_db` | Relational Core |
-| **Redis** | `6379` | No password (dev), DB: `0` | Caching & Sessions |
-| **Qdrant** | `6333` | REST: `6333`, gRPC: `6334` | Vector Database |
-| **Adminer (Optional)** | `8080` | Web UI for PostgreSQL | DB Inspection |
-
----
-
-## 📊 Relational Database Schema (PostgreSQL)
-
-### Entity Relationship Diagram (ERD)
-
-```mermaid
-erDiagram
-    USERS ||--o{ CONVERSATION_SESSIONS : owns
-    CONVERSATION_SESSIONS ||--|{ CONVERSATION_MESSAGES : contains
-    CONVERSATION_SESSIONS ||--o{ SEARCH_HISTORY : records
-    CONVERSATION_SESSIONS ||--o{ MOCK_BOOKINGS : creates
-    TRAINS ||--o{ TRAIN_SCHEDULES : has
-    STATIONS ||--o{ TRAIN_SCHEDULES : visits
-    CONVERSATION_MESSAGES ||--o{ MESSAGE_FEEDBACK : receives
-
-    USERS {
-        uuid id PK
-        string email UK
-        string phone
-        string preferred_language
-        timestamp created_at
-    }
-
-    CONVERSATION_SESSIONS {
-        string session_id PK
-        uuid user_id FK
-        string language
-        string device_info
-        timestamp created_at
-        timestamp last_active_at
-    }
-
-    CONVERSATION_MESSAGES {
-        bigserial id PK
-        string session_id FK
-        string role
-        text content
-        string intent
-        jsonb entities
-        string tool_called
-        jsonb tool_input
-        jsonb tool_output
-        int latency_ms
-        timestamp created_at
-    }
-
-    MOCK_BOOKINGS {
-        string booking_id PK
-        string session_id FK
-        string train_number
-        string source_code
-        string destination_code
-        date journey_date
-        string travel_class
-        int passengers
-        string mock_pnr UK
-        string status
-        boolean is_mock
-        timestamp created_at
-    }
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                                 4-TIER AGENTIC MEMORY                                 │
+├────────────────────┬──────────────┬──────────────┬─────────────────────────────────────┤
+│ Memory Tier        │ Storage      │ Life / TTL   │ What It Stores                      │
+├────────────────────┼──────────────┼──────────────┼─────────────────────────────────────┤
+│ 1. Working Memory  │ Redis In-Mem │ Single Turn  │ • Agent thought scratchpad          │
+│    (Scratchpad)    │ (Upstash)    │ (~10-30 sec) │ • Multi-step tool execution queue   │
+│                    │              │              │ • Intermediate API JSON outputs     │
+├────────────────────┼──────────────┼──────────────┼─────────────────────────────────────┤
+│ 2. Session Slot    │ Redis Hash   │ 30 Minutes   │ • Active Journey State Machine      │
+│    Memory (State)  │ (Upstash)    │ (Sliding)    │ • Resolved slots: {src, dst, date}  │
+│                    │              │              │ • Last 6 conversation turns         │
+├────────────────────┼──────────────┼──────────────┼─────────────────────────────────────┤
+│ 3. Semantic Memory │ Supabase     │ Permanent    │ • Past conversation summaries       │
+│    (Recall)        │ pgvector     │              │ • Vector search over past user trips│
+│                    │              │              │ • "Book same train as last time"    │
+├────────────────────┼──────────────┼──────────────┼─────────────────────────────────────┤
+│ 4. Episodic Memory │ Supabase     │ Permanent    │ • User profile & preferences        │
+│    (Profile)       │ PostgreSQL   │              │ • Senior citizen / lower berth tag  │
+│                    │              │              │ • Co-passengers & favorite routes   │
+└────────────────────┴──────────────┴──────────────┴─────────────────────────────────────┘
 ```
 
 ---
 
-## 🗃️ Complete Table Specifications
+## ⚡ 1. Tier 1 & Tier 2: Realtime Agent Memory in Upstash Redis
 
-### 1. `users`
-Optional registered users or anonymous identity linkage.
+### A. Active Journey State Machine (`session:{id}:state`)
+When an agent converses across multiple turns, it must maintain a **Slot State Machine** in Redis so the user doesn't have to repeat themselves:
+
+```redis
+# Redis Hash: session:sess_9823a:state
+HSET session:sess_9823a:state \
+    current_intent "SEARCH_TRAIN" \
+    source_code "MMCT" \
+    source_name "Mumbai Central" \
+    dest_code "NDLS" \
+    dest_name "New Delhi" \
+    travel_date "2026-10-15" \
+    travel_class "3A" \
+    selected_train "12951" \
+    booking_step "CONFIRM_PASSENGERS" \
+    language "hi"
+
+# Automatically expires after 30 minutes of inactivity
+EXPIRE session:sess_9823a:state 1800
+```
+
+### B. Sliding Window Dialogue Buffer (`session:{id}:history`)
+Keeps the last 6 turns formatted in ChatML tokens for feeding into the SLM prompt:
+```redis
+# Push latest turn and keep only last 6 turns (LPUSH + LTRIM)
+LPUSH session:sess_9823a:history '{"role":"user","content":"कल की 3A की ट्रेन बताओ"}'
+LPUSH session:sess_9823a:history '{"role":"assistant","content":"मुंबई से दिल्ली के लिए तेजस राजधानी (12951) में 3A उपलब्ध है।"}'
+LTRIM session:sess_9823a:history 0 5
+EXPIRE session:sess_9823a:history 1800
+```
+
+---
+
+## 🔍 2. Tier 3 & Tier 4: Long-Term Memory in Supabase (Postgres + pgvector)
+
+### A. Semantic Memory for Past Trip Recall (`user_trip_memories`)
+When a user returns weeks later and asks: *"Last time jo train li thi wahi book karo"* (*"Book the same train I took last time"*), the SLM cannot recall this from Redis because the session has expired.
+
+**The Solution:** Past booked trips and preferences are embedded into Supabase `pgvector`:
+
 ```sql
-CREATE TABLE users (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    email VARCHAR(255) UNIQUE,
-    phone VARCHAR(20),
-    preferred_language VARCHAR(10) DEFAULT 'en',  -- en, hi, mr, bn, te, ta
-    is_active BOOLEAN DEFAULT TRUE,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE user_trip_memories (
+    id BIGSERIAL PRIMARY KEY,
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    train_number VARCHAR(10) NOT NULL,
+    train_name VARCHAR(150),
+    source_code VARCHAR(10),
+    dest_code VARCHAR(10),
+    travel_class VARCHAR(5),
+    trip_summary TEXT NOT NULL,                  -- "Traveled from Mumbai to Delhi on 12951 Rajdhani in 3A"
+    summary_vector vector(384),                  -- Embedded via all-MiniLM-L6-v2
+    booked_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_user_trip_vector ON user_trip_memories USING hnsw (summary_vector vector_cosine_ops);
+```
+
+When the user mentions "last time train", the agent embeds the query and runs:
+```sql
+SELECT train_number, train_name, source_code, dest_code, travel_class 
+FROM user_trip_memories 
+WHERE user_id = $1 
+ORDER BY summary_vector <=> $2::vector 
+LIMIT 1;
+```
+The agent instantly recalls: *"You took the 12951 Tejas Rajdhani from Mumbai Central to New Delhi. Shall I search for the same train?"*
+
+---
+
+### B. Episodic User Preferences (`user_preferences`)
+Stores explicit passenger preferences:
+```sql
+CREATE TABLE user_preferences (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    preferred_language VARCHAR(10) DEFAULT 'hi',
+    preferred_class VARCHAR(5) DEFAULT '3A',     -- 1A, 2A, 3A, SL
+    berth_preference VARCHAR(10) DEFAULT 'LB',   -- LB (Lower Berth), SL (Side Lower)
+    has_senior_citizen BOOLEAN DEFAULT FALSE,
+    saved_passengers JSONB DEFAULT '[]'::jsonb,  -- [{name: "Aarav", age: 34, gender: "M"}]
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
-### 2. `conversation_sessions`
-Tracks active and historical user sessions.
-```sql
-CREATE TABLE conversation_sessions (
-    session_id VARCHAR(64) PRIMARY KEY,
-    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
-    language VARCHAR(10) DEFAULT 'en',
-    client_ip VARCHAR(45),
-    user_agent TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    last_active_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
+---
 
-CREATE INDEX idx_sessions_user_id ON conversation_sessions(user_id);
-CREATE INDEX idx_sessions_last_active ON conversation_sessions(last_active_at DESC);
+## ⚡ 3. The 2-Tier Intelligent Caching Engine
+
+To avoid exhausting the free RailRadar API quota and to achieve **sub-15ms response times**, we use a two-tier caching strategy in Upstash Redis:
+
+```
+  [User Query]
+       │
+       ▼
+  ┌────────────────────────────────────────────────────────┐
+  │ TIER 1: SEMANTIC QUERY CACHE                           │
+  │ • Has someone asked this exact semantic question?      │
+  │ • e.g. "tatkal cancellation rules for 3a"              │
+  │   → Hit: Returns cached verified policy instantly!     │
+  └────────────────────────┬───────────────────────────────┘
+                           │ (Cache Miss)
+                           ▼
+  ┌────────────────────────────────────────────────────────┐
+  │ TIER 2: ATOMIC TOOL RESULT CACHE                       │
+  │ • Prevents duplicate external API calls                │
+  │ • cache:train:live:{no}:{date}  (TTL: 60 seconds)      │
+  │ • cache:train:schedule:{no}     (TTL: 24 hours)        │
+  │ • cache:search:{src}:{dst}      (TTL: 10 minutes)      │
+  │ • cache:station:live:{code}     (TTL: 3 minutes)       │
+  └────────────────────────────────────────────────────────┘
 ```
 
-### 3. `conversation_messages`
-Stores all multi-turn dialogue between users and the AI assistant.
+### Exact Cache Keys, TTLs & Eviction Policies
+
+| Key Format | Storage Engine | TTL | Data Type | Why This Exact TTL? |
+|---|---|---|---|---|
+| `cache:live:{train_no}:{date}` | Upstash Redis | **60 sec** | JSON | Live train GPS updates every 1–2 mins from NTES. |
+| `cache:sched:{train_no}` | Upstash Redis | **24 hours** | JSON | Railway timetables rarely change mid-day. |
+| `cache:search:{src}:{dst}:{date}` | Upstash Redis | **10 mins** | JSON | Available trains between cities remain static. |
+| `cache:station:board:{code}` | Upstash Redis | **3 mins** | JSON | Platform arrivals/departures shift dynamically. |
+| `cache:policy:{hash}` | Upstash Redis | **7 days** | JSON | Official IRCTC policy rules stay constant. |
+| `ratelimit:{ip}` | Upstash Redis | **60 sec** | Integer | Sliding window limit: 60 req/min per IP. |
+
+---
+
+## 🕵️ 4. Agent Traceability & Audit Logs (`agent_traces`)
+
+Every decision made by the agentic SLM is logged to Supabase for debugging and project viva inspection:
+
 ```sql
-CREATE TABLE conversation_messages (
+CREATE TABLE agent_traces (
     id BIGSERIAL PRIMARY KEY,
-    session_id VARCHAR(64) NOT NULL REFERENCES conversation_sessions(session_id) ON DELETE CASCADE,
-    role VARCHAR(20) NOT NULL CHECK (role IN ('system', 'user', 'assistant', 'tool')),
-    content TEXT NOT NULL,
-    intent VARCHAR(64),                        -- e.g. SEARCH_TRAINS, PNR_STATUS
-    entities JSONB DEFAULT '{}'::jsonb,        -- extracted slots: {source, destination, date}
-    tool_called VARCHAR(64),                   -- e.g. search_trains, get_running_status
-    tool_input JSONB,                          -- parameters sent to API
-    tool_output JSONB,                         -- response from RailRadar / internal DB
-    latency_ms INTEGER,                        -- generation latency in milliseconds
+    session_id VARCHAR(64) NOT NULL,
+    user_query TEXT NOT NULL,
+    slm_raw_output TEXT NOT NULL,                -- Exact tokens generated by model
+    intent_detected VARCHAR(64),
+    tools_planned JSONB NOT NULL,                -- ["search_trains", "get_running_status"]
+    tools_executed JSONB NOT NULL,               -- Actual arguments and execution status
+    intermediate_memory JSONB,                  -- State of scratchpad during step
+    execution_time_ms INTEGER,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX idx_messages_session_id ON conversation_messages(session_id);
-CREATE INDEX idx_messages_intent ON conversation_messages(intent);
-CREATE INDEX idx_messages_created_at ON conversation_messages(created_at DESC);
-```
-
-### 4. `mock_bookings`
-Stores simulated bookings generated by user demo flows (with disclaimer).
-```sql
-CREATE TABLE mock_bookings (
-    booking_id VARCHAR(32) PRIMARY KEY,
-    session_id VARCHAR(64) REFERENCES conversation_sessions(session_id) ON DELETE CASCADE,
-    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
-    train_number VARCHAR(10) NOT NULL,
-    train_name VARCHAR(150),
-    source_code VARCHAR(10) NOT NULL,
-    destination_code VARCHAR(10) NOT NULL,
-    journey_date DATE NOT NULL,
-    travel_class VARCHAR(5) NOT NULL,          -- 1A, 2A, 3A, SL, CC, 2S
-    quota VARCHAR(10) DEFAULT 'GN',            -- GN, TQ, PT, LD
-    passengers INTEGER NOT NULL CHECK (passengers BETWEEN 1 AND 6),
-    passenger_details JSONB NOT NULL DEFAULT '[]'::jsonb,
-    mock_pnr VARCHAR(12) NOT NULL UNIQUE,
-    status VARCHAR(20) DEFAULT 'CONFIRMED',    -- CONFIRMED, CANCELLED
-    fare_paid NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
-    is_mock BOOLEAN DEFAULT TRUE,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_mock_bookings_pnr ON mock_bookings(mock_pnr);
-CREATE INDEX idx_mock_bookings_session ON mock_bookings(session_id);
-```
-
-### 5. `stations`
-Master station lookup table with multilingual names and geolocation.
-```sql
-CREATE TABLE stations (
-    code VARCHAR(10) PRIMARY KEY,              -- MMCT, NDLS, HWH
-    name_en VARCHAR(150) NOT NULL,
-    name_hi VARCHAR(150),
-    name_mr VARCHAR(150),
-    name_bn VARCHAR(150),
-    name_te VARCHAR(150),
-    name_ta VARCHAR(150),
-    city VARCHAR(100),
-    state VARCHAR(100),
-    zone VARCHAR(10),                          -- CR, WR, NR, ER, SR, SCR
-    latitude NUMERIC(9, 6),
-    longitude NUMERIC(9, 6),
-    is_major BOOLEAN DEFAULT FALSE,
-    aliases TEXT[] DEFAULT ARRAY[]::TEXT[],
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_stations_name_en ON stations(name_en);
-CREATE INDEX idx_stations_city ON stations(city);
-CREATE INDEX idx_stations_is_major ON stations(is_major) WHERE is_major = TRUE;
-```
-
-### 6. `trains`
-Master trains repository.
-```sql
-CREATE TABLE trains (
-    number VARCHAR(10) PRIMARY KEY,            -- 12951, 12301
-    name VARCHAR(150) NOT NULL,
-    type VARCHAR(50),                          -- Rajdhani, Shatabdi, Superfast, Mail/Express
-    source_code VARCHAR(10) REFERENCES stations(code),
-    destination_code VARCHAR(10) REFERENCES stations(code),
-    departure_time TIME NOT NULL,
-    arrival_time TIME NOT NULL,
-    duration_minutes INTEGER,
-    distance_km NUMERIC(7, 2),
-    running_days BOOLEAN[] DEFAULT '{true,true,true,true,true,true,true}', -- Sun..Sat
-    classes_available VARCHAR(5)[] DEFAULT ARRAY['SL','3A','2A','1A']::VARCHAR(5)[],
-    is_active BOOLEAN DEFAULT TRUE
-);
-
-CREATE INDEX idx_trains_src_dst ON trains(source_code, destination_code);
-CREATE INDEX idx_trains_name ON trains(name);
-```
-
-### 7. `search_history`
-Aggregates search queries for autocomplete and analytics.
-```sql
-CREATE TABLE search_history (
-    id BIGSERIAL PRIMARY KEY,
-    session_id VARCHAR(64) REFERENCES conversation_sessions(session_id) ON DELETE SET NULL,
-    source_station VARCHAR(10) NOT NULL,
-    destination_station VARCHAR(10) NOT NULL,
-    journey_date DATE,
-    travel_class VARCHAR(5),
-    language VARCHAR(10) DEFAULT 'en',
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_search_history_pair ON search_history(source_station, destination_station);
-CREATE INDEX idx_search_history_date ON search_history(created_at DESC);
-```
-
-### 8. `message_feedback`
-User feedback for evaluating model accuracy in production.
-```sql
-CREATE TABLE message_feedback (
-    id BIGSERIAL PRIMARY KEY,
-    message_id BIGINT REFERENCES conversation_messages(id) ON DELETE CASCADE,
-    rating INTEGER CHECK (rating IN (1, -1)),   -- 1 = thumbs up, -1 = thumbs down
-    category VARCHAR(50),                      -- incorrect_tool, wrong_language, hallucination
-    comment TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
+CREATE INDEX idx_agent_traces_session ON agent_traces(session_id);
 ```
 
 ---
 
-## ⚡ Redis Key-Value & Caching Strategy
+## 🔒 5. Resource Limits & Cost: 100% Free Forever
 
-Redis is used to prevent redundant calls to the external RailRadar API and ensure sub-10ms response times for common queries.
-
-| Key Pattern | Data Type | TTL | Purpose |
-|---|---|---|---|
-| `session:{session_id}:meta` | Hash | 30 mins | Stores active session language, state, last query |
-| `session:{session_id}:context` | List (JSON) | 30 mins | Rolling last 5 turns of conversation for SLM context |
-| `cache:train:schedule:{number}` | String (JSON) | 24 hours | Train schedule & route stations |
-| `cache:train:live:{number}:{date}` | String (JSON) | 60 seconds | Live running location and delay |
-| `cache:search:{src}:{dst}:{date}` | String (JSON) | 10 minutes | Train search results between station pair |
-| `cache:fare:{number}:{src}:{dst}:{class}` | String (JSON) | 12 hours | Calculated fare |
-| `ratelimit:{client_ip}` | Int | 60 seconds | Sliding window rate limiting (e.g. max 60 req/min) |
-
----
-
-## 🔍 Qdrant Vector DB Collection Schema
-
-Qdrant stores embedded chunks of Indian Railways policy manuals, Tatkal reservation rules, cancellation fees, and refund instructions.
-
-### Collection Configuration
-```json
-{
-  "collection_name": "irctc_policy_docs",
-  "vectors": {
-    "size": 384,
-    "distance": "Cosine"
-  },
-  "optimizers_config": {
-    "default_segment_number": 2
-  }
-}
-```
-
-### Vector Payload Schema
-```json
-{
-  "id": "uuid-v4",
-  "vector": [0.0124, -0.0452, "... 384 dimensions from all-MiniLM-L6-v2 ..."],
-  "payload": {
-    "doc_id": "tatkal_rules_2026",
-    "category": "TATKAL_RESERVATION",
-    "title": "Tatkal Scheme Rules and Timings",
-    "chunk_index": 2,
-    "content": "Tatkal booking opens at 10:00 AM for AC classes and 11:00 AM for Non-AC classes on the previous day of journey from train originating station.",
-    "language": "en",
-    "source_url": "https://www.irctc.co.in/eticketing/tatkalRules.jsf",
-    "last_updated": "2026-01-15"
-  }
-}
-```
-
----
-
-## 🛠️ Maintenance & Migration Commands
-
-### Running Alembic Migrations
-```bash
-# In backend directory
-alembic init alembic
-alembic revision --autogenerate -m "Initial schema"
-alembic upgrade head
-```
-
-### Direct Database Seeding
-```bash
-# Seed master stations and trains
-psql -h localhost -U irctc_user -d irctc_query_db -f db/schema.sql
-psql -h localhost -U irctc_user -d irctc_query_db -f db/seed_data.sql
-```
-
-### Database Backup & Restore
-```bash
-# Backup
-docker exec -t irctc-postgres pg_dump -U irctc_user irctc_query_db > db/backup_$(date +%Y%m%d).sql
-
-# Restore
-cat db/backup_20261002.sql | docker exec -i irctc-postgres psql -U irctc_user -d irctc_query_db
-```
+* **Upstash Redis:** 10,000 commands/day allows ~1,500 full multi-turn agent turns every day.
+* **Supabase PostgreSQL & pgvector:** 500 MB is enough to store 250,000 user memory records and 50,000 agent execution traces.
+* **Cost:** **$0.00 / month forever** (No credit cards needed).
