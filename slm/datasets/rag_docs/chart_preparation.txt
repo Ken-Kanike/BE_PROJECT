@@ -1,0 +1,40 @@
+CHART PREPARATION AND BOARDING PROCESS — INDIAN RAILWAYS
+
+WHAT IS CHART?
+The chart is the final passenger list for each coach of a train. It lists all confirmed passengers with their coach and berth numbers.
+
+WHEN IS CHART PREPARED?
+- Normally: 4 hours before train departure
+- Some trains (especially originating early morning): night before
+- Remote trains: up to 8 hours before departure
+
+WHAT HAPPENS WHEN CHART IS PREPARED:
+1. All waitlisted tickets are evaluated for confirmation based on cancellations received.
+2. Confirmed WL tickets get coach and berth assigned.
+3. Remaining WL tickets are automatically cancelled → auto-refund initiated.
+4. The physical chart is attached to each coach.
+5. No new bookings or cancellations possible after chart except via TTE.
+
+CURRENT STATUS vs BOOKING STATUS:
+- Booking status: Status at time of booking (e.g., WL 45)
+- Current status: Status after chart preparation (e.g., CNF/B2/32 or STILL WL)
+
+BOARDING THE TRAIN:
+- Arrive at station at least 30 minutes before departure.
+- Check chart on the coach or on IRCTC app for your coach/berth number.
+- Charts are pasted at coach entry doors.
+- Show e-ticket (mobile) or printed ticket to TTE.
+
+TRAVELING ON WL/RAC TICKETS AFTER CHART:
+- If your ticket is RAC after chart preparation: You MAY board the train. The TTE will arrange accommodation.
+- If your ticket is WL after chart preparation: Do NOT board the train. Get a refund.
+- Waitlisted passengers who board are considered ticketless and may be fined.
+
+TTE (Travelling Ticket Examiner):
+- TTE verifies tickets on the train.
+- Can accommodate RAC/WL passengers if berths are available due to no-shows.
+- Fine for ticketless travel: Minimum ₹250 or fare + penalty.
+
+SPOT BOOKING AFTER CHART:
+- Any berths/seats that remained empty after chart can be spot-booked at the station PRS counter.
+- These are sold at normal fare.

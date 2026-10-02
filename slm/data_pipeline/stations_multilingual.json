@@ -1,0 +1,302 @@
+{
+  "MMCT": {
+    "code": "MMCT",
+    "en": "Mumbai Central",
+    "hi": "मुंबई सेंट्रल",
+    "mr": "मुंबई सेंट्रल",
+    "bn": "মুম্বই সেন্ট্রাল",
+    "te": "ముంబై సెంట్రల్",
+    "ta": "மும்பை சென்ட்ரல்",
+    "aliases": ["bct", "mumbai", "bombay central", "mumbai central", "बॉम्बे"]
+  },
+  "CSMT": {
+    "code": "CSMT",
+    "en": "Chhatrapati Shivaji Maharaj Terminus",
+    "hi": "छत्रपति शिवाजी महाराज टर्मिनस",
+    "mr": "छत्रपती शिवाजी महाराज टर्मिनस",
+    "bn": "ছত্রপতি শিবাজী মহারাজ টার্মিনাস",
+    "te": "ఛత్రపతి శివాజీ మహారాజ్ టెర్మినస్",
+    "ta": "சத்ரபதி சிவாஜி மகாராஜ் முனையம்",
+    "aliases": ["vt", "victoria terminus", "cstm", "csmt", "mumbai vt", "मुंबई व्हीटी"]
+  },
+  "NDLS": {
+    "code": "NDLS",
+    "en": "New Delhi",
+    "hi": "नई दिल्ली",
+    "mr": "नवी दिल्ली",
+    "bn": "নতুন দিল্লি",
+    "te": "న్యూఢిల్లీ",
+    "ta": "புது தில்லி",
+    "aliases": ["delhi", "new delhi", "dilli", "नई दिल्ली", "दिल्ली"]
+  },
+  "DLI": {
+    "code": "DLI",
+    "en": "Old Delhi Junction",
+    "hi": "पुरानी दिल्ली",
+    "mr": "जुनी दिल्ली",
+    "bn": "পুরোনো দিল্লি",
+    "te": "పాత ఢిల్లీ",
+    "ta": "பழைய தில்லி",
+    "aliases": ["old delhi", "delhi junction", "purani dilli"]
+  },
+  "HWH": {
+    "code": "HWH",
+    "en": "Howrah Junction",
+    "hi": "हावड़ा जंक्शन",
+    "mr": "हावडा जंक्शन",
+    "bn": "হাওড়া জংশন",
+    "te": "హౌరా జంక్షన్",
+    "ta": "ஹவுரா சந்திப்பு",
+    "aliases": ["howrah", "kolkata", "calcutta", "हावड़ा", "হাওড়া"]
+  },
+  "SDAH": {
+    "code": "SDAH",
+    "en": "Sealdah",
+    "hi": "सियालदह",
+    "mr": "सियालदह",
+    "bn": "শিয়ালদহ",
+    "te": "సియాల్దా",
+    "ta": "சீயால்டா",
+    "aliases": ["sealdah", "kolkata sealdah", "শিয়ালদা"]
+  },
+  "MAS": {
+    "code": "MAS",
+    "en": "Chennai Central",
+    "hi": "चेन्नई सेंट्रल",
+    "mr": "चेन्नई सेंट्रल",
+    "bn": "চেন্নাই সেন্ট্রাল",
+    "te": "చెన్నై సెంట్రల్",
+    "ta": "சென்னை சென்ட்ரல்",
+    "aliases": ["chennai", "madras", "madras central", "சென்னை"]
+  },
+  "MS": {
+    "code": "MS",
+    "en": "Chennai Egmore",
+    "hi": "चेन्नई एग्मोर",
+    "mr": "चेन्नई एग्मोर",
+    "bn": "চেন্নাই এগমোর",
+    "te": "చెన్నై ఎగ్మోర్",
+    "ta": "சென்னை எழும்பூர்",
+    "aliases": ["egmore", "chennai egmore", "எழும்பூர்"]
+  },
+  "SBC": {
+    "code": "SBC",
+    "en": "KSR Bengaluru City",
+    "hi": "केएसआर बेंगलुरु",
+    "mr": "केएसआर बंगळुरू",
+    "bn": "কেএসআর বেঙ্গালুরু",
+    "te": "బెంగళూరు సిటీ",
+    "ta": "பெங்களூரு நகரம்",
+    "aliases": ["bangalore", "bengaluru", "bangalore city", "sbc", "బెంగళూరు"]
+  },
+  "YPR": {
+    "code": "YPR",
+    "en": "Yesvantpur Junction",
+    "hi": "यशवंतपुर जंक्शन",
+    "mr": "यशवंतपूर जंक्शन",
+    "bn": "যশবন্তপুর",
+    "te": "యశ్వంతపూర్",
+    "ta": "யஷ்வந்த்பூர்",
+    "aliases": ["yeshwantpur", "yesvantpur", "bangalore yeshwantpur"]
+  },
+  "HYB": {
+    "code": "HYB",
+    "en": "Hyderabad Deccan",
+    "hi": "हैदराबाद डेक्कन",
+    "mr": "हैदराबाद डेक्कन",
+    "bn": "হায়দরাবাদ ডেকান",
+    "te": "హైదరాబాద్ డెక్కన్",
+    "ta": "ஹைதராபாத் டெக்கான்",
+    "aliases": ["hyderabad", "nampally", "హైదరాబాద్"]
+  },
+  "SC": {
+    "code": "SC",
+    "en": "Secunderabad Junction",
+    "hi": "सिकंदराबाद जंक्शन",
+    "mr": "सिकंदराबाद जंक्शन",
+    "bn": "সেকেন্দ্রাবাদ",
+    "te": "సికింద్రాబాద్ జంక్షన్",
+    "ta": "செகந்திராபாத்",
+    "aliases": ["secunderabad", "secunderabad jn", "సికింద్రాబాద్"]
+  },
+  "PUNE": {
+    "code": "PUNE",
+    "en": "Pune Junction",
+    "hi": "पुणे जंक्शन",
+    "mr": "पुणे जंक्शन",
+    "bn": "পুনে জংশন",
+    "te": "పుణే జంక్షన్",
+    "ta": "புனே சந்திப்பு",
+    "aliases": ["pune", "poona", "पुणे"]
+  },
+  "ADI": {
+    "code": "ADI",
+    "en": "Ahmedabad Junction",
+    "hi": "अहमदाबाद जंक्शन",
+    "mr": "अहमदाबाद जंक्शन",
+    "bn": "আহমেদাবাদ জংশন",
+    "te": "అహ్మదాబాద్ జంక్షన్",
+    "ta": "அகமதாபாத் சந்திப்பு",
+    "aliases": ["ahmedabad", "kalupur", "amdavad", "अहमदाबाद"]
+  },
+  "BPL": {
+    "code": "BPL",
+    "en": "Bhopal Junction",
+    "hi": "भोपाल जंक्शन",
+    "mr": "भोपाळ जंक्शन",
+    "bn": "ভোপাল জংশন",
+    "te": "భోపాల్ జంక్షన్",
+    "ta": "போபால் சந்திப்பு",
+    "aliases": ["bhopal", "bhopal jn", "भोपाल"]
+  },
+  "RKMP": {
+    "code": "RKMP",
+    "en": "Rani Kamalapati",
+    "hi": "रानी कमलापति",
+    "mr": "राणी कमलापती",
+    "bn": "রানী কমলাপতি",
+    "te": "రాణి కమలాపతి",
+    "ta": "ராணி கமலாபதி",
+    "aliases": ["habibganj", "rani kamlapati", "hbk", "हबीबगंज"]
+  },
+  "PNBE": {
+    "code": "PNBE",
+    "en": "Patna Junction",
+    "hi": "पटना जंक्शन",
+    "mr": "पाटणा जंक्शन",
+    "bn": "পাটনা জংশন",
+    "te": "పాట్నా జంక్షన్",
+    "ta": "பாட்னா சந்திப்பு",
+    "aliases": ["patna", "patna jn", "पटना"]
+  },
+  "LKO": {
+    "code": "LKO",
+    "en": "Lucknow Charbagh",
+    "hi": "लखनऊ चारबाग",
+    "mr": "लखनौ चारबाग",
+    "bn": "লখনউ চারবাগ",
+    "te": "లక్నో చార్‌బాగ్",
+    "ta": "லக்னோ சார்பாக்",
+    "aliases": ["lucknow", "charbagh", "लखनऊ"]
+  },
+  "JP": {
+    "code": "JP",
+    "en": "Jaipur Junction",
+    "hi": "जयपुर जंक्शन",
+    "mr": "जयपूर जंक्शन",
+    "bn": "জয়পুর জংশন",
+    "te": "జైపూర్ జంక్షన్",
+    "ta": "ஜெய்ப்பூர் சந்திப்பு",
+    "aliases": ["jaipur", "pink city", "जयपुर"]
+  },
+  "CNB": {
+    "code": "CNB",
+    "en": "Kanpur Central",
+    "hi": "कानपुर सेंट्रल",
+    "mr": "कानपूर सेंट्रल",
+    "bn": "কানপুর সেন্ট্রাল",
+    "te": "కాన్పూర్ సెంట్రల్",
+    "ta": "கான்பூர் சென்ட்ரல்",
+    "aliases": ["kanpur", "cawnpore", "कानपुर"]
+  },
+  "BSB": {
+    "code": "BSB",
+    "en": "Varanasi Junction",
+    "hi": "वाराणसी जंक्शन",
+    "mr": "वाराणसी जंक्शन",
+    "bn": "বারাণসী জংশন",
+    "te": "వారణాసి జంక్షన్",
+    "ta": "வாரணாசி சந்திப்பு",
+    "aliases": ["varanasi", "banaras", "kashi", "काशी", "बनारस", "वाराणसी"]
+  },
+  "PRYJ": {
+    "code": "PRYJ",
+    "en": "Prayagraj Junction",
+    "hi": "प्रयागराज जंक्शन",
+    "mr": "प्रयागराज जंक्शन",
+    "bn": "প্রয়াগরাজ জংশন",
+    "te": "ప్రయాగ్‌రాజ్ జంక్షన్",
+    "ta": "பிரயாக்ராஜ் சந்திப்பு",
+    "aliases": ["allahabad", "prayagraj", "ald", "इलाहाबाद", "प्रयागराज"]
+  },
+  "GHY": {
+    "code": "GHY",
+    "en": "Guwahati",
+    "hi": "गुवाहाटी",
+    "mr": "गुवाहाटी",
+    "bn": "গুয়াহাটি",
+    "te": "గౌహతి",
+    "ta": "குவஹாத்தி",
+    "aliases": ["guwahati", "gauhati", "गुवाहाटी"]
+  },
+  "VSKP": {
+    "code": "VSKP",
+    "en": "Visakhapatnam",
+    "hi": "विशाखापट्टनम",
+    "mr": "विशाखापट्टणम",
+    "bn": "বিশাখাপত্তনম",
+    "te": "విశాఖపట్నం",
+    "ta": "விசாகப்பட்டினம்",
+    "aliases": ["vizag", "visakhapatnam", "waltair", "విశాఖ"]
+  },
+  "BZA": {
+    "code": "BZA",
+    "en": "Vijayawada Junction",
+    "hi": "विजयवाड़ा जंक्शन",
+    "mr": "विजयवाडा जंक्शन",
+    "bn": "বিজয়ওয়াড়া",
+    "te": "విజయవాడ జంక్షన్",
+    "ta": "விஜயவாடா சந்திப்பு",
+    "aliases": ["bezawada", "vijayawada", "విజయవాడ"]
+  },
+  "MDU": {
+    "code": "MDU",
+    "en": "Madurai Junction",
+    "hi": "मदुरै जंक्शन",
+    "mr": "मदुराई जंक्शन",
+    "bn": "মাদুরাই",
+    "te": "మధురై జంక్షన్",
+    "ta": "மதுரை சந்திப்பு",
+    "aliases": ["madurai", "madura", "மதுரை"]
+  },
+  "CBE": {
+    "code": "CBE",
+    "en": "Coimbatore Junction",
+    "hi": "कोयंबटूर जंक्शन",
+    "mr": "कोइम्बतूर जंक्शन",
+    "bn": "কোয়েম্বাটোর",
+    "te": "కోయంబత్తూరు",
+    "ta": "கோயம்புத்தூர் சந்திப்பு",
+    "aliases": ["coimbatore", "kovai", "கோவை"]
+  },
+  "TVC": {
+    "code": "TVC",
+    "en": "Thiruvananthapuram Central",
+    "hi": "तिरुवनंतपुरम सेंट्रल",
+    "mr": "तिरुवनंतपुरम सेंट्रल",
+    "bn": "তিরুবনন্তপুরম",
+    "te": "తిరువనంతపురం",
+    "ta": "திருவனந்தபுரம் சென்ட்ரல்",
+    "aliases": ["trivandrum", "thiruvananthapuram", "trivandrum central"]
+  },
+  "ASR": {
+    "code": "ASR",
+    "en": "Amritsar Junction",
+    "hi": "अमृतसर जंक्शन",
+    "mr": "अमृतसर जंक्शन",
+    "bn": "অমৃতসর",
+    "te": "అమృత్‌సర్",
+    "ta": "அமிர்தசரஸ்",
+    "aliases": ["amritsar", "golden temple city", "अमृतसर"]
+  },
+  "NGP": {
+    "code": "NGP",
+    "en": "Nagpur Junction",
+    "hi": "नागपुर जंक्शन",
+    "mr": "नागपूर जंक्शन",
+    "bn": "নাগপুর",
+    "te": "నాగ్‌పూర్",
+    "ta": "நாக்பூர்",
+    "aliases": ["nagpur", "orange city", "नागपूर"]
+  }
+}

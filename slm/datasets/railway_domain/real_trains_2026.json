@@ -1,0 +1,928 @@
+[
+  {
+    "number": "12951",
+    "name": "Mumbai Central - New Delhi Tejas Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "MMCT",
+      "name": "Mumbai Central",
+      "lat": 18.970784,
+      "lng": 72.819403
+    },
+    "destination": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 1388.4,
+    "duration": 932,
+    "avgSpeed": 89.4,
+    "maxSpeed": 108.2,
+    "totalHalts": 8,
+    "returnTrain": "12952",
+    "coachPosition": "ENG-LPR-B1-B2-B3-B4-B5-B6-B7-B8-B9-B10-B11-PC-H1-AE1-A1-A2-A3-A4-A5-LPR-VP",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12952",
+    "name": "New Delhi - Mumbai Central Tejas Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "destination": {
+      "code": "MMCT",
+      "name": "Mumbai Central",
+      "lat": 18.970784,
+      "lng": 72.819403
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 1388.4,
+    "duration": 940,
+    "avgSpeed": 88.6,
+    "maxSpeed": 101.6,
+    "totalHalts": 8,
+    "returnTrain": "12951",
+    "coachPosition": "ENG-LPR-A5-A4-A3-A2-A1-AE1-H1-PC-B11-B10-B9-B8-B7-B6-B5-B4-B3-B2-B1-LPR-VP",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12301",
+    "name": "Howrah - New Delhi Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "HWH",
+      "name": "Howrah Jn",
+      "lat": 22.58382,
+      "lng": 88.34221
+    },
+    "destination": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+    ],
+    "distance": 1450.1,
+    "duration": 1035,
+    "avgSpeed": 84.1,
+    "maxSpeed": 102.8,
+    "totalHalts": 9,
+    "returnTrain": "12302",
+    "coachPosition": "LPR-B1-B2-B3-B4-B5-B6-B7-B8-B9-B10-B11-PC-H1-H2-A1-A2-A3-A4-A5-A6-LPR-VP",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12302",
+    "name": "New Delhi - Howrah Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "destination": {
+      "code": "HWH",
+      "name": "Howrah Jn",
+      "lat": 22.58382,
+      "lng": 88.34221
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "sat",
+      "sun"
+    ],
+    "distance": 1449.8,
+    "duration": 1025,
+    "avgSpeed": 84.9,
+    "maxSpeed": 94.3,
+    "totalHalts": 9,
+    "returnTrain": "12301",
+    "coachPosition": "ENG-LPR-A6-A5-A4-A3-A2-A1-H2-H1-PC-B11-B10-B9-B8-B7-B6-B5-B4-B3-B2-B1-LPR-VP",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12431",
+    "name": "Trivandrum - Hazrat Nizamuddin Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "TVC",
+      "name": "Thiruvananthapuram Central",
+      "lat": 8.48665,
+      "lng": 76.95172
+    },
+    "destination": {
+      "code": "NZM",
+      "name": "Hazrat Nizamuddin Jn",
+      "lat": 28.58848,
+      "lng": 77.25413
+    },
+    "runDays": [
+      "tue",
+      "thu",
+      "fri"
+    ],
+    "distance": 2848.9,
+    "duration": 2750,
+    "avgSpeed": 62.2,
+    "maxSpeed": 92.3,
+    "totalHalts": 22,
+    "returnTrain": "12432",
+    "coachPosition": "ENG-LPR-H2-H1-A5-A4-A3-A2-A1-PC-B12-B11-B10-B9-B8-B7-B6-B5-B4-B3-B2-B1-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12432",
+    "name": "Hazrat Nizamuddin - Trivandrum Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "NZM",
+      "name": "Hazrat Nizamuddin Jn",
+      "lat": 28.58848,
+      "lng": 77.25413
+    },
+    "destination": {
+      "code": "TVC",
+      "name": "Thiruvananthapuram Central",
+      "lat": 8.48665,
+      "lng": 76.95172
+    },
+    "runDays": [
+      "tue",
+      "wed",
+      "sun"
+    ],
+    "distance": 2848.9,
+    "duration": 2614,
+    "avgSpeed": 65.4,
+    "maxSpeed": 102.2,
+    "totalHalts": 22,
+    "returnTrain": "12431",
+    "coachPosition": "ENG-LPR-B1-B2-B3-B4-B5-B6-B7-B8-B9-B10-B11-B12-PC-A1-A2-A3-A4-A5-H1-H2-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12433",
+    "name": "Chennai Central - Hazrat Nizamuddin Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "lat": 13.083847,
+      "lng": 80.275512
+    },
+    "destination": {
+      "code": "NZM",
+      "name": "Hazrat Nizamuddin Jn",
+      "lat": 28.58848,
+      "lng": 77.25413
+    },
+    "runDays": [
+      "fri",
+      "sun"
+    ],
+    "distance": 2175.8,
+    "duration": 1705,
+    "avgSpeed": 76.6,
+    "maxSpeed": 101,
+    "totalHalts": 10,
+    "returnTrain": "12434",
+    "coachPosition": "ENG-LPR-H2-H1-A5-A4-A3-A2-A1-PC-B12-B11-B10-B9-B8-B7-B6-B5-B4-B3-B2-B1-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12434",
+    "name": "Hazrat Nizamuddin - Chennai Central Rajdhani Express",
+    "type": "Rajdhani Express",
+    "category": "Premium",
+    "source": {
+      "code": "NZM",
+      "name": "Hazrat Nizamuddin Jn",
+      "lat": 28.58848,
+      "lng": 77.25413
+    },
+    "destination": {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "lat": 13.083847,
+      "lng": 80.275512
+    },
+    "runDays": [
+      "wed",
+      "fri"
+    ],
+    "distance": 2175.8,
+    "duration": 1755,
+    "avgSpeed": 74.4,
+    "maxSpeed": 102.3,
+    "totalHalts": 10,
+    "returnTrain": "12433",
+    "coachPosition": "ENG-LPR-B1-B2-B3-B4-B5-B6-B7-B8-B9-B10-B11-B12-PC-A1-A2-A3-A4-A5-H1-H2-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "22436",
+    "name": "New Delhi - Varanasi Vande Bharat Express",
+    "type": "Vande Bharat Express",
+    "category": "Premium",
+    "source": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "destination": {
+      "code": "BSB",
+      "name": "Varanasi",
+      "lat": 25.32701,
+      "lng": 82.986
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 761.3,
+    "duration": 480,
+    "avgSpeed": 95.2,
+    "maxSpeed": 106.5,
+    "totalHalts": 4,
+    "returnTrain": "22435",
+    "coachPosition": "C1-C2-C3-C4-C5-C6-C7-E1-E2-C8-C9-C10-C11-C12-C13-C14-C15-C16-C17-C18",
+    "classes": [
+      "CC"
+    ],
+    "availableClasses": [
+      "CC"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "22435",
+    "name": "Varanasi - New Delhi Vande Bharat Express",
+    "type": "Vande Bharat Express",
+    "category": "Premium",
+    "source": {
+      "code": "BSB",
+      "name": "Varanasi",
+      "lat": 25.32701,
+      "lng": 82.986
+    },
+    "destination": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 761.3,
+    "duration": 480,
+    "avgSpeed": 95.2,
+    "maxSpeed": 98.8,
+    "totalHalts": 4,
+    "returnTrain": "22436",
+    "coachPosition": "C18-C17-C16-C15-C14-C13-C12-C11-C10-C9-C8-E2-E1-C7-C6-C5-C4-C3-C2-C1",
+    "classes": [
+      "CC"
+    ],
+    "availableClasses": [
+      "CC"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12628",
+    "name": "Karnataka Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "lat": 28.64177,
+      "lng": 77.22027
+    },
+    "destination": {
+      "code": "SBC",
+      "name": "KSR Bengaluru",
+      "lat": 12.97759,
+      "lng": 77.5684
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 2391,
+    "duration": 2380,
+    "avgSpeed": 60.3,
+    "maxSpeed": 94.1,
+    "totalHalts": 34,
+    "returnTrain": "12627",
+    "coachPosition": "ENG-LPR-GEN-GEN-A2-A1-H1-B5-B4-B3-B2-B1-PC-S7-S6-S5-S4-S3-S2-S1-GEN-GEN-SLRD-VP",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12295",
+    "name": "Sanghamitra SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "SMVB",
+      "name": "SMVT Bengaluru",
+      "lat": 12.999792,
+      "lng": 77.641268
+    },
+    "destination": {
+      "code": "DNR",
+      "name": "Danapur",
+      "lat": 25.582192,
+      "lng": 85.043656
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 2682.7,
+    "duration": 2785,
+    "avgSpeed": 57.8,
+    "maxSpeed": 106,
+    "totalHalts": 36,
+    "returnTrain": "12296",
+    "coachPosition": "ENG-VP-LPR-GEN-GEN-HA1-A2-A1-B5-B4-B3-B2-B1-PC-S7-S6-S5-S4-S3-S2-S1-GEN-GEN-SLRD",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "SL",
+      "2S"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "SL",
+      "2S"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12296",
+    "name": "Sanghamitra SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "DNR",
+      "name": "Danapur",
+      "lat": 25.582192,
+      "lng": 85.043656
+    },
+    "destination": {
+      "code": "SMVB",
+      "name": "SMVT Bengaluru",
+      "lat": 12.999792,
+      "lng": 77.641268
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 2682.9,
+    "duration": 2635,
+    "avgSpeed": 61.1,
+    "maxSpeed": 108,
+    "totalHalts": 36,
+    "returnTrain": "12295",
+    "coachPosition": "ENG-LPR-GEN-GEN-B5-B4-B3-B2-B1-A2-A1-HA1-PC-S7-S6-S5-S4-S3-S2-S1-GEN-GEN-SLRD-VP",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "SL",
+      "2S"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "SL",
+      "2S"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12839",
+    "name": "M.G.R Chennai Central Mail",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "HWH",
+      "name": "Howrah Jn",
+      "lat": 22.58382,
+      "lng": 88.34221
+    },
+    "destination": {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "lat": 13.083847,
+      "lng": 80.275512
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 1662,
+    "duration": 1655,
+    "avgSpeed": 60.3,
+    "maxSpeed": 128.4,
+    "totalHalts": 35,
+    "returnTrain": "12840",
+    "coachPosition": "ENG-SLRD-GEN-GEN-S1-S2-S3-S4-S5-S6-PC-B1-B2-B3-B4-M1-M2-A1-A2-H1-GEN-GEN-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "3E",
+      "SL"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "3E",
+      "SL"
+    ],
+    "hasReversal": true,
+    "reversalStations": [
+      "VSKP"
+    ],
+    "isPrsBookable": true
+  },
+  {
+    "number": "12840",
+    "name": "Howrah Mail",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "lat": 13.083847,
+      "lng": 80.275512
+    },
+    "destination": {
+      "code": "HWH",
+      "name": "Howrah Jn",
+      "lat": 22.58382,
+      "lng": 88.34221
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 1662,
+    "duration": 1700,
+    "avgSpeed": 58.7,
+    "maxSpeed": 106.3,
+    "totalHalts": 36,
+    "returnTrain": "12839",
+    "coachPosition": "ENG-LPR-GEN-GEN-H1-A1-A2-B1-B2-B3-B4-M1-M2-PC-S1-S2-S3-S4-S5-S6-GEN-GEN-SLRD",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "3E",
+      "SL"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "3E",
+      "SL"
+    ],
+    "hasReversal": true,
+    "reversalStations": [
+      "VSKP"
+    ],
+    "isPrsBookable": true
+  },
+  {
+    "number": "12163",
+    "name": "MGR Chennai Central SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "LTT",
+      "name": "Mumbai LTT",
+      "lat": 19.06972,
+      "lng": 72.89153
+    },
+    "destination": {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "lat": 13.083847,
+      "lng": 80.275512
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 1262.6,
+    "duration": 1300,
+    "avgSpeed": 58.3,
+    "maxSpeed": 101.2,
+    "totalHalts": 26,
+    "returnTrain": "12164",
+    "coachPosition": "ENG-VP-SLRD-GEN-GEN-S1-S2-S3-S4-S5-S6-S7-S8-PC-B1-B2-B3-B4-B5-B6-A1-GEN-GEN-LPR",
+    "classes": [
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "availableClasses": [
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12164",
+    "name": "Mumbai LTT SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "lat": 13.083847,
+      "lng": 80.275512
+    },
+    "destination": {
+      "code": "LTT",
+      "name": "Mumbai LTT",
+      "lat": 19.06972,
+      "lng": 72.89153
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 1262.9,
+    "duration": 1290,
+    "avgSpeed": 58.7,
+    "maxSpeed": 98.5,
+    "totalHalts": 25,
+    "returnTrain": "12163",
+    "coachPosition": "ENG-VP-LPR-GEN-GEN-A1-B6-B5-B4-B3-B2-B1-PC-S8-S7-S6-S5-S4-S3-S2-S1-GEN-GEN-SLRD",
+    "classes": [
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "availableClasses": [
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  },
+  {
+    "number": "12727",
+    "name": "Hyderabad Godavari SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "VSKP",
+      "name": "Visakhapatnam",
+      "lat": 17.721435,
+      "lng": 83.289972
+    },
+    "destination": {
+      "code": "HYB",
+      "name": "Hyderabad",
+      "lat": 17.39247,
+      "lng": 78.4674
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 709.6,
+    "duration": 775,
+    "avgSpeed": 54.9,
+    "maxSpeed": 110.8,
+    "totalHalts": 21,
+    "returnTrain": "12728",
+    "coachPosition": "ENG-FLRD-GEN-GEN-S1-S2-S3-S4-S5-S6-B1-B2-B3-B4-B5-B6-A1-A2-A3-H1-GEN-GEN-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "hasReversal": true,
+    "reversalStations": [
+      "BZA"
+    ],
+    "isPrsBookable": true
+  },
+  {
+    "number": "12728",
+    "name": "Visakhapatnam Godavari SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "HYB",
+      "name": "Hyderabad",
+      "lat": 17.39247,
+      "lng": 78.4674
+    },
+    "destination": {
+      "code": "VSKP",
+      "name": "Visakhapatnam",
+      "lat": 17.721435,
+      "lng": 83.289972
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 709.7,
+    "duration": 770,
+    "avgSpeed": 55.3,
+    "maxSpeed": 97.7,
+    "totalHalts": 21,
+    "returnTrain": "12727",
+    "coachPosition": "ENG-FLRD-GEN-GEN-S1-S2-S3-S4-S5-S6-B1-B2-B3-B4-B5-B6-A1-A2-A3-H1-GEN-GEN-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "hasReversal": true,
+    "reversalStations": [
+      "BZA"
+    ],
+    "isPrsBookable": true
+  },
+  {
+    "number": "12637",
+    "name": "Pandian SF Express",
+    "type": "Superfast Express",
+    "category": "Express",
+    "source": {
+      "code": "MS",
+      "name": "Chennai Egmore",
+      "lat": 13.07855,
+      "lng": 80.26119
+    },
+    "destination": {
+      "code": "MDU",
+      "name": "Madurai Jn",
+      "lat": 9.92062,
+      "lng": 78.10996
+    },
+    "runDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "distance": 491.7,
+    "duration": 465,
+    "avgSpeed": 63.4,
+    "maxSpeed": 91.5,
+    "totalHalts": 11,
+    "returnTrain": "12638",
+    "coachPosition": "ENG-SLRD-GEN-GEN-S7-S6-S5-S4-S3-S2-S1-B5-B4-B3-B2-B1-A3-A2-A1-H1-GEN-GEN-LPR",
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "availableClasses": [
+      "1A",
+      "2A",
+      "3A",
+      "SL"
+    ],
+    "hasReversal": false,
+    "isPrsBookable": true
+  }
+]

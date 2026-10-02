@@ -1,0 +1,58 @@
+INDIAN RAILWAYS TICKET CANCELLATION POLICY
+
+1. CANCELLATION RULES — GENERAL (CONFIRMED TICKETS)
+
+1a. Cancellation Charges by Time Before Departure:
+- More than 48 hours before departure:
+  - AC First Class (1A): ₹240 flat charge
+  - AC 2-Tier (2A): ₹200 flat charge
+  - AC 3-Tier (3A) / AC Chair Car (CC) / AC 3-Economy (3E): ₹180 flat charge
+  - Sleeper Class (SL): ₹120 flat charge
+  - Second Class (2S): ₹60 flat charge
+
+- Between 12 and 48 hours before departure:
+  - 25% of total fare, subject to minimum flat rates above
+
+- Between 4 hours and 12 hours before departure:
+  - 50% of total fare, subject to minimum flat rates above
+
+- Less than 4 hours before departure or after departure time up to 2 hours:
+  - No refund. Ticket is non-refundable.
+
+- If train is more than 3 hours late and passenger does not want to travel:
+  - Full refund can be claimed by surrendering ticket at station within the same day.
+
+2. CANCELLATION — RAC TICKETS
+- If RAC ticket cancelled more than 30 minutes before departure: refund after deducting ₹60 for 2S, ₹120 for SL, ₹180 for AC classes.
+- If cancelled less than 30 minutes before or after departure: no refund.
+
+3. CANCELLATION — WAITLIST TICKETS
+- If waitlisted ticket is cancelled before chart preparation: full refund minus clerkage charge of ₹20–30.
+- If waitlisted ticket is still on WL after chart preparation: auto-refund within 5–7 days. No manual cancellation needed.
+- If WL ticket cancelled after chart preparation: no refund.
+
+4. ONLINE CANCELLATION (IRCTC)
+- Tickets booked online can be cancelled at irctc.co.in up to 30 minutes before departure.
+- Refund is credited to original payment method within 5–7 banking days.
+
+5. COUNTER CANCELLATION
+- Tickets can be cancelled at any PRS counter.
+- Counter cancellation allowed up to 30 minutes before departure for confirmed tickets.
+- After chart preparation: only at station of boarding with TDR filing.
+
+6. TATKAL TICKETS — NO REFUND
+- Tatkal tickets are generally non-refundable except in cases of train cancellation or route diversion by Railways.
+- If train is cancelled by Railways: full refund including Tatkal charges.
+
+7. TDR (Ticket Deposit Receipt)
+- File TDR online at IRCTC for special cases: train late by 3+ hours, passenger not allowed to board, etc.
+- TDR must be filed within 72 hours of scheduled departure.
+- Refund process takes 60–90 days after TDR approval.
+
+8. PARTIAL CANCELLATION
+- For group bookings, individual passengers in a PNR can be cancelled.
+- Charges apply per cancelled passenger.
+
+9. SEASON TICKET CANCELLATION
+- Monthly passes and quarterly passes can be cancelled.
+- Refund proportional to unused days minus ₹30 processing fee.

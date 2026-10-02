@@ -1,0 +1,40 @@
+Train 12951 is the Mumbai Central - New Delhi Tejas Rajdhani Express (Rajdhani Express) running from Mumbai Central (MMCT) to New Delhi (NDLS).
+ट्रेन संख्या 12951 Mumbai Central - New Delhi Tejas Rajdhani Express है जो Mumbai Central (MMCT) से New Delhi (NDLS) के बीच चलती है।
+Train 12952 is the New Delhi - Mumbai Central Tejas Rajdhani Express (Rajdhani Express) running from New Delhi (NDLS) to Mumbai Central (MMCT).
+ट्रेन संख्या 12952 New Delhi - Mumbai Central Tejas Rajdhani Express है जो New Delhi (NDLS) से Mumbai Central (MMCT) के बीच चलती है।
+Train 12301 is the Howrah - New Delhi Rajdhani Express (Rajdhani Express) running from Howrah Jn (HWH) to New Delhi (NDLS).
+ट्रेन संख्या 12301 Howrah - New Delhi Rajdhani Express है जो Howrah Jn (HWH) से New Delhi (NDLS) के बीच चलती है।
+Train 12302 is the New Delhi - Howrah Rajdhani Express (Rajdhani Express) running from New Delhi (NDLS) to Howrah Jn (HWH).
+ट्रेन संख्या 12302 New Delhi - Howrah Rajdhani Express है जो New Delhi (NDLS) से Howrah Jn (HWH) के बीच चलती है।
+Train 12431 is the Trivandrum - Hazrat Nizamuddin Rajdhani Express (Rajdhani Express) running from Thiruvananthapuram Central (TVC) to Hazrat Nizamuddin Jn (NZM).
+ट्रेन संख्या 12431 Trivandrum - Hazrat Nizamuddin Rajdhani Express है जो Thiruvananthapuram Central (TVC) से Hazrat Nizamuddin Jn (NZM) के बीच चलती है।
+Train 12432 is the Hazrat Nizamuddin - Trivandrum Rajdhani Express (Rajdhani Express) running from Hazrat Nizamuddin Jn (NZM) to Thiruvananthapuram Central (TVC).
+ट्रेन संख्या 12432 Hazrat Nizamuddin - Trivandrum Rajdhani Express है जो Hazrat Nizamuddin Jn (NZM) से Thiruvananthapuram Central (TVC) के बीच चलती है।
+Train 12433 is the Chennai Central - Hazrat Nizamuddin Rajdhani Express (Rajdhani Express) running from MGR Chennai Central (MAS) to Hazrat Nizamuddin Jn (NZM).
+ट्रेन संख्या 12433 Chennai Central - Hazrat Nizamuddin Rajdhani Express है जो MGR Chennai Central (MAS) से Hazrat Nizamuddin Jn (NZM) के बीच चलती है।
+Train 12434 is the Hazrat Nizamuddin - Chennai Central Rajdhani Express (Rajdhani Express) running from Hazrat Nizamuddin Jn (NZM) to MGR Chennai Central (MAS).
+ट्रेन संख्या 12434 Hazrat Nizamuddin - Chennai Central Rajdhani Express है जो Hazrat Nizamuddin Jn (NZM) से MGR Chennai Central (MAS) के बीच चलती है।
+Train 22436 is the New Delhi - Varanasi Vande Bharat Express (Vande Bharat Express) running from New Delhi (NDLS) to Varanasi (BSB).
+ट्रेन संख्या 22436 New Delhi - Varanasi Vande Bharat Express है जो New Delhi (NDLS) से Varanasi (BSB) के बीच चलती है।
+Train 22435 is the Varanasi - New Delhi Vande Bharat Express (Vande Bharat Express) running from Varanasi (BSB) to New Delhi (NDLS).
+ट्रेन संख्या 22435 Varanasi - New Delhi Vande Bharat Express है जो Varanasi (BSB) से New Delhi (NDLS) के बीच चलती है।
+Train 12628 is the Karnataka Express (Superfast Express) running from New Delhi (NDLS) to KSR Bengaluru (SBC).
+ट्रेन संख्या 12628 Karnataka Express है जो New Delhi (NDLS) से KSR Bengaluru (SBC) के बीच चलती है।
+Train 12295 is the Sanghamitra SF Express (Superfast Express) running from SMVT Bengaluru (SMVB) to Danapur (DNR).
+ट्रेन संख्या 12295 Sanghamitra SF Express है जो SMVT Bengaluru (SMVB) से Danapur (DNR) के बीच चलती है।
+Train 12296 is the Sanghamitra SF Express (Superfast Express) running from Danapur (DNR) to SMVT Bengaluru (SMVB).
+ट्रेन संख्या 12296 Sanghamitra SF Express है जो Danapur (DNR) से SMVT Bengaluru (SMVB) के बीच चलती है।
+Train 12839 is the M.G.R Chennai Central Mail (Superfast Express) running from Howrah Jn (HWH) to MGR Chennai Central (MAS).
+ट्रेन संख्या 12839 M.G.R Chennai Central Mail है जो Howrah Jn (HWH) से MGR Chennai Central (MAS) के बीच चलती है।
+Train 12840 is the Howrah Mail (Superfast Express) running from MGR Chennai Central (MAS) to Howrah Jn (HWH).
+ट्रेन संख्या 12840 Howrah Mail है जो MGR Chennai Central (MAS) से Howrah Jn (HWH) के बीच चलती है।
+Train 12163 is the MGR Chennai Central SF Express (Superfast Express) running from Mumbai LTT (LTT) to MGR Chennai Central (MAS).
+ट्रेन संख्या 12163 MGR Chennai Central SF Express है जो Mumbai LTT (LTT) से MGR Chennai Central (MAS) के बीच चलती है।
+Train 12164 is the Mumbai LTT SF Express (Superfast Express) running from MGR Chennai Central (MAS) to Mumbai LTT (LTT).
+ट्रेन संख्या 12164 Mumbai LTT SF Express है जो MGR Chennai Central (MAS) से Mumbai LTT (LTT) के बीच चलती है।
+Train 12727 is the Hyderabad Godavari SF Express (Superfast Express) running from Visakhapatnam (VSKP) to Hyderabad (HYB).
+ट्रेन संख्या 12727 Hyderabad Godavari SF Express है जो Visakhapatnam (VSKP) से Hyderabad (HYB) के बीच चलती है।
+Train 12728 is the Visakhapatnam Godavari SF Express (Superfast Express) running from Hyderabad (HYB) to Visakhapatnam (VSKP).
+ट्रेन संख्या 12728 Visakhapatnam Godavari SF Express है जो Hyderabad (HYB) से Visakhapatnam (VSKP) के बीच चलती है।
+Train 12637 is the Pandian SF Express (Superfast Express) running from Chennai Egmore (MS) to Madurai Jn (MDU).
+ट्रेन संख्या 12637 Pandian SF Express है जो Chennai Egmore (MS) से Madurai Jn (MDU) के बीच चलती है।
