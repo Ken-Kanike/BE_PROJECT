@@ -1,0 +1,9 @@
+{
+  "base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "examples": 22000,
+  "epochs_requested": 1.0,
+  "optimizer_steps_done": 1375,
+  "train_minutes": 66.7,
+  "final_logged_loss": 0.04479396939277649,
+  "prompt_format": "<|user|>\n{q}\n<|assistant|>\n"
+}

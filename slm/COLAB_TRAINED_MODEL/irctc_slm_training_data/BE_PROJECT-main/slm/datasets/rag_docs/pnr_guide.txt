@@ -1,0 +1,46 @@
+PNR (PASSENGER NAME RECORD) — COMPLETE GUIDE
+
+WHAT IS PNR?
+PNR is a 10-digit unique number assigned to every train ticket booking.
+It contains all information about the journey: passenger names, train, dates, class, seat.
+
+PNR NUMBER FORMAT:
+- 10 digits
+- First digit indicates the zone/region
+- Example: 2345678901, 4567890123
+
+HOW TO CHECK PNR STATUS:
+1. IRCTC website: irctc.co.in → My Transactions → Booked Ticket History
+2. IRCTC Rail Connect app
+3. SMS: SMS "PNR <10-digit number>" to 139
+4. NTES app: enquiry.indianrail.gov.in
+5. Google: Type "PNR status <number>" — shows result directly
+6. Third-party apps: RailRadar, Where is my Train, ixigo
+
+UNDERSTANDING PNR STATUS:
+- CNF/Confirmed: Seat is confirmed. Coach and berth number assigned.
+- RAC XX/YY: Reservation Against Cancellation. XX = RAC number. You'll travel but may share berth.
+- WL XX/YY: Waitlisted. XX = current WL position, YY = booking WL position. Need to improve before chart preparation.
+- GNWL: General Waitlist
+- TQWL: Tatkal Waitlist
+- RLWL: Remote Location Waitlist (local quota waitlist)
+- Regret/Can WL: No possibility of confirmation. Should cancel for refund.
+
+CHART PREPARATION:
+- Chart is prepared 4 hours before train departure (earlier for some trains).
+- After chart: WL tickets that didn't confirm are automatically cancelled. Refund is auto-credited.
+- After chart: Confirmed ticket holders can see their exact coach and berth number.
+
+PNR FOR CANCELLED TICKETS:
+- If ticket is cancelled, PNR becomes invalid.
+- Refund is processed to original payment source.
+- PNR number should not be shared publicly after cancellation.
+
+CHECKING PNR FOR GROUP BOOKINGS:
+- One PNR can have up to 6 passengers.
+- All passengers on same PNR will have same coach/compartment (if confirmed).
+- Individual passengers can have different berth statuses (e.g., some confirmed, some on WL).
+
+PNR VALIDITY:
+- PNR is valid only for the specific train and date mentioned.
+- Cannot be used for different date or train.

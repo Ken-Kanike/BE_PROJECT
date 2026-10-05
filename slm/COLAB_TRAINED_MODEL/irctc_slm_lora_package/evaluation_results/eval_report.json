@@ -1,0 +1,157 @@
+{
+  "summary": {
+    "tool_queries_tested": 175,
+    "json_validity_pct": 100.0,
+    "tool_selection_accuracy_pct": 100.0,
+    "exact_match_pct": 65.1,
+    "argument_field_accuracy_pct": 88.8,
+    "intent_queries_tested": 105,
+    "intent_accuracy_pct": 87.6,
+    "val_rows_skipped_tool": 1259,
+    "val_rows_skipped_intent": 7113,
+    "latency_ms_per_query_single": 5154.0,
+    "latency_ms_per_query_batched": 591.7
+  },
+  "per_language": {
+    "bn": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 64.0,
+      "arg_field_acc_pct": 87.3,
+      "intent_n": 15,
+      "intent_acc_pct": 93.3
+    },
+    "en": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 60.0,
+      "arg_field_acc_pct": 90.0,
+      "intent_n": 15,
+      "intent_acc_pct": 100.0
+    },
+    "hi": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 80.0,
+      "arg_field_acc_pct": 95.3,
+      "intent_n": 15,
+      "intent_acc_pct": 86.7
+    },
+    "hinglish": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 64.0,
+      "arg_field_acc_pct": 89.3,
+      "intent_n": 15,
+      "intent_acc_pct": 80.0
+    },
+    "mr": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 56.0,
+      "arg_field_acc_pct": 86.0,
+      "intent_n": 15,
+      "intent_acc_pct": 100.0
+    },
+    "ta": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 56.0,
+      "arg_field_acc_pct": 81.3,
+      "intent_n": 15,
+      "intent_acc_pct": 80.0
+    },
+    "te": {
+      "tool_n": 25,
+      "json_valid_pct": 100.0,
+      "tool_acc_pct": 100.0,
+      "exact_match_pct": 76.0,
+      "arg_field_acc_pct": 92.0,
+      "intent_n": 15,
+      "intent_acc_pct": 73.3
+    }
+  },
+  "failure_examples": [
+    {
+      "query": "পরশু তারিখে বিজয়ওয়াড়া থেকে মাদুরাই SL সিট খালি আছে কি?",
+      "gold": {
+        "tool": "get_seat_availability",
+        "arguments": {
+          "train_number": "12627",
+          "source": "BZA",
+          "destination": "MDU",
+          "travel_class": "SL",
+          "journey_date": "2026-10-04",
+          "quota": "PT"
+        }
+      },
+      "pred": "<|tool_call|>{\"tool\": \"get_seat_availability\", \"arguments\": {\"train_number\": \"12951\", \"source\": \"BZA\", \"destination\": \"MDU\", \"travel_class\": \"SL\", \"journey_date\": \"2026-10-04\", \"quota\": \"LD\"}}"
+    },
+    {
+      "query": "আজ তারিখে মাদুরাই থেকে কেএসআর বেঙ্গালুরু SL সিট খালি আছে কি?",
+      "gold": {
+        "tool": "get_seat_availability",
+        "arguments": {
+          "train_number": "12295",
+          "source": "MDU",
+          "destination": "SBC",
+          "travel_class": "SL",
+          "journey_date": "2026-10-02",
+          "quota": "GN"
+        }
+      },
+      "pred": "<|tool_call|>{\"tool\": \"get_seat_availability\", \"arguments\": {\"train_number\": \"12951\", \"source\": \"MDU\", \"destination\": \"SBC\", \"travel_class\": \"SL\", \"journey_date\": \"2026-10-02\", \"quota\": \"TQ\"}}"
+    },
+    {
+      "query": "লখনউ চারবাগ থেকে পুনে জংশন ট্রেন 12727 এর টিকিট বুক করুন",
+      "gold": {
+        "tool": "create_irctc_deeplink",
+        "arguments": {
+          "source": "LKO",
+          "destination": "PUNE",
+          "train_number": "12727",
+          "travel_class": "2S",
+          "journey_date": "2026-10-05",
+          "passengers": 2
+        }
+      },
+      "pred": "<|tool_call|>{\"tool\": \"create_irctc_deeplink\", \"arguments\": {\"source\": \"LKO\", \"destination\": \"PUNE\", \"train_number\": \"12727\", \"travel_class\": \"2A\", \"journey_date\": \"2026-10-04\", \"passengers\": 1}}"
+    },
+    {
+      "query": "পরশু তারিখে ভোপাল জংশন থেকে নতুন দিল্লি SL সিট খালি আছে কি?",
+      "gold": {
+        "tool": "get_seat_availability",
+        "arguments": {
+          "train_number": "12302",
+          "source": "BPL",
+          "destination": "NDLS",
+          "travel_class": "SL",
+          "journey_date": "2026-10-04",
+          "quota": "PT"
+        }
+      },
+      "pred": "<|tool_call|>{\"tool\": \"get_seat_availability\", \"arguments\": {\"train_number\": \"12951\", \"source\": \"BPL\", \"destination\": \"NDLS\", \"travel_class\": \"SL\", \"journey_date\": \"2026-10-04\", \"quota\": \"GN\"}}"
+    },
+    {
+      "query": "আজ তারিখে আহমেদাবাদ জংশন থেকে সেকেন্দ্রাবাদ SL সিট খালি আছে কি?",
+      "gold": {
+        "tool": "get_seat_availability",
+        "arguments": {
+          "train_number": "12727",
+          "source": "ADI",
+          "destination": "SC",
+          "travel_class": "SL",
+          "journey_date": "2026-10-02",
+          "quota": "PT"
+        }
+      },
+      "pred": "<|tool_call|>{\"tool\": \"get_seat_availability\", \"arguments\": {\"train_number\": \"12951\", \"source\": \"ADI\", \"destination\": \"SC\", \"travel_class\": \"SL\", \"journey_date\": \"2026-10-02\", \"quota\": \"TQ\"}}"
+    }
+  ]
+}

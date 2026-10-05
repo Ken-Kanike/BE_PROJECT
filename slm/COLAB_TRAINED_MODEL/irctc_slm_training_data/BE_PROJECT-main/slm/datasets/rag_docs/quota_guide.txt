@@ -1,0 +1,63 @@
+INDIAN RAILWAYS BOOKING QUOTAS — COMPLETE GUIDE
+
+WHAT IS A QUOTA?
+Railways divides each coach into different pools (quotas) for different categories of passengers.
+When booking, you select a quota. The most common is General (GN).
+
+1. GENERAL QUOTA (GN)
+- Available to all passengers
+- Open for booking 60 days in advance (D-60)
+- Most seats fall under this quota
+
+2. TATKAL QUOTA (TQ)
+- Emergency quota — opens D-1 (one day before journey) at 10:00 AM (AC) / 11:00 AM (SL)
+- Higher fare than GN
+- Generally non-refundable
+
+3. PREMIUM TATKAL (PT)
+- Dynamic pricing tatkal
+- Fare increases as seats fill up
+- No waitlisting
+
+4. LADIES QUOTA (LD)
+- Reserved seats/berths for women traveling alone or with children
+- Can be booked only if all passengers are female
+- Separate quota in each coach
+
+5. LOWER BERTH QUOTA (LB)
+- Reserved lower berths for senior citizens (60+), persons with disability, pregnant women
+- Auto-allotted based on age entered during booking
+
+6. HANDICAPPED QUOTA (HP)
+- Reserved for physically disabled passengers
+- Booking through IRCTC PH category or at counter with certificate
+
+7. DEFENCE QUOTA (DF)
+- For armed forces personnel
+- Requires valid defence ID
+
+8. FOREIGN TOURIST QUOTA (FT)
+- For foreign nationals
+- Can be booked at PRS counters or International Tourist Bureau (New Delhi/Mumbai)
+
+9. EMERGENCY QUOTA (EQ)
+- Released by Railway zone 24 hours before journey
+- Can be booked at PRS counter only, not online
+
+10. SPOT BOOKING (SB)
+- Available at station (PRS counter) after chart preparation
+- Any remaining berths/seats can be booked
+
+WAITLIST STATUS GUIDE:
+- GNWL — General Waitlist (has good chance of confirmation)
+- RLWL — Remote Location Waitlist (intermediate station quota WL)
+- PQWL — Pooled Quota Waitlist (smaller chance of confirmation)
+- TQWL — Tatkal Quota Waitlist
+- RAC — Reservation Against Cancellation (entitled to travel, share berth with one other RAC passenger)
+- Confirm — Seat is confirmed
+
+CONFIRMATION PROBABILITY (approximate):
+- GNWL 1–30: High (>80%) especially for popular routes
+- GNWL 31–60: Medium (~50%)
+- GNWL 61+: Low (<20%)
+- RAC: Almost certain to travel (berth may not be guaranteed but seat is)

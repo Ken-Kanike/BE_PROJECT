@@ -1,0 +1,61 @@
+services:
+  # ─── PostgreSQL 16 Relational Store ──────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: irctc-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: irctc_user
+      POSTGRES_PASSWORD: irctc_password
+      POSTGRES_DB: irctc_query_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./seed_data.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U irctc_user -d irctc_query_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─── Redis 7.2 Cache & Rate Limiting ─────────────────────────────
+  redis:
+    image: redis:7.2-alpine
+    container_name: irctc-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─── Qdrant Vector DB for Policy RAG ─────────────────────────────
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: irctc-qdrant
+    restart: always
+    ports:
+      - "6333:6333"   # REST API
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/localhost/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  qdrant_data:
+    driver: local

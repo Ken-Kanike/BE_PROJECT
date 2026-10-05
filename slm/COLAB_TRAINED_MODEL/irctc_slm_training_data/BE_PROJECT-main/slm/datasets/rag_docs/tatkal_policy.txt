@@ -1,0 +1,47 @@
+INDIAN RAILWAYS TATKAL BOOKING POLICY
+
+1. WHAT IS TATKAL?
+Tatkal is an emergency booking quota that opens one day before the date of journey.
+It allows passengers to book confirmed tickets at a premium (Tatkal charge) even when general quota is full.
+
+2. BOOKING WINDOW
+- Tatkal booking opens at 10:00 AM for AC classes (1A, 2A, 3A, CC, EC)
+- Tatkal booking opens at 11:00 AM for non-AC classes (SL, 2S)
+- Booking opens exactly one day (D-1) before the journey date (excluding the journey date itself)
+- Example: For a train on 15th October, Tatkal opens on 14th October at 10:00 AM (for AC)
+
+3. TATKAL CHARGES (per passenger)
+These are charged OVER AND ABOVE the normal fare:
+- AC First Class (1A): ₹400 minimum, 30% of basic fare maximum
+- AC 2-Tier (2A): ₹300 minimum, 30% of basic fare maximum
+- AC 3-Tier (3A): ₹300 minimum, 30% of basic fare maximum
+- AC Chair Car (CC): ₹125 minimum, 30% of basic fare maximum
+- Sleeper Class (SL): ₹100 minimum, 30% of basic fare maximum
+- Second Sitting (2S): ₹10 minimum, 30% of basic fare maximum
+
+4. TATKAL REFUND RULES
+- Tatkal tickets are GENERALLY NON-REFUNDABLE.
+- Exception 1: If train is cancelled by Railways → full refund including Tatkal charges.
+- Exception 2: If train is late by more than 3 hours and passenger decides not to travel → refund of fare only (not Tatkal charges).
+- Exception 3: Route change by Railways that doesn't serve the boarding station.
+- NO REFUND if passenger cancels voluntarily, even before departure.
+
+5. TATKAL QUOTA ALLOCATION
+- Tatkal quota is typically 10–30% of total coach capacity.
+- Separate Tatkal quota for each class.
+- Once Tatkal quota exhausts: no more Tatkal tickets available for that train-date.
+
+6. ID PROOF REQUIREMENT
+- One passenger per PNR must carry valid photo ID on the train.
+- Accepted IDs: Aadhaar, Passport, Voter ID, Driving License, PAN Card, Photo ID card issued by employer (Government).
+- ID number must be entered at time of booking.
+
+7. PREMIUM TATKAL
+- Some trains offer Premium Tatkal where fare is dynamic (auction-based).
+- Premium Tatkal can be significantly more expensive.
+- No waiting list in Premium Tatkal — only confirmed or nothing.
+
+8. IMPORTANT RESTRICTIONS
+- Maximum 2 passengers per PNR for Tatkal bookings on IRCTC during the first 30 minutes of opening.
+- IRCTC master list is blocked during Tatkal window to prevent agent abuse.
+- Agent booking: Tatkal bookings restricted for agents from 10:00 to 10:30 AM (for AC) and 11:00 to 11:30 AM (for SL).

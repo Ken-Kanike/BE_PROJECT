@@ -1,0 +1,49 @@
+INDIAN RAILWAYS BOOKING — FREQUENTLY ASKED QUESTIONS
+
+Q: How many days in advance can I book a train ticket?
+A: Tickets can be booked up to 60 days before the journey date (for most trains). Tatkal opens 1 day before.
+
+Q: How many tickets can I book per month on IRCTC?
+A: Individual users can book up to 6 tickets per month. With Aadhaar-verified accounts: up to 12 tickets per month.
+
+Q: Can I book tickets for someone else?
+A: Yes. You can book tickets for family and friends. The ticket should have the actual passenger name and age.
+
+Q: What is the maximum number of passengers per PNR?
+A: 6 passengers per PNR for general bookings.
+
+Q: What is e-ticket vs i-ticket?
+A: e-ticket: Print at home or show on mobile. i-ticket: Delivered by post (takes 3-5 days, not instant).
+
+Q: Do I need to carry a printout of my e-ticket?
+A: No. You can show the e-ticket on mobile phone (IRCTC Rail Connect app or screenshot). The TTE will scan or note the PNR.
+
+Q: What ID proof is valid on the train?
+A: Aadhaar card, Passport, Voter ID, Driving License, PAN Card, Student ID (government institution), Employee Photo ID (government/PSU), Senior Citizen card issued by government.
+
+Q: Can I change my boarding station?
+A: Yes, boarding station change is allowed up to 24 hours before departure through IRCTC website. The ticket must be for a station on the route ahead of the new boarding station.
+
+Q: What if I miss my train?
+A: A missed train ticket has no value. There is no refund unless the train itself was cancelled/significantly late.
+
+Q: Can I transfer a train ticket to someone else?
+A: No. Train tickets are non-transferable. The passenger name on the ticket must match the person traveling.
+
+Q: What is the child fare policy?
+A: Children below 5 years: Free (no seat). Children 5-12 years: 50% of adult fare. Children 12+: Full fare.
+
+Q: What is a concession ticket?
+A: Indian Railways offers concessions for: Senior Citizens (40% women, 40% men), Students (25-50%), Patients traveling to government hospitals (25-100%), Divyangjan/disabled passengers (25-75% depending on class and disability).
+
+Q: How do I get a duplicate ticket if I lose my e-ticket?
+A: For e-tickets: You can reprint from IRCTC website. For counter tickets: Apply at station with FIR copy and Indemnity Bond.
+
+Q: What is Platform Ticket?
+A: Platform tickets (₹10–₹50) allow non-passengers to enter the platform to see off or receive travelers. Valid for 2 hours.
+
+Q: What is NTES?
+A: National Train Enquiry System — government app/website to check live train running status. Available at enquiry.indianrail.gov.in or NTES app.
+
+Q: Can I request a wheelchair at the station?
+A: Yes. Wheelchair facility is available at major stations. Request in advance through IRCTC or by calling the station master. Free of charge.

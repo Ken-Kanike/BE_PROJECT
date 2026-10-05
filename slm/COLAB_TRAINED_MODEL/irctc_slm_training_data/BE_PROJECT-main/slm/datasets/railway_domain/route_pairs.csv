@@ -1,0 +1,2219 @@
+source_code,source_name,dest_code,dest_name
+BBS,Bhubaneswar,BNC,Bangalore Cant
+BNC,Bangalore Cant,BBS,Bhubaneswar
+DR,Dadar,BSL,Bhusaval Jn
+BSL,Bhusaval Jn,DR,Dadar
+BSL,Bhusaval Jn,CSN,Chalisgaon Jn
+CSN,Chalisgaon Jn,BSL,Bhusaval Jn
+CSN,Chalisgaon Jn,DHI,Dhule
+DHI,Dhule,CSN,Chalisgaon Jn
+CSN,Chalisgaon Jn,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,CSN,Chalisgaon Jn
+PVR,Pandharpur,NAVI,New Amravati
+SUR,Solapur Jn,NGP,Nagpur
+NGP,Nagpur,SUR,Solapur Jn
+KOP,C Shahumharaj T,PAU,Purna Jn
+PAU,Purna Jn,KOP,C Shahumharaj T
+MRJ,Miraj Jn,PVR,Pandharpur
+PVR,Pandharpur,MRJ,Miraj Jn
+PUNE,Pune Jn,JBP,Jabalpur
+JBP,Jabalpur,PUNE,Pune Jn
+CSTM,Mumbai Cst,JBP,Jabalpur
+JBP,Jabalpur,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,HBJ,Habibganj
+HBJ,Habibganj,CSTM,Mumbai Cst
+LTT,Lokmanyatilak T,LKO,Lucknow Nr
+LKO,Lucknow Nr,LTT,Lokmanyatilak T
+BNC,Bangalore Cant,KYQ,Kamakhya
+KYQ,Kamakhya,BNC,Bangalore Cant
+PUNE,Pune Jn,KYQ,Kamakhya
+KYQ,Kamakhya,PUNE,Pune Jn
+SC,Secunderabad Jn,GKP,Gorakhpur Jn
+VSG,Vasco Da Gama,SBC,Bangalore Cy Jn
+HWH,Howrah Jn,ERS,Ernakulam Jn
+VSKP,Visakhapatnam,TPTY,Tirupati
+TPTY,Tirupati,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,KJM,Krishnarajapurm
+KJM,Krishnarajapurm,VSKP,Visakhapatnam
+BBS,Bhubaneswar,PUNE,Pune Jn
+SBG,Sahibganj Jn,DNR,Danapur
+DNR,Danapur,SBG,Sahibganj Jn
+BGP,Bhagalpur,DNR,Danapur
+DNR,Danapur,BGP,Bhagalpur
+ANVT,Anand Vihar Trm,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,ANVT,Anand Vihar Trm
+LKO,Lucknow Nr,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,LKO,Lucknow Nr
+LKO,Lucknow Nr,NDLS,New Delhi
+NDLS,New Delhi,LKO,Lucknow Nr
+DBG,Darbhanga Jn,DLI,Delhi
+DLI,Delhi,DBG,Darbhanga Jn
+DEE,Delhi S Rohilla,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,DEE,Delhi S Rohilla
+BJU,Barauni Jn,NDLS,New Delhi
+NDLS,New Delhi,BJU,Barauni Jn
+BKN,Bikaner Jn,HW,Haridwar Jn
+HW,Haridwar Jn,BKN,Bikaner Jn
+JU,Jodhpur Jn,JSM,Jaisalmer
+JSM,Jaisalmer,JU,Jodhpur Jn
+LKO,Lucknow Nr,NLDM,Nangal Dam
+NLDM,Nangal Dam,LKO,Lucknow Nr
+BSB,Varanasi Jn,CDG,Chandigarh
+CDG,Chandigarh,BSB,Varanasi Jn
+LKO,Lucknow Nr,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,LKO,Lucknow Nr
+GKP,Gorakhpur Jn,SGG,Sultanganj
+GKP,Gorakhpur Jn,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,GKP,Gorakhpur Jn
+CPR,Chhapra,LJN,Lucknow Ne
+LJN,Lucknow Ne,CPR,Chhapra
+CPR,Chhapra,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,CPR,Chhapra
+APDJ,Alipur Duar Jn,DBB,Dhubri
+DBB,Dhubri,APDJ,Alipur Duar Jn
+RNY,Rangiya Jn,DBRG,Dibrugarh
+DBRG,Dibrugarh,RNY,Rangiya Jn
+MS,Chennai Egmore,TEN,Tirunelveli
+TEN,Tirunelveli,MS,Chennai Egmore
+MAS,Chennai Central,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,MAS,Chennai Central
+TLGP,Talguppa,MYS,Mysore Jn
+GHY,Guwahati,KCVL,Kochuveli
+KCVL,Kochuveli,GHY,Guwahati
+YPR,Yesvantpur Jn,PVR,Pandharpur
+PVR,Pandharpur,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,YPR,Yesvantpur Jn
+UBL,Hubli Jn,VSG,Vasco Da Gama
+VSKP,Visakhapatnam,NDD,Nidadavolu Jn
+TPTY,Tirupati,SC,Secunderabad Jn
+MYS,Mysore Jn,TLGP,Talguppa
+MAS,Chennai Central,UBL,Hubli Jn
+UBL,Hubli Jn,MAS,Chennai Central
+COA,Kakinada Port,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,COA,Kakinada Port
+CHE,Srikakulam Road,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,CHE,Srikakulam Road
+PVP,Parvatipuram,DMM,Dharmavaram Jn
+DMM,Dharmavaram Jn,VSKP,Visakhapatnam
+AKP,Anakapalle,MTM,Machilipatnam
+BZA,Vijayawada Jn,VSKP,Visakhapatnam
+TPTY,Tirupati,RJY,Rajahmundry
+RJY,Rajahmundry,TPTY,Tirupati
+BDCR,Bhadrachalam Rd,SC,Secunderabad Jn
+SC,Secunderabad Jn,BDCR,Bhadrachalam Rd
+TPTY,Tirupati,VZM,Vizianagram Jn
+VZM,Vizianagram Jn,TPTY,Tirupati
+PURI,Puri,HWH,Howrah Jn
+BSP,Bilaspur Jn,BGKT,Bhagat Ki Kothi
+BGKT,Bhagat Ki Kothi,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,BKN,Bikaner Jn
+BKN,Bikaner Jn,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,PUNE,Pune Jn
+SBP,Sambalpur,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,SBP,Sambalpur
+PURI,Puri,SRC,Santragachi Jn
+SRC,Santragachi Jn,PURI,Puri
+BBS,Bhubaneswar,PNBE,Patna Jn
+PNBE,Patna Jn,BBS,Bhubaneswar
+VSKP,Visakhapatnam,SC,Secunderabad Jn
+SC,Secunderabad Jn,VSKP,Visakhapatnam
+BSP,Bilaspur Jn,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,BSP,Bilaspur Jn
+NDT,Nathdwara,UDZ,Udaipur City
+UDZ,Udaipur City,NDT,Nathdwara
+AII,Ajmer Jn,DEE,Delhi S Rohilla
+DEE,Delhi S Rohilla,AII,Ajmer Jn
+JP,Jaipur,UDZ,Udaipur City
+UDZ,Udaipur City,JP,Jaipur
+KOTA,Kota Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,KOTA,Kota Jn
+BTC,Balaghat Jn,JBP,Jabalpur
+JBP,Jabalpur,BTC,Balaghat Jn
+CSTM,Mumbai Cst,MAO,Madgaon
+MAO,Madgaon,CSTM,Mumbai Cst
+MAO,Madgaon,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,MAO,Madgaon
+DR,Dadar,SWV,Sawantwadi Road
+SWV,Sawantwadi Road,DR,Dadar
+DR,Dadar,PDY,Puducherry
+PDY,Puducherry,DR,Dadar
+CSTM,Mumbai Cst,PUNE,Pune Jn
+PUNE,Pune Jn,CSTM,Mumbai Cst
+LTT,Lokmanyatilak T,NED,H Sahib Nanded
+NED,H Sahib Nanded,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,KIK,Karaikal
+KIK,Karaikal,LTT,Lokmanyatilak T
+CSTM,Mumbai Cst,BBS,Bhubaneswar
+BBS,Bhubaneswar,CSTM,Mumbai Cst
+DR,Dadar,TEN,Tirunelveli
+TEN,Tirunelveli,DR,Dadar
+CSTM,Mumbai Cst,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,CSTM,Mumbai Cst
+BSL,Bhusaval Jn,PUNE,Pune Jn
+PUNE,Pune Jn,BSL,Bhusaval Jn
+CSTM,Mumbai Cst,MAS,Chennai Central
+MAS,Chennai Central,CSTM,Mumbai Cst
+SUR,Solapur Jn,BJP,Bijapur
+BJP,Bijapur,SUR,Solapur Jn
+PUNE,Pune Jn,DBG,Darbhanga Jn
+DBG,Darbhanga Jn,PUNE,Pune Jn
+DR,Dadar,MYS,Mysore Jn
+MYS,Mysore Jn,DR,Dadar
+PUNE,Pune Jn,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,PUNE,Pune Jn
+KOP,C Shahumharaj T,G,Gondia Jn
+G,Gondia Jn,KOP,C Shahumharaj T
+LTT,Lokmanyatilak T,MDU,Madurai Jn
+MDU,Madurai Jn,LTT,Lokmanyatilak T
+KOP,C Shahumharaj T,DHN,Dhanbad Jn
+DHN,Dhanbad Jn,KOP,C Shahumharaj T
+MRJ,Miraj Jn,UBL,Hubli Jn
+UBL,Hubli Jn,MRJ,Miraj Jn
+ADI,Ahmedabad Jn,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,ADI,Ahmedabad Jn
+SUR,Solapur Jn,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,SUR,Solapur Jn
+LTT,Lokmanyatilak T,AMH,Azamgarh
+AMH,Azamgarh,LTT,Lokmanyatilak T
+CSTM,Mumbai Cst,ASR,Amritsar Jn
+ASR,Amritsar Jn,CSTM,Mumbai Cst
+LTT,Lokmanyatilak T,CPR,Chhapra
+CPR,Chhapra,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,LTT,Lokmanyatilak T
+MS,Chennai Egmore,SA,Salem Jn
+SA,Salem Jn,MS,Chennai Egmore
+LTT,Lokmanyatilak T,DBG,Darbhanga Jn
+DBG,Darbhanga Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,FD,Faizabad Jn
+FD,Faizabad Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,ALD,Allahabad Jn
+ALD,Allahabad Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,BSB,Varanasi Jn
+BSB,Varanasi Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,MAS,Chennai Central
+MAS,Chennai Central,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,BIDR,Bidar
+BIDR,Bidar,LTT,Lokmanyatilak T
+PUNE,Pune Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,PUNE,Pune Jn
+VRL,Veraval,PUNE,Pune Jn
+PUNE,Pune Jn,VRL,Veraval
+BGKT,Bhagat Ki Kothi,PUNE,Pune Jn
+PUNE,Pune Jn,BGKT,Bhagat Ki Kothi
+BHUJ,Bhuj,PUNE,Pune Jn
+PUNE,Pune Jn,BHUJ,Bhuj
+CSTM,Mumbai Cst,BSB,Varanasi Jn
+BSB,Varanasi Jn,CSTM,Mumbai Cst
+ADI,Ahmedabad Jn,PUNE,Pune Jn
+PUNE,Pune Jn,ADI,Ahmedabad Jn
+PUNE,Pune Jn,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,PUNE,Pune Jn
+PUNE,Pune Jn,GWL,Gwalior
+GWL,Gwalior,PUNE,Pune Jn
+JHS,Jhansi Jn,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,JHS,Jhansi Jn
+KOAA,Kolkata,JHS,Jhansi Jn
+JHS,Jhansi Jn,KOAA,Kolkata
+GWL,Gwalior,BSB,Varanasi Jn
+BSB,Varanasi Jn,GWL,Gwalior
+JHS,Jhansi Jn,LJN,Lucknow Ne
+LJN,Lucknow Ne,JHS,Jhansi Jn
+GWL,Gwalior,GD,Gonda Jn
+GD,Gonda Jn,GWL,Gwalior
+BJU,Barauni Jn,GWL,Gwalior
+GWL,Gwalior,BJU,Barauni Jn
+INDB,Indore Jn Bg,GWL,Gwalior
+GWL,Gwalior,INDB,Indore Jn Bg
+LTT,Lokmanyatilak T,AJNI,Ajni
+AJNI,Ajni,LTT,Lokmanyatilak T
+NGP,Nagpur,JP,Jaipur
+JP,Jaipur,NGP,Nagpur
+LTT,Lokmanyatilak T,NZB,Nizamabad
+NZB,Nizamabad,LTT,Lokmanyatilak T
+NGP,Nagpur,REWA,Rewa
+REWA,Rewa,NGP,Nagpur
+JBP,Jabalpur,ABKP,Ambikapur
+ABKP,Ambikapur,JBP,Jabalpur
+ET,Itarsi Jn,BPL,Bhopal  Jn
+BPL,Bhopal  Jn,ET,Itarsi Jn
+CSTM,Mumbai Cst,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,CSTM,Mumbai Cst
+HYB,Hyderabad Decan,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,HYB,Hyderabad Decan
+CSTM,Mumbai Cst,SUR,Solapur Jn
+SUR,Solapur Jn,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,NGP,Nagpur
+NGP,Nagpur,CSTM,Mumbai Cst
+NGP,Nagpur,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,NGP,Nagpur
+PUNE,Pune Jn,AMI,Amravati
+AMI,Amravati,PUNE,Pune Jn
+PUNE,Pune Jn,LJN,Lucknow Ne
+LJN,Lucknow Ne,PUNE,Pune Jn
+SUR,Solapur Jn,UBL,Hubli Jn
+UBL,Hubli Jn,SUR,Solapur Jn
+JBP,Jabalpur,HWH,Howrah Jn
+HWH,Howrah Jn,JBP,Jabalpur
+JBP,Jabalpur,JAT,Jammu Tawi
+JAT,Jammu Tawi,JBP,Jabalpur
+JBP,Jabalpur,REWA,Rewa
+REWA,Rewa,JBP,Jabalpur
+ADI,Ahmedabad Jn,NGP,Nagpur
+NGP,Nagpur,ADI,Ahmedabad Jn
+SMNH,Somnath,JBP,Jabalpur
+JBP,Jabalpur,SMNH,Somnath
+INDB,Indore Jn Bg,JBP,Jabalpur
+JBP,Jabalpur,INDB,Indore Jn Bg
+JBP,Jabalpur,SGRL,Singrauli
+SGRL,Singrauli,JBP,Jabalpur
+REWA,Rewa,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,REWA,Rewa
+HBJ,Habibganj,NDLS,New Delhi
+NDLS,New Delhi,HBJ,Habibganj
+LJN,Lucknow Ne,NDLS,New Delhi
+NDLS,New Delhi,LJN,Lucknow Ne
+NDLS,New Delhi,KLK,Kalka
+KLK,Kalka,NDLS,New Delhi
+MAS,Chennai Central,MYS,Mysore Jn
+MYS,Mysore Jn,MAS,Chennai Central
+BCT,Mumbai Central,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,BCT,Mumbai Central
+NDLS,New Delhi,ASR,Amritsar Jn
+ASR,Amritsar Jn,NDLS,New Delhi
+NDLS,New Delhi,AII,Ajmer Jn
+AII,Ajmer Jn,NDLS,New Delhi
+NDLS,New Delhi,DDN,Dehradun
+DDN,Dehradun,NDLS,New Delhi
+HWH,Howrah Jn,RNC,Ranchi
+RNC,Ranchi,HWH,Howrah Jn
+HWH,Howrah Jn,BBN,Barabil
+BBN,Barabil,HWH,Howrah Jn
+HWH,Howrah Jn,PNBE,Patna Jn
+PNBE,Patna Jn,HWH,Howrah Jn
+PUNE,Pune Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,PUNE,Pune Jn
+MAS,Chennai Central,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,MAS,Chennai Central
+CNB,Kanpur Central,NDLS,New Delhi
+NDLS,New Delhi,CNB,Kanpur Central
+JP,Jaipur,AF,Agra Fort
+AF,Agra Fort,JP,Jaipur
+NDLS,New Delhi,LDH,Ludhiana Jn
+LDH,Ludhiana Jn,NDLS,New Delhi
+KGM,Kathgodam,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,KGM,Kathgodam
+HWH,Howrah Jn,NJP,New Jalpaiguri
+NJP,New Jalpaiguri,HWH,Howrah Jn
+NDLS,New Delhi,MOGA,Moga
+MOGA,Moga,NDLS,New Delhi
+NDLS,New Delhi,CDG,Chandigarh
+CDG,Chandigarh,NDLS,New Delhi
+NDLS,New Delhi,BTI,Bhatinda Jn
+BTI,Bhatinda Jn,NDLS,New Delhi
+DR,Dadar,MAO,Madgaon
+MAO,Madgaon,DR,Dadar
+HW,Haridwar Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,HW,Haridwar Jn
+NDLS,New Delhi,UHL,Una Himachal
+UHL,Una Himachal,NDLS,New Delhi
+HBJ,Habibganj,JBP,Jabalpur
+JBP,Jabalpur,HBJ,Habibganj
+HW,Haridwar Jn,UHL,Una Himachal
+UHL,Una Himachal,HW,Haridwar Jn
+AII,Ajmer Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,AII,Ajmer Jn
+GHY,Guwahati,JTTN,Jorhat Town
+JTTN,Jorhat Town,GHY,Guwahati
+RIG,Raigarh,G,Gondia Jn
+G,Gondia Jn,RIG,Raigarh
+DR,Dadar,AWB,Aurangabad
+AWB,Aurangabad,DR,Dadar
+HWH,Howrah Jn,BBS,Bhubaneswar
+BBS,Bhubaneswar,HWH,Howrah Jn
+CLT,Kozhikode,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,CLT,Kozhikode
+MAS,Chennai Central,BZA,Vijayawada Jn
+BZA,Vijayawada Jn,MAS,Chennai Central
+SBC,Bangalore Cy Jn,UBL,Hubli Jn
+UBL,Hubli Jn,SBC,Bangalore Cy Jn
+CAN,Kannur,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,CAN,Kannur
+MV,Mayiladuturai J,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,MV,Mayiladuturai J
+LTT,Lokmanyatilak T,HWH,Howrah Jn
+HWH,Howrah Jn,LTT,Lokmanyatilak T
+CSTM,Mumbai Cst,G,Gondia Jn
+G,Gondia Jn,CSTM,Mumbai Cst
+LTT,Lokmanyatilak T,LJN,Lucknow Ne
+LJN,Lucknow Ne,LTT,Lokmanyatilak T
+CSTM,Mumbai Cst,MMR,Manmad Jn
+MMR,Manmad Jn,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,AMI,Amravati
+AMI,Amravati,CSTM,Mumbai Cst
+PUNE,Pune Jn,NGP,Nagpur
+NGP,Nagpur,PUNE,Pune Jn
+LTT,Lokmanyatilak T,MMR,Manmad Jn
+MMR,Manmad Jn,LTT,Lokmanyatilak T
+JBP,Jabalpur,NZM,H Nizamuddin
+NZM,H Nizamuddin,JBP,Jabalpur
+PUNE,Pune Jn,HWH,Howrah Jn
+HWH,Howrah Jn,PUNE,Pune Jn
+DR,Dadar,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,DR,Dadar
+CSTM,Mumbai Cst,MAJN,Mangalore Jn
+MAJN,Mangalore Jn,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,FZR,Firozpur Cant
+FZR,Firozpur Cant,CSTM,Mumbai Cst
+LTT,Lokmanyatilak T,RJPB,Rajendranagar T
+RJPB,Rajendranagar T,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,SLN,Sultanpur
+SLN,Sultanpur,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,PURI,Puri
+PURI,Puri,LTT,Lokmanyatilak T
+KOP,C Shahumharaj T,NZM,H Nizamuddin
+NZM,H Nizamuddin,KOP,C Shahumharaj T
+PUNE,Pune Jn,PNBE,Patna Jn
+PNBE,Patna Jn,PUNE,Pune Jn
+HBJ,Habibganj,LTT,Lokmanyatilak T
+HBJ,Habibganj,NZM,H Nizamuddin
+NZM,H Nizamuddin,HBJ,Habibganj
+PUNE,Pune Jn,SUR,Solapur Jn
+SUR,Solapur Jn,PUNE,Pune Jn
+AMI,Amravati,JBP,Jabalpur
+JBP,Jabalpur,AMI,Amravati
+LTT,Lokmanyatilak T,AGC,Agra Cantt
+AGC,Agra Cantt,LTT,Lokmanyatilak T
+DR,Dadar,MS,Chennai Egmore
+MS,Chennai Egmore,DR,Dadar
+LTT,Lokmanyatilak T,HW,Haridwar Jn
+HW,Haridwar Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,PBH,Partapgarh Jn
+PBH,Partapgarh Jn,LTT,Lokmanyatilak T
+HWH,Howrah Jn,GWL,Gwalior
+GWL,Gwalior,HWH,Howrah Jn
+HWH,Howrah Jn,MTJ,Mathura Jn
+MTJ,Mathura Jn,HWH,Howrah Jn
+LJN,Lucknow Ne,AGC,Agra Cantt
+AGC,Agra Cantt,LJN,Lucknow Ne
+JBP,Jabalpur,AII,Ajmer Jn
+AII,Ajmer Jn,JBP,Jabalpur
+BPL,Bhopal  Jn,PBH,Partapgarh Jn
+PBH,Partapgarh Jn,BPL,Bhopal  Jn
+HBJ,Habibganj,REWA,Rewa
+REWA,Rewa,HBJ,Habibganj
+JBP,Jabalpur,CSTM,Mumbai Cst
+NDLS,New Delhi,JBP,Jabalpur
+JBP,Jabalpur,NDLS,New Delhi
+YPR,Yesvantpur Jn,JBP,Jabalpur
+JBP,Jabalpur,YPR,Yesvantpur Jn
+AF,Agra Fort,AII,Ajmer Jn
+AII,Ajmer Jn,AF,Agra Fort
+BPL,Bhopal  Jn,GWL,Gwalior
+GWL,Gwalior,BPL,Bhopal  Jn
+LTT,Lokmanyatilak T,KCVL,Kochuveli
+KCVL,Kochuveli,LTT,Lokmanyatilak T
+SHC,Saharsa Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,SHC,Saharsa Jn
+KGM,Kathgodam,JAT,Jammu Tawi
+JAT,Jammu Tawi,KGM,Kathgodam
+CNB,Kanpur Central,KGM,Kathgodam
+KGM,Kathgodam,CNB,Kanpur Central
+MFP,Muzaffarpur Jn,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,MFP,Muzaffarpur Jn
+YPR,Yesvantpur Jn,DEE,Delhi S Rohilla
+DEE,Delhi S Rohilla,YPR,Yesvantpur Jn
+DEE,Delhi S Rohilla,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,DEE,Delhi S Rohilla
+KCVL,Kochuveli,CDG,Chandigarh
+CDG,Chandigarh,KCVL,Kochuveli
+LTT,Lokmanyatilak T,SC,Secunderabad Jn
+SC,Secunderabad Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,LTT,Lokmanyatilak T
+AMH,Azamgarh,DLI,Delhi
+DLI,Delhi,AMH,Azamgarh
+BCT,Mumbai Central,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,BCT,Mumbai Central
+LKO,Lucknow Nr,CDG,Chandigarh
+CDG,Chandigarh,LKO,Lucknow Nr
+DBRG,Dibrugarh,NDLS,New Delhi
+NDLS,New Delhi,DBRG,Dibrugarh
+BSB,Varanasi Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,BSB,Varanasi Jn
+BCT,Mumbai Central,JP,Jaipur
+JP,Jaipur,BCT,Mumbai Central
+CDG,Chandigarh,ASR,Amritsar Jn
+ASR,Amritsar Jn,CDG,Chandigarh
+MAS,Chennai Central,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,MAS,Chennai Central
+HWH,Howrah Jn,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,HWH,Howrah Jn
+BDTS,Bandra Terminus,NZM,H Nizamuddin
+NZM,H Nizamuddin,BDTS,Bandra Terminus
+HWH,Howrah Jn,NDLS,New Delhi
+NDLS,New Delhi,HWH,Howrah Jn
+YPR,Yesvantpur Jn,KRBA,Korba
+KRBA,Korba,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,BGP,Bhagalpur
+BGP,Bhagalpur,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,KCVL,Kochuveli
+KCVL,Kochuveli,YPR,Yesvantpur Jn
+SDAH,Sealdah,NDLS,New Delhi
+NDLS,New Delhi,SDAH,Sealdah
+CSTM,Mumbai Cst,HWH,Howrah Jn
+HWH,Howrah Jn,CSTM,Mumbai Cst
+PUNE,Pune Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,PUNE,Pune Jn
+DEE,Delhi S Rohilla,JAT,Jammu Tawi
+JAT,Jammu Tawi,DEE,Delhi S Rohilla
+MAS,Chennai Central,NZM,H Nizamuddin
+NZM,H Nizamuddin,MAS,Chennai Central
+ALD,Allahabad Jn,NDLS,New Delhi
+NDLS,New Delhi,ALD,Allahabad Jn
+HWH,Howrah Jn,PURI,Puri
+JHS,Jhansi Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,JHS,Jhansi Jn
+BBS,Bhubaneswar,NDLS,New Delhi
+NDLS,New Delhi,BBS,Bhubaneswar
+ERS,Ernakulam Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,ERS,Ernakulam Jn
+SC,Secunderabad Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,SC,Secunderabad Jn
+KCVL,Kochuveli,DDN,Dehradun
+DDN,Dehradun,KCVL,Kochuveli
+YPR,Yesvantpur Jn,MAS,Chennai Central
+MAS,Chennai Central,YPR,Yesvantpur Jn
+SBC,Bangalore Cy Jn,PNBE,Patna Jn
+PNBE,Patna Jn,SBC,Bangalore Cy Jn
+HWH,Howrah Jn,JU,Jodhpur Jn
+JU,Jodhpur Jn,HWH,Howrah Jn
+RJPB,Rajendranagar T,NDLS,New Delhi
+NDLS,New Delhi,RJPB,Rajendranagar T
+HWH,Howrah Jn,KLK,Kalka
+KLK,Kalka,HWH,Howrah Jn
+SDAH,Sealdah,UDZ,Udaipur City
+UDZ,Udaipur City,SDAH,Sealdah
+SDAH,Sealdah,ASR,Amritsar Jn
+ASR,Amritsar Jn,SDAH,Sealdah
+KOAA,Kolkata,AGC,Agra Cantt
+AGC,Agra Cantt,KOAA,Kolkata
+KOAA,Kolkata,NLDM,Nangal Dam
+NLDM,Nangal Dam,KOAA,Kolkata
+HWH,Howrah Jn,DDN,Dehradun
+DDN,Dehradun,HWH,Howrah Jn
+SDAH,Sealdah,DLI,Delhi
+DLI,Delhi,SDAH,Sealdah
+HWH,Howrah Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,HWH,Howrah Jn
+HWH,Howrah Jn,ALY,Allahabad City
+ALY,Allahabad City,HWH,Howrah Jn
+BGP,Bhagalpur,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,BGP,Bhagalpur
+HWH,Howrah Jn,BHP,Bolpur S Niktn
+BHP,Bolpur S Niktn,HWH,Howrah Jn
+HWH,Howrah Jn,DHN,Dhanbad Jn
+DHN,Dhanbad Jn,HWH,Howrah Jn
+HWH,Howrah Jn,ASN,Asansol Jn
+ASN,Asansol Jn,HWH,Howrah Jn
+SDAH,Sealdah,NJP,New Jalpaiguri
+HDB,Haldibari,SDAH,Sealdah
+HWH,Howrah Jn,GHY,Guwahati
+GHY,Guwahati,HWH,Howrah Jn
+HWH,Howrah Jn,RPH,Rampur Hat
+RPH,Rampur Hat,HWH,Howrah Jn
+BGP,Bhagalpur,NDLS,New Delhi
+NDLS,New Delhi,BGP,Bhagalpur
+HWH,Howrah Jn,DNR,Danapur
+DNR,Danapur,HWH,Howrah Jn
+HWH,Howrah Jn,LKU,Lal Kuan
+LKU,Lal Kuan,HWH,Howrah Jn
+RJPB,Rajendranagar T,JAT,Jammu Tawi
+JAT,Jammu Tawi,RJPB,Rajendranagar T
+KOAA,Kolkata,ASR,Amritsar Jn
+ASR,Amritsar Jn,KOAA,Kolkata
+KOAA,Kolkata,PNBE,Patna Jn
+PNBE,Patna Jn,KOAA,Kolkata
+ASN,Asansol Jn,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,ASN,Asansol Jn
+KOAA,Kolkata,HDB,Haldibari
+HDB,Haldibari,KOAA,Kolkata
+PNBE,Patna Jn,RNC,Ranchi
+RNC,Ranchi,PNBE,Patna Jn
+BGP,Bhagalpur,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,BGP,Bhagalpur
+HWH,Howrah Jn,HW,Haridwar Jn
+HW,Haridwar Jn,HWH,Howrah Jn
+HWH,Howrah Jn,JSM,Jaisalmer
+JSM,Jaisalmer,HWH,Howrah Jn
+SDAH,Sealdah,RPH,Rampur Hat
+RPH,Rampur Hat,SDAH,Sealdah
+MAS,Chennai Central,ASN,Asansol Jn
+ASN,Asansol Jn,MAS,Chennai Central
+NJP,New Jalpaiguri,SDAH,Sealdah
+SDAH,Sealdah,ASN,Asansol Jn
+ASN,Asansol Jn,SDAH,Sealdah
+GAYA,Gaya Jn,MS,Chennai Egmore
+MS,Chennai Egmore,GAYA,Gaya Jn
+RGD,Rajgir,NDLS,New Delhi
+NDLS,New Delhi,RGD,Rajgir
+RJPB,Rajendranagar T,AII,Ajmer Jn
+AII,Ajmer Jn,RJPB,Rajendranagar T
+GAYA,Gaya Jn,NDLS,New Delhi
+NDLS,New Delhi,GAYA,Gaya Jn
+IPR,Islampur,NDLS,New Delhi
+NDLS,New Delhi,IPR,Islampur
+ALD,Allahabad Jn,JP,Jaipur
+JP,Jaipur,ALD,Allahabad Jn
+BSL,Bhusaval Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,BSL,Bhusaval Jn
+RIG,Raigarh,NZM,H Nizamuddin
+NZM,H Nizamuddin,RIG,Raigarh
+AII,Ajmer Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,AII,Ajmer Jn
+INDB,Indore Jn Bg,NZM,H Nizamuddin
+NZM,H Nizamuddin,INDB,Indore Jn Bg
+NED,H Sahib Nanded,ASR,Amritsar Jn
+ASR,Amritsar Jn,NED,H Sahib Nanded
+DBRT,Dibrugarh Town,NDLS,New Delhi
+NDLS,New Delhi,DBRT,Dibrugarh Town
+NDLS,New Delhi,JAT,Jammu Tawi
+JAT,Jammu Tawi,NDLS,New Delhi
+REWA,Rewa,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,REWA,Rewa
+TVC,Trivandrum Cntl,NZM,H Nizamuddin
+NZM,H Nizamuddin,TVC,Trivandrum Cntl
+RNC,Ranchi,NDLS,New Delhi
+NDLS,New Delhi,RNC,Ranchi
+BSP,Bilaspur Jn,NDLS,New Delhi
+NDLS,New Delhi,BSP,Bilaspur Jn
+HLZ,Haldia,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,HLZ,Haldia
+NDLS,New Delhi,UHP,Udhampur
+UHP,Udhampur,NDLS,New Delhi
+MKP,Manikpur Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,MKP,Manikpur Jn
+MAO,Madgaon,CDG,Chandigarh
+CDG,Chandigarh,MAO,Madgaon
+DEE,Delhi S Rohilla,BKN,Bikaner Jn
+BKN,Bikaner Jn,DEE,Delhi S Rohilla
+DLI,Delhi,JU,Jodhpur Jn
+JU,Jodhpur Jn,DLI,Delhi
+DEE,Delhi S Rohilla,JU,Jodhpur Jn
+JU,Jodhpur Jn,DEE,Delhi S Rohilla
+INDB,Indore Jn Bg,JU,Jodhpur Jn
+JU,Jodhpur Jn,INDB,Indore Jn Bg
+BKN,Bikaner Jn,JP,Jaipur
+JP,Jaipur,BKN,Bikaner Jn
+CNB,Kanpur Central,JAT,Jammu Tawi
+JAT,Jammu Tawi,CNB,Kanpur Central
+BDTS,Bandra Terminus,JAT,Jammu Tawi
+JAT,Jammu Tawi,BDTS,Bandra Terminus
+ADI,Ahmedabad Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,ADI,Ahmedabad Jn
+HAPA,Hapa,JAT,Jammu Tawi
+JAT,Jammu Tawi,HAPA,Hapa
+JAM,Jamnagar,JAT,Jammu Tawi
+JAT,Jammu Tawi,JAM,Jamnagar
+JU,Jodhpur Jn,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,JU,Jodhpur Jn
+DLI,Delhi,SGNR,Shri Ganganagar
+SGNR,Shri Ganganagar,DLI,Delhi
+KCVL,Kochuveli,ASR,Amritsar Jn
+ASR,Amritsar Jn,KCVL,Kochuveli
+NED,H Sahib Nanded,SGNR,Shri Ganganagar
+SGNR,Shri Ganganagar,NED,H Sahib Nanded
+JBN,Jogbani,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,JBN,Jogbani
+BKN,Bikaner Jn,DDR,Dadar
+DDR,Dadar,BKN,Bikaner Jn
+MFP,Muzaffarpur Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,MFP,Muzaffarpur Jn
+BKN,Bikaner Jn,KOAA,Kolkata
+KOAA,Kolkata,BKN,Bikaner Jn
+GHY,Guwahati,NDLS,New Delhi
+NDLS,New Delhi,GHY,Guwahati
+GHY,Guwahati,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,GHY,Guwahati
+TVC,Trivandrum Cntl,GHY,Guwahati
+GHY,Guwahati,TVC,Trivandrum Cntl
+SBC,Bangalore Cy Jn,GHY,Guwahati
+GHY,Guwahati,SBC,Bangalore Cy Jn
+GKP,Gorakhpur Jn,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,GKP,Gorakhpur Jn
+SC,Secunderabad Jn,GHY,Guwahati
+GHY,Guwahati,SC,Secunderabad Jn
+KOAA,Kolkata,GHY,Guwahati
+GHY,Guwahati,KOAA,Kolkata
+LTT,Lokmanyatilak T,KYQ,Kamakhya
+KYQ,Kamakhya,LTT,Lokmanyatilak T
+BJU,Barauni Jn,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,BJU,Barauni Jn
+NJP,New Jalpaiguri,NDLS,New Delhi
+NDLS,New Delhi,NJP,New Jalpaiguri
+KOAA,Kolkata,DBRG,Dibrugarh
+DBRG,Dibrugarh,KOAA,Kolkata
+GKP,Gorakhpur Jn,LJN,Lucknow Ne
+LJN,Lucknow Ne,GKP,Gorakhpur Jn
+LJN,Lucknow Ne,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,LJN,Lucknow Ne
+LJN,Lucknow Ne,R,Raipur Jn
+R,Raipur Jn,LJN,Lucknow Ne
+MFP,Muzaffarpur Jn,MUV,Manduadih
+MUV,Manduadih,MFP,Muzaffarpur Jn
+YPR,Yesvantpur Jn,LKO,Lucknow Nr
+LKO,Lucknow Nr,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,TPTY,Tirupati
+AF,Agra Fort,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,AF,Agra Fort
+DURG,Durg,JAT,Jammu Tawi
+JAT,Jammu Tawi,DURG,Durg
+YPR,Yesvantpur Jn,KYQ,Kamakhya
+KYQ,Kamakhya,YPR,Yesvantpur Jn
+GKP,Gorakhpur Jn,HSR,Hisar
+HSR,Hisar,GKP,Gorakhpur Jn
+MUV,Manduadih,NDLS,New Delhi
+NDLS,New Delhi,MUV,Manduadih
+DBG,Darbhanga Jn,NDLS,New Delhi
+NDLS,New Delhi,DBG,Darbhanga Jn
+SHC,Saharsa Jn,PNBE,Patna Jn
+PNBE,Patna Jn,SHC,Saharsa Jn
+JYG,Jaynagar,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,JYG,Jaynagar
+DBG,Darbhanga Jn,MYS,Mysore Jn
+MYS,Mysore Jn,DBG,Darbhanga Jn
+LJN,Lucknow Ne,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,LJN,Lucknow Ne
+GKP,Gorakhpur Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,SC,Secunderabad Jn
+GKP,Gorakhpur Jn,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,GKP,Gorakhpur Jn
+LJN,Lucknow Ne,BPL,Bhopal  Jn
+BPL,Bhopal  Jn,LJN,Lucknow Ne
+MAS,Chennai Central,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,MAS,Chennai Central
+MAS,Chennai Central,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,MAS,Chennai Central
+MS,Chennai Egmore,KKDI,Karaikkudi Jn
+KKDI,Karaikkudi Jn,MS,Chennai Egmore
+MYS,Mysore Jn,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,MYS,Mysore Jn
+MAS,Chennai Central,NDLS,New Delhi
+NDLS,New Delhi,MAS,Chennai Central
+LTT,Lokmanyatilak T,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,LTT,Lokmanyatilak T
+MAS,Chennai Central,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,MAS,Chennai Central
+TVC,Trivandrum Cntl,NDLS,New Delhi
+NDLS,New Delhi,TVC,Trivandrum Cntl
+SBC,Bangalore Cy Jn,NDLS,New Delhi
+NDLS,New Delhi,SBC,Bangalore Cy Jn
+YPR,Yesvantpur Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,YPR,Yesvantpur Jn
+MS,Chennai Egmore,CAPE,Kanyakumari
+CAPE,Kanyakumari,MS,Chennai Egmore
+MS,Chennai Egmore,MDU,Madurai Jn
+MDU,Madurai Jn,MS,Chennai Egmore
+CAPE,Kanyakumari,NZM,H Nizamuddin
+NZM,H Nizamuddin,CAPE,Kanyakumari
+CBE,Coimbatore Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,CBE,Coimbatore Jn
+MDU,Madurai Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,MDU,Madurai Jn
+ADI,Ahmedabad Jn,MAS,Chennai Central
+MAS,Chennai Central,ADI,Ahmedabad Jn
+NCJ,Nagercoil Jn,SHM,Shalimar
+SHM,Shalimar,NCJ,Nagercoil Jn
+MS,Chennai Egmore,SCT,Sengottai
+SCT,Sengottai,MS,Chennai Egmore
+HWH,Howrah Jn,TPJ,Tiruchchirapali
+TPJ,Tiruchchirapali,HWH,Howrah Jn
+HWH,Howrah Jn,CAPE,Kanyakumari
+CAPE,Kanyakumari,HWH,Howrah Jn
+MS,Chennai Egmore,NCJ,Nagercoil Jn
+NCJ,Nagercoil Jn,MS,Chennai Egmore
+MAS,Chennai Central,CPR,Chhapra
+CPR,Chhapra,MAS,Chennai Central
+MAS,Chennai Central,MTP,Metupalaiyam
+MTP,Metupalaiyam,MAS,Chennai Central
+SBC,Bangalore Cy Jn,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,SBC,Bangalore Cy Jn
+MDU,Madurai Jn,DDN,Dehradun
+DDN,Dehradun,MDU,Madurai Jn
+MAS,Chennai Central,NCJ,Nagercoil Jn
+NCJ,Nagercoil Jn,MAS,Chennai Central
+MAS,Chennai Central,SSPN,Sai P Nilayam
+SSPN,Sai P Nilayam,MAS,Chennai Central
+MS,Chennai Egmore,TN,Tuticorin
+TN,Tuticorin,MS,Chennai Egmore
+CSTM,Mumbai Cst,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,CSTM,Mumbai Cst
+HWH,Howrah Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,HWH,Howrah Jn
+GNT,Guntur Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,GNT,Guntur Jn
+TPTY,Tirupati,NZM,H Nizamuddin
+NZM,H Nizamuddin,TPTY,Tirupati
+GDR,Gudur Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,GDR,Gudur Jn
+BZA,Vijayawada Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,BZA,Vijayawada Jn
+VSKP,Visakhapatnam,BZA,Vijayawada Jn
+AII,Ajmer Jn,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,AII,Ajmer Jn
+HYB,Hyderabad Decan,NZM,H Nizamuddin
+NZM,H Nizamuddin,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,NDLS,New Delhi
+NDLS,New Delhi,HYB,Hyderabad Decan
+SBC,Bangalore Cy Jn,DWR,Dharwar
+DWR,Dharwar,SBC,Bangalore Cy Jn
+VSKP,Visakhapatnam,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,VSKP,Visakhapatnam
+PUNE,Pune Jn,NED,H Sahib Nanded
+NED,H Sahib Nanded,PUNE,Pune Jn
+SC,Secunderabad Jn,TPTY,Tirupati
+SC,Secunderabad Jn,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,SC,Secunderabad Jn
+COA,Kakinada Port,SC,Secunderabad Jn
+SC,Secunderabad Jn,COA,Kakinada Port
+VSG,Vasco Da Gama,PNBE,Patna Jn
+PNBE,Patna Jn,VSG,Vasco Da Gama
+GNT,Guntur Jn,VKB,Vikarabad Jn
+VKB,Vikarabad Jn,GNT,Guntur Jn
+TPTY,Tirupati,KRMR,Karimnagar
+KRMR,Karimnagar,TPTY,Tirupati
+TPTY,Tirupati,AMI,Amravati
+AMI,Amravati,TPTY,Tirupati
+NED,H Sahib Nanded,SRC,Santragachi Jn
+SRC,Santragachi Jn,NED,H Sahib Nanded
+SC,Secunderabad Jn,NGP,Nagpur
+NGP,Nagpur,SC,Secunderabad Jn
+SHM,Shalimar,SC,Secunderabad Jn
+SC,Secunderabad Jn,SHM,Shalimar
+CCT,Kakinada Town,SC,Secunderabad Jn
+SC,Secunderabad Jn,CCT,Kakinada Town
+UBL,Hubli Jn,KCVL,Kochuveli
+KCVL,Kochuveli,UBL,Hubli Jn
+VSG,Vasco Da Gama,NZM,H Nizamuddin
+NZM,H Nizamuddin,VSG,Vasco Da Gama
+MYS,Mysore Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,MYS,Mysore Jn
+KCG,Kacheguda,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,KCG,Kacheguda
+SC,Secunderabad Jn,PNBE,Patna Jn
+PNBE,Patna Jn,SC,Secunderabad Jn
+KCG,Kacheguda,CTO,Chittoor
+CTO,Chittoor,KCG,Kacheguda
+PURI,Puri,NDLS,New Delhi
+NDLS,New Delhi,PURI,Puri
+VSKP,Visakhapatnam,NZM,H Nizamuddin
+NZM,H Nizamuddin,VSKP,Visakhapatnam
+LTT,Lokmanyatilak T,HTE,Hatia
+HTE,Hatia,LTT,Lokmanyatilak T
+HWH,Howrah Jn,TATA,Tatanagar Jn
+TATA,Tatanagar Jn,HWH,Howrah Jn
+HTE,Hatia,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,HTE,Hatia
+DURG,Durg,NZM,H Nizamuddin
+NZM,H Nizamuddin,DURG,Durg
+HWH,Howrah Jn,PRR,Purulia Jn
+PRR,Purulia Jn,HWH,Howrah Jn
+MAS,Chennai Central,BBS,Bhubaneswar
+BBS,Bhubaneswar,MAS,Chennai Central
+DHN,Dhanbad Jn,BBS,Bhubaneswar
+BBS,Bhubaneswar,DHN,Dhanbad Jn
+ADI,Ahmedabad Jn,HWH,Howrah Jn
+HWH,Howrah Jn,ADI,Ahmedabad Jn
+HTE,Hatia,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,HTE,Hatia
+HWH,Howrah Jn,MAS,Chennai Central
+MAS,Chennai Central,HWH,Howrah Jn
+PURI,Puri,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,PURI,Puri
+BBS,Bhubaneswar,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,BBS,Bhubaneswar
+HWH,Howrah Jn,DGHA,Digha Flag Stn
+DGHA,Digha Flag Stn,HWH,Howrah Jn
+PUNE,Pune Jn,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,MAS,Chennai Central
+MAS,Chennai Central,BSP,Bilaspur Jn
+DURG,Durg,BPL,Bhopal  Jn
+BPL,Bhopal  Jn,DURG,Durg
+BSP,Bilaspur Jn,NGP,Nagpur
+NGP,Nagpur,BSP,Bilaspur Jn
+HWH,Howrah Jn,PDY,Puducherry
+PDY,Puducherry,HWH,Howrah Jn
+HWH,Howrah Jn,TIG,Titlagarh
+TIG,Titlagarh,HWH,Howrah Jn
+LTT,Lokmanyatilak T,BBS,Bhubaneswar
+BBS,Bhubaneswar,LTT,Lokmanyatilak T
+SRC,Santragachi Jn,PRR,Purulia Jn
+SHM,Shalimar,BJE,Bhojudih Jn
+BJE,Bhojudih Jn,SHM,Shalimar
+TATA,Tatanagar Jn,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,TATA,Tatanagar Jn
+BGY,Bangriposi,BBS,Bhubaneswar
+BBS,Bhubaneswar,BGY,Bangriposi
+BBS,Bhubaneswar,BLGR,Balangir
+BLGR,Balangir,BBS,Bhubaneswar
+PDY,Puducherry,BBS,Bhubaneswar
+BBS,Bhubaneswar,PDY,Puducherry
+BCT,Mumbai Central,ASR,Amritsar Jn
+ASR,Amritsar Jn,BCT,Mumbai Central
+PBR,Porbandar,HWH,Howrah Jn
+HWH,Howrah Jn,PBR,Porbandar
+BL,Valsad,HW,Haridwar Jn
+HW,Haridwar Jn,BL,Valsad
+INDB,Indore Jn Bg,NGP,Nagpur
+NGP,Nagpur,INDB,Indore Jn Bg
+ADI,Ahmedabad Jn,DLI,Delhi
+DLI,Delhi,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,ADI,Ahmedabad Jn
+INDB,Indore Jn Bg,JAT,Jammu Tawi
+JAT,Jammu Tawi,INDB,Indore Jn Bg
+BCT,Mumbai Central,ST,Surat
+ST,Surat,BCT,Mumbai Central
+BDTS,Bandra Terminus,ASR,Amritsar Jn
+ASR,Amritsar Jn,BDTS,Bandra Terminus
+BCT,Mumbai Central,BRC,Vadodara Jn
+BRC,Vadodara Jn,BCT,Mumbai Central
+BDTS,Bandra Terminus,ST,Surat
+ST,Surat,BDTS,Bandra Terminus
+GIMB,Gandhidham Bg,HWH,Howrah Jn
+HWH,Howrah Jn,GIMB,Gandhidham Bg
+PUNE,Pune Jn,JP,Jaipur
+JP,Jaipur,PUNE,Pune Jn
+BVC,Bhavnagar Trmus,ASN,Asansol Jn
+ASN,Asansol Jn,BVC,Bhavnagar Trmus
+BL,Valsad,CNB,Kanpur Central
+CNB,Kanpur Central,BL,Valsad
+ST,Surat,MHV,Mahuva Jn
+MHV,Mahuva Jn,ST,Surat
+ADI,Ahmedabad Jn,PNBE,Patna Jn
+PNBE,Patna Jn,ADI,Ahmedabad Jn
+PBR,Porbandar,SRC,Santragachi Jn
+SRC,Santragachi Jn,PBR,Porbandar
+BCT,Mumbai Central,NDLS,New Delhi
+NDLS,New Delhi,BCT,Mumbai Central
+BCT,Mumbai Central,NZM,H Nizamuddin
+NZM,H Nizamuddin,BCT,Mumbai Central
+ADI,Ahmedabad Jn,NDLS,New Delhi
+NDLS,New Delhi,ADI,Ahmedabad Jn
+DDR,Dadar,BHUJ,Bhuj
+BHUJ,Bhuj,DDR,Dadar
+NZM,H Nizamuddin,UDZ,Udaipur City
+UDZ,Udaipur City,NZM,H Nizamuddin
+MAS,Chennai Central,JP,Jaipur
+JP,Jaipur,MAS,Chennai Central
+CBE,Coimbatore Jn,JP,Jaipur
+JP,Jaipur,CBE,Coimbatore Jn
+BDTS,Bandra Terminus,BVC,Bhavnagar Trmus
+BVC,Bhavnagar Trmus,BDTS,Bandra Terminus
+INDB,Indore Jn Bg,JP,Jaipur
+JP,Jaipur,INDB,Indore Jn Bg
+MYS,Mysore Jn,JP,Jaipur
+JP,Jaipur,MYS,Mysore Jn
+ERS,Ernakulam Jn,AII,Ajmer Jn
+AII,Ajmer Jn,ERS,Ernakulam Jn
+BDTS,Bandra Terminus,JP,Jaipur
+JP,Jaipur,BDTS,Bandra Terminus
+DEE,Delhi S Rohilla,UDZ,Udaipur City
+UDZ,Udaipur City,DEE,Delhi S Rohilla
+AII,Ajmer Jn,CDG,Chandigarh
+CDG,Chandigarh,AII,Ajmer Jn
+JP,Jaipur,DEE,Delhi S Rohilla
+DEE,Delhi S Rohilla,JP,Jaipur
+SDAH,Sealdah,AII,Ajmer Jn
+AII,Ajmer Jn,SDAH,Sealdah
+DDR,Dadar,AII,Ajmer Jn
+AII,Ajmer Jn,DDR,Dadar
+GIMB,Gandhidham Bg,PURI,Puri
+PURI,Puri,GIMB,Gandhidham Bg
+BDTS,Bandra Terminus,UDZ,Udaipur City
+UDZ,Udaipur City,BDTS,Bandra Terminus
+HWH,Howrah Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,HWH,Howrah Jn
+HWH,Howrah Jn,SGNR,Shri Ganganagar
+SGNR,Shri Ganganagar,HWH,Howrah Jn
+HWH,Howrah Jn,MLDT,Malda Town
+MLDT,Malda Town,HWH,Howrah Jn
+HWH,Howrah Jn,AZ,Azimganj Jn
+AZ,Azimganj Jn,HWH,Howrah Jn
+HWH,Howrah Jn,KGM,Kathgodam
+KGM,Kathgodam,HWH,Howrah Jn
+HWH,Howrah Jn,RXL,Raxaul Jn
+RXL,Raxaul Jn,HWH,Howrah Jn
+HWH,Howrah Jn,GAYA,Gaya Jn
+GAYA,Gaya Jn,HWH,Howrah Jn
+HWH,Howrah Jn,BPL,Bhopal  Jn
+BPL,Bhopal  Jn,HWH,Howrah Jn
+HWH,Howrah Jn,SURI,Siuri
+SURI,Siuri,HWH,Howrah Jn
+HWH,Howrah Jn,BLGT,Balurghat
+BLGT,Balurghat,HWH,Howrah Jn
+HWH,Howrah Jn,JMP,Jamalpur Jn
+JMP,Jamalpur Jn,HWH,Howrah Jn
+SDAH,Sealdah,LGL,Lalgola
+LGL,Lalgola,SDAH,Sealdah
+SDAH,Sealdah,BUI,Ballia
+BUI,Ballia,SDAH,Sealdah
+DAKA,Dhaka,KOAA,Kolkata
+KOAA,Kolkata,DAKA,Dhaka
+KOAA,Kolkata,LGL,Lalgola
+LGL,Lalgola,KOAA,Kolkata
+KOAA,Kolkata,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,KOAA,Kolkata
+SDAH,Sealdah,BSB,Varanasi Jn
+BSB,Varanasi Jn,SDAH,Sealdah
+KOAA,Kolkata,JYG,Jaynagar
+JYG,Jaynagar,KOAA,Kolkata
+KOAA,Kolkata,AMH,Azamgarh
+AMH,Azamgarh,KOAA,Kolkata
+SDAH,Sealdah,NOQ,New Alipurduar
+NOQ,New Alipurduar,SDAH,Sealdah
+KOAA,Kolkata,RDP,Radhikapur
+RDP,Radhikapur,KOAA,Kolkata
+SDAH,Sealdah,NCB,New Cooch Behar
+NCB,New Cooch Behar,SDAH,Sealdah
+SDAH,Sealdah,APDJ,Alipur Duar Jn
+APDJ,Alipur Duar Jn,SDAH,Sealdah
+KOAA,Kolkata,JAT,Jammu Tawi
+JAT,Jammu Tawi,KOAA,Kolkata
+SDAH,Sealdah,MLDT,Malda Town
+MLDT,Malda Town,SDAH,Sealdah
+KOAA,Kolkata,SMI,Sitamarhi
+SMI,Sitamarhi,KOAA,Kolkata
+KOAA,Kolkata,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,KOAA,Kolkata
+KOAA,Kolkata,JBN,Jogbani
+JBN,Jogbani,KOAA,Kolkata
+KOAA,Kolkata,BLGT,Balurghat
+BLGT,Balurghat,KOAA,Kolkata
+SDAH,Sealdah,SHC,Saharsa Jn
+SHC,Saharsa Jn,SDAH,Sealdah
+SDAH,Sealdah,JYG,Jaynagar
+JYG,Jaynagar,SDAH,Sealdah
+JYG,Jaynagar,DNR,Danapur
+DNR,Danapur,JYG,Jaynagar
+RGD,Rajgir,DNR,Danapur
+DNR,Danapur,RGD,Rajgir
+PNBE,Patna Jn,KOTA,Kota Jn
+KOTA,Kota Jn,PNBE,Patna Jn
+BAKA,Banka,RJPB,Rajendranagar T
+RJPB,Rajendranagar T,BAKA,Banka
+NJP,New Jalpaiguri,DNR,Danapur
+DNR,Danapur,NJP,New Jalpaiguri
+KYQ,Kamakhya,DNR,Danapur
+DNR,Danapur,KYQ,Kamakhya
+PPTA,Patliputra,CDG,Chandigarh
+CDG,Chandigarh,PPTA,Patliputra
+NTSK,New Tinsukia Jn,RJPB,Rajendranagar T
+RJPB,Rajendranagar T,NTSK,New Tinsukia Jn
+DURG,Durg,RJPB,Rajendranagar T
+RJPB,Rajendranagar T,DURG,Durg
+DHN,Dhanbad Jn,TATA,Tatanagar Jn
+TATA,Tatanagar Jn,DHN,Dhanbad Jn
+DHN,Dhanbad Jn,FZR,Firozpur Cant
+FZR,Firozpur Cant,DHN,Dhanbad Jn
+DHN,Dhanbad Jn,PNBE,Patna Jn
+PNBE,Patna Jn,DHN,Dhanbad Jn
+BSB,Varanasi Jn,SGRL,Singrauli
+SGRL,Singrauli,BSB,Varanasi Jn
+BRKA,Barka Kana,PNBE,Patna Jn
+PNBE,Patna Jn,BRKA,Barka Kana
+DHN,Dhanbad Jn,ALLP,Alleppey
+ALLP,Alleppey,DHN,Dhanbad Jn
+RNC,Ranchi,BGP,Bhagalpur
+BGP,Bhagalpur,RNC,Ranchi
+MLDT,Malda Town,DLI,Delhi
+DLI,Delhi,MLDT,Malda Town
+MLDT,Malda Town,PNBE,Patna Jn
+PNBE,Patna Jn,MLDT,Malda Town
+DGHA,Digha Flag Stn,MLDT,Malda Town
+MLDT,Malda Town,DGHA,Digha Flag Stn
+BGP,Bhagalpur,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,BGP,Bhagalpur
+BGP,Bhagalpur,AII,Ajmer Jn
+AII,Ajmer Jn,BGP,Bhagalpur
+MLDT,Malda Town,ST,Surat
+ST,Surat,MLDT,Malda Town
+MLDT,Malda Town,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,MLDT,Malda Town
+ASN,Asansol Jn,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,ASN,Asansol Jn
+ASN,Asansol Jn,GD,Gonda Jn
+GD,Gonda Jn,ASN,Asansol Jn
+TATA,Tatanagar Jn,ASN,Asansol Jn
+ASN,Asansol Jn,TATA,Tatanagar Jn
+DLI,Delhi,ATT,Atari
+ATT,Atari,DLI,Delhi
+MLDT,Malda Town,NDLS,New Delhi
+NDLS,New Delhi,MLDT,Malda Town
+SMI,Sitamarhi,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,SMI,Sitamarhi
+RXL,Raxaul Jn,DLI,Delhi
+DLI,Delhi,RXL,Raxaul Jn
+CWA,Chhindwara Jn,DEE,Delhi S Rohilla
+DEE,Delhi S Rohilla,CWA,Chhindwara Jn
+DLI,Delhi,HSX,Hoshiarpur
+HSX,Hoshiarpur,DLI,Delhi
+SLN,Sultanpur,DLI,Delhi
+DLI,Delhi,SLN,Sultanpur
+DLI,Delhi,UHP,Udhampur
+UHP,Udhampur,DLI,Delhi
+DLI,Delhi,PTK,Pathankot
+PTK,Pathankot,DLI,Delhi
+DEE,Delhi S Rohilla,DDN,Dehradun
+DDN,Dehradun,DEE,Delhi S Rohilla
+KTW,Kotdwara,DLI,Delhi
+DLI,Delhi,KTW,Kotdwara
+DBRG,Dibrugarh,DLI,Delhi
+DLI,Delhi,DBRG,Dibrugarh
+DEE,Delhi S Rohilla,KLK,Kalka
+KLK,Kalka,DEE,Delhi S Rohilla
+DDN,Dehradun,ALD,Allahabad Jn
+ALD,Allahabad Jn,HW,Haridwar Jn
+HW,Haridwar Jn,ALD,Allahabad Jn
+KGM,Kathgodam,DDN,Dehradun
+DDN,Dehradun,KGM,Kathgodam
+CNB,Kanpur Central,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,CNB,Kanpur Central
+CNB,Kanpur Central,ASR,Amritsar Jn
+ASR,Amritsar Jn,CNB,Kanpur Central
+ALD,Allahabad Jn,MTC,Meerut City
+MTC,Meerut City,ALD,Allahabad Jn
+BSB,Varanasi Jn,LKO,Lucknow Nr
+LKO,Lucknow Nr,BSB,Varanasi Jn
+FD,Faizabad Jn,DLI,Delhi
+DLI,Delhi,FD,Faizabad Jn
+PBH,Partapgarh Jn,DLI,Delhi
+DLI,Delhi,PBH,Partapgarh Jn
+BDL,Vindhyachal,LKO,Lucknow Nr
+LKO,Lucknow Nr,BDL,Vindhyachal
+AGC,Agra Cantt,NDLS,New Delhi
+NDLS,New Delhi,AGC,Agra Cantt
+BSB,Varanasi Jn,GD,Gonda Jn
+GD,Gonda Jn,BSB,Varanasi Jn
+ALD,Allahabad Jn,LKO,Lucknow Nr
+LKO,Lucknow Nr,ALD,Allahabad Jn
+ALD,Allahabad Jn,CDG,Chandigarh
+CDG,Chandigarh,ALD,Allahabad Jn
+RGD,Rajgir,BSB,Varanasi Jn
+BSB,Varanasi Jn,RGD,Rajgir
+BSB,Varanasi Jn,BE,Bareilly
+BE,Bareilly,BSB,Varanasi Jn
+BSB,Varanasi Jn,NDLS,New Delhi
+NDLS,New Delhi,BSB,Varanasi Jn
+RMM,Rameswaram,BSB,Varanasi Jn
+BSB,Varanasi Jn,RMM,Rameswaram
+BSB,Varanasi Jn,DDN,Dehradun
+DDN,Dehradun,BSB,Varanasi Jn
+PRG,Prayag,BE,Bareilly
+BE,Bareilly,PRG,Prayag
+UJN,Ujjain Jn,DDN,Dehradun
+DDN,Dehradun,UJN,Ujjain Jn
+BE,Bareilly,BHUJ,Bhuj
+BHUJ,Bhuj,BE,Bareilly
+LTT,Lokmanyatilak T,BE,Bareilly
+BE,Bareilly,LTT,Lokmanyatilak T
+BE,Bareilly,NDLS,New Delhi
+NDLS,New Delhi,BE,Bareilly
+INDB,Indore Jn Bg,DDN,Dehradun
+DDN,Dehradun,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,BE,Bareilly
+BE,Bareilly,INDB,Indore Jn Bg
+NDLS,New Delhi,ROK,Rohtak Jn
+ROK,Rohtak Jn,NDLS,New Delhi
+SGRL,Singrauli,BE,Bareilly
+BE,Bareilly,SGRL,Singrauli
+BTI,Bhatinda Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,BTI,Bhatinda Jn
+KLK,Kalka,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,KLK,Kalka
+ALD,Allahabad Jn,SRE,Saharanpur
+SRE,Saharanpur,ALD,Allahabad Jn
+DLI,Delhi,BTI,Bhatinda Jn
+BTI,Bhatinda Jn,DLI,Delhi
+DLI,Delhi,UMB,Ambala Cant Jn
+UMB,Ambala Cant Jn,DLI,Delhi
+MFP,Muzaffarpur Jn,UMB,Ambala Cant Jn
+UMB,Ambala Cant Jn,MFP,Muzaffarpur Jn
+UMB,Ambala Cant Jn,SGNR,Shri Ganganagar
+SGNR,Shri Ganganagar,UMB,Ambala Cant Jn
+DLI,Delhi,AADR,Amb  Andaura
+AADR,Amb  Andaura,DLI,Delhi
+BE,Bareilly,DLI,Delhi
+DLI,Delhi,BE,Bareilly
+LKU,Lal Kuan,ASR,Amritsar Jn
+ASR,Amritsar Jn,LKU,Lal Kuan
+RKSH,Rishikesh,JAT,Jammu Tawi
+JAT,Jammu Tawi,RKSH,Rishikesh
+DEE,Delhi S Rohilla,FZR,Firozpur Cant
+FZR,Firozpur Cant,DEE,Delhi S Rohilla
+DDN,Dehradun,ASR,Amritsar Jn
+ASR,Amritsar Jn,DDN,Dehradun
+DLI,Delhi,JAT,Jammu Tawi
+JAT,Jammu Tawi,DLI,Delhi
+JYG,Jaynagar,ASR,Amritsar Jn
+ASR,Amritsar Jn,JYG,Jaynagar
+DLI,Delhi,JSM,Jaisalmer
+JSM,Jaisalmer,DLI,Delhi
+BME,Barmer,DLI,Delhi
+NDLS,New Delhi,JUC,Jalandhar City
+JUC,Jalandhar City,NDLS,New Delhi
+DEE,Delhi S Rohilla,BGKT,Bhagat Ki Kothi
+BGKT,Bhagat Ki Kothi,DEE,Delhi S Rohilla
+BKN,Bikaner Jn,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,BKN,Bikaner Jn
+BKN,Bikaner Jn,PURI,Puri
+PURI,Puri,BKN,Bikaner Jn
+RKSH,Rishikesh,SGNR,Shri Ganganagar
+SGNR,Shri Ganganagar,RKSH,Rishikesh
+SGNR,Shri Ganganagar,JAT,Jammu Tawi
+JAT,Jammu Tawi,SGNR,Shri Ganganagar
+CNB,Kanpur Central,BNW,Bhiwani
+BNW,Bhiwani,CNB,Kanpur Central
+DLI,Delhi,FKA,Fazilka
+FKA,Fazilka,DLI,Delhi
+BGKT,Bhagat Ki Kothi,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,BGKT,Bhagat Ki Kothi
+YPR,Yesvantpur Jn,BME,Barmer
+BME,Barmer,YPR,Yesvantpur Jn
+BSB,Varanasi Jn,JU,Jodhpur Jn
+JU,Jodhpur Jn,BSB,Varanasi Jn
+KLK,Kalka,BME,Barmer
+BME,Barmer,KLK,Kalka
+BGKT,Bhagat Ki Kothi,MBF,Munabao
+MBF,Munabao,BGKT,Bhagat Ki Kothi
+MFP,Muzaffarpur Jn,DDN,Dehradun
+DDN,Dehradun,MFP,Muzaffarpur Jn
+CPA,Kanpur Anwrganj,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,CPA,Kanpur Anwrganj
+GKP,Gorakhpur Jn,DDN,Dehradun
+DDN,Dehradun,GKP,Gorakhpur Jn
+MUV,Manduadih,LJN,Lucknow Ne
+LJN,Lucknow Ne,MUV,Manduadih
+LJN,Lucknow Ne,JBP,Jabalpur
+LJN,Lucknow Ne,CDG,Chandigarh
+CDG,Chandigarh,LJN,Lucknow Ne
+JSM,Jaisalmer,KGM,Kathgodam
+KGM,Kathgodam,JSM,Jaisalmer
+SHM,Shalimar,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,SHM,Shalimar
+MAU,Mau Jn,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,MAU,Mau Jn
+HTE,Hatia,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,HTE,Hatia
+RMR,Ramnagar,CDG,Chandigarh
+CDG,Chandigarh,RMR,Ramnagar
+HW,Haridwar Jn,RMR,Ramnagar
+RMR,Ramnagar,HW,Haridwar Jn
+DLI,Delhi,KGM,Kathgodam
+KGM,Kathgodam,DLI,Delhi
+LJN,Lucknow Ne,KGM,Kathgodam
+KGM,Kathgodam,LJN,Lucknow Ne
+GKP,Gorakhpur Jn,OKHA,Okha
+OKHA,Okha,GKP,Gorakhpur Jn
+KOAA,Kolkata,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,KOAA,Kolkata
+BGP,Bhagalpur,JAT,Jammu Tawi
+JAT,Jammu Tawi,BGP,Bhagalpur
+GKP,Gorakhpur Jn,MUV,Manduadih
+MUV,Manduadih,GKP,Gorakhpur Jn
+CPR,Chhapra,MTJ,Mathura Jn
+MTJ,Mathura Jn,CPR,Chhapra
+CPR,Chhapra,MUV,Manduadih
+MUV,Manduadih,CPR,Chhapra
+CPR,Chhapra,DLI,Delhi
+DLI,Delhi,CPR,Chhapra
+MUV,Manduadih,JBP,Jabalpur
+JBP,Jabalpur,MUV,Manduadih
+CPR,Chhapra,DURG,Durg
+DURG,Durg,CPR,Chhapra
+BJU,Barauni Jn,LJN,Lucknow Ne
+LJN,Lucknow Ne,BJU,Barauni Jn
+JBP,Jabalpur,LJN,Lucknow Ne
+YPR,Yesvantpur Jn,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,YPR,Yesvantpur Jn
+BJU,Barauni Jn,G,Gondia Jn
+G,Gondia Jn,BJU,Barauni Jn
+KOAA,Kolkata,DBG,Darbhanga Jn
+DBG,Darbhanga Jn,KOAA,Kolkata
+HWH,Howrah Jn,DBG,Darbhanga Jn
+DBG,Darbhanga Jn,HWH,Howrah Jn
+SHC,Saharsa Jn,ANDI,Adrsh Ngr Delhi
+ANDI,Adrsh Ngr Delhi,SHC,Saharsa Jn
+IZN,Izzatnagar,ASH,Aishbagh
+ASH,Aishbagh,IZN,Izzatnagar
+GD,Gonda Jn,BRY,Bareilly
+BRY,Bareilly,GD,Gonda Jn
+APDJ,Alipur Duar Jn,DLI,Delhi
+DLI,Delhi,APDJ,Alipur Duar Jn
+KYQ,Kamakhya,LEDO,Ledo
+LEDO,Ledo,KYQ,Kamakhya
+KYQ,Kamakhya,DBRG,Dibrugarh
+DBRG,Dibrugarh,KYQ,Kamakhya
+KYQ,Kamakhya,DKGN,Dekargaon
+DKGN,Dekargaon,KYQ,Kamakhya
+GHY,Guwahati,NHLN,Naharlagun
+NHLN,Naharlagun,GHY,Guwahati
+GAYA,Gaya Jn,KYQ,Kamakhya
+KYQ,Kamakhya,GAYA,Gaya Jn
+KYQ,Kamakhya,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,KYQ,Kamakhya
+MS,Chennai Egmore,GHY,Guwahati
+GHY,Guwahati,MS,Chennai Egmore
+BME,Barmer,GHY,Guwahati
+GHY,Guwahati,BME,Barmer
+OKHA,Okha,GHY,Guwahati
+GHY,Guwahati,OKHA,Okha
+PURI,Puri,GHY,Guwahati
+GHY,Guwahati,PURI,Puri
+PURI,Puri,KYQ,Kamakhya
+KYQ,Kamakhya,PURI,Puri
+LTT,Lokmanyatilak T,GHY,Guwahati
+GHY,Guwahati,LTT,Lokmanyatilak T
+GHY,Guwahati,JAT,Jammu Tawi
+JAT,Jammu Tawi,GHY,Guwahati
+SDAH,Sealdah,GHY,Guwahati
+GHY,Guwahati,SDAH,Sealdah
+RNC,Ranchi,KYQ,Kamakhya
+KYQ,Kamakhya,RNC,Ranchi
+KYQ,Kamakhya,DMV,Dimapur
+DMV,Dimapur,KYQ,Kamakhya
+GIMB,Gandhidham Bg,KYQ,Kamakhya
+KYQ,Kamakhya,GIMB,Gandhidham Bg
+KIR,Katihar Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,KIR,Katihar Jn
+HWH,Howrah Jn,KIR,Katihar Jn
+KIR,Katihar Jn,HWH,Howrah Jn
+KIR,Katihar Jn,PNBE,Patna Jn
+PNBE,Patna Jn,KIR,Katihar Jn
+KNE,Kishanganj,AII,Ajmer Jn
+AII,Ajmer Jn,KNE,Kishanganj
+KIR,Katihar Jn,SGUJ,Siliguri Jn
+SGUJ,Siliguri Jn,KIR,Katihar Jn
+DGHA,Digha Flag Stn,NJP,New Jalpaiguri
+NJP,New Jalpaiguri,DGHA,Digha Flag Stn
+NJP,New Jalpaiguri,SMI,Sitamarhi
+SMI,Sitamarhi,NJP,New Jalpaiguri
+DBB,Dhubri,SHTT,Silghat Town
+SHTT,Silghat Town,DBB,Dhubri
+SBC,Bangalore Cy Jn,DBRG,Dibrugarh
+DBRG,Dibrugarh,SBC,Bangalore Cy Jn
+DBRG,Dibrugarh,CDG,Chandigarh
+CDG,Chandigarh,DBRG,Dibrugarh
+CAPE,Kanyakumari,DBRG,Dibrugarh
+DBRG,Dibrugarh,CAPE,Kanyakumari
+NTSK,New Tinsukia Jn,LGH,Lalgarh Jn
+LGH,Lalgarh Jn,NTSK,New Tinsukia Jn
+MS,Chennai Egmore,DBRG,Dibrugarh
+DBRG,Dibrugarh,MS,Chennai Egmore
+DBRG,Dibrugarh,ASR,Amritsar Jn
+ASR,Amritsar Jn,DBRG,Dibrugarh
+JAJ,Jhajha,DBRG,Dibrugarh
+DBRG,Dibrugarh,JAJ,Jhajha
+HWH,Howrah Jn,DBRG,Dibrugarh
+DBRG,Dibrugarh,HWH,Howrah Jn
+MAS,Chennai Central,NSL,Nagarsol
+NSL,Nagarsol,MAS,Chennai Central
+MAS,Chennai Central,JAT,Jammu Tawi
+JAT,Jammu Tawi,MAS,Chennai Central
+MAS,Chennai Central,TPTY,Tirupati
+TPTY,Tirupati,MAS,Chennai Central
+MAS,Chennai Central,LKO,Lucknow Nr
+LJN,Lucknow Ne,MAS,Chennai Central
+MS,Chennai Egmore,RMM,Rameswaram
+RMM,Rameswaram,MS,Chennai Egmore
+MS,Chennai Egmore,TCN,Tiruchendur
+TCN,Tiruchendur,MS,Chennai Egmore
+MS,Chennai Egmore,PDY,Puducherry
+PDY,Puducherry,MS,Chennai Egmore
+MS,Chennai Egmore,JU,Jodhpur Jn
+JU,Jodhpur Jn,MS,Chennai Egmore
+MS,Chennai Egmore,GUV,Guruvayur
+GUV,Guruvayur,MS,Chennai Egmore
+MS,Chennai Egmore,KIK,Karaikal
+KIK,Karaikal,MS,Chennai Egmore
+MS,Chennai Egmore,TPJ,Tiruchchirapali
+TPJ,Tiruchchirapali,MS,Chennai Egmore
+MS,Chennai Egmore,MQ,Mannargudi
+MQ,Mannargudi,MS,Chennai Egmore
+MS,Chennai Egmore,MNM,Manamadurai Jn
+MNM,Manamadurai Jn,MS,Chennai Egmore
+MS,Chennai Egmore,TJ,Thanjavur
+TJ,Thanjavur,MS,Chennai Egmore
+MS,Chennai Egmore,VLNK,Vellankanni
+VLNK,Vellankanni,MS,Chennai Egmore
+KIK,Karaikal,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,KIK,Karaikal
+SBC,Bangalore Cy Jn,SMET,Shimoga Town
+SMET,Shimoga Town,SBC,Bangalore Cy Jn
+AII,Ajmer Jn,MYS,Mysore Jn
+MYS,Mysore Jn,AII,Ajmer Jn
+MYS,Mysore Jn,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,MYS,Mysore Jn
+SBC,Bangalore Cy Jn,TLGP,Talguppa
+TLGP,Talguppa,SBC,Bangalore Cy Jn
+MYS,Mysore Jn,BSB,Varanasi Jn
+BSB,Varanasi Jn,MYS,Mysore Jn
+MV,Mayiladuturai J,MYS,Mysore Jn
+MYS,Mysore Jn,MV,Mayiladuturai J
+TN,Tuticorin,MYS,Mysore Jn
+MYS,Mysore Jn,TN,Tuticorin
+SRR,Shoranur Jn,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,SRR,Shoranur Jn
+ERS,Ernakulam Jn,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,CAN,Kannur
+CAN,Kannur,ERS,Ernakulam Jn
+ALLP,Alleppey,CAN,Kannur
+CAN,Kannur,ALLP,Alleppey
+BKN,Bikaner Jn,KCVL,Kochuveli
+KCVL,Kochuveli,BKN,Bikaner Jn
+SBC,Bangalore Cy Jn,KCVL,Kochuveli
+KCVL,Kochuveli,SBC,Bangalore Cy Jn
+CAPE,Kanyakumari,JAT,Jammu Tawi
+JAT,Jammu Tawi,CAPE,Kanyakumari
+CSTM,Mumbai Cst,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,CSTM,Mumbai Cst
+VRL,Veraval,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,VRL,Veraval
+GIMB,Gandhidham Bg,NCJ,Nagercoil Jn
+NCJ,Nagercoil Jn,GIMB,Gandhidham Bg
+OKHA,Okha,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,OKHA,Okha
+CSTM,Mumbai Cst,NCJ,Nagercoil Jn
+NCJ,Nagercoil Jn,CSTM,Mumbai Cst
+GUV,Guruvayur,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,GUV,Guruvayur
+TVC,Trivandrum Cntl,PGTN,Palghat Town
+PGTN,Palghat Town,TVC,Trivandrum Cntl
+LTT,Lokmanyatilak T,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,LTT,Lokmanyatilak T
+TVC,Trivandrum Cntl,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,NIL,Nilambur Road
+NIL,Nilambur Road,TVC,Trivandrum Cntl
+KCG,Kacheguda,NCJ,Nagercoil Jn
+NCJ,Nagercoil Jn,KCG,Kacheguda
+ERS,Ernakulam Jn,PNBE,Patna Jn
+PNBE,Patna Jn,ERS,Ernakulam Jn
+CSTM,Mumbai Cst,CAPE,Kanyakumari
+CAPE,Kanyakumari,CSTM,Mumbai Cst
+ADI,Ahmedabad Jn,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,ADI,Ahmedabad Jn
+GIMB,Gandhidham Bg,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,GIMB,Gandhidham Bg
+BGKT,Bhagat Ki Kothi,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,JU,Jodhpur Jn
+YPR,Yesvantpur Jn,KAWR,Karwar
+KAWR,Karwar,YPR,Yesvantpur Jn
+SBC,Bangalore Cy Jn,CAN,Kannur
+CAN,Kannur,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,KAWR,Karwar
+KAWR,Karwar,SBC,Bangalore Cy Jn
+CAPE,Kanyakumari,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,CAPE,Kanyakumari
+YPR,Yesvantpur Jn,CAN,Kannur
+CAN,Kannur,YPR,Yesvantpur Jn
+AII,Ajmer Jn,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,AII,Ajmer Jn
+MYS,Mysore Jn,SUR,Solapur Jn
+SUR,Solapur Jn,MYS,Mysore Jn
+SBC,Bangalore Cy Jn,NCJ,Nagercoil Jn
+YPR,Yesvantpur Jn,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,KCG,Kacheguda
+KCG,Kacheguda,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,BIDR,Bidar
+BIDR,Bidar,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,PDY,Puducherry
+PDY,Puducherry,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,HRR,Harihar
+HRR,Harihar,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,SMET,Shimoga Town
+SMET,Shimoga Town,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,BKN,Bikaner Jn
+BKN,Bikaner Jn,YPR,Yesvantpur Jn
+SBC,Bangalore Cy Jn,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,SBC,Bangalore Cy Jn
+UBL,Hubli Jn,MYS,Mysore Jn
+MYS,Mysore Jn,UBL,Hubli Jn
+NED,H Sahib Nanded,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,NED,H Sahib Nanded
+MAQ,Mangalore Cntl,NCJ,Nagercoil Jn
+NCJ,Nagercoil Jn,MAQ,Mangalore Cntl
+NCJ,Nagercoil Jn,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,NCJ,Nagercoil Jn
+TN,Tuticorin,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,TN,Tuticorin
+RJT,Rajkot Jn,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,RJT,Rajkot Jn
+MQ,Mannargudi,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,MQ,Mannargudi
+RMM,Rameswaram,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,RMM,Rameswaram
+MAQ,Mangalore Cntl,JAT,Jammu Tawi
+JAT,Jammu Tawi,MAQ,Mangalore Cntl
+MS,Chennai Egmore,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,MS,Chennai Egmore
+RMM,Rameswaram,OKHA,Okha
+OKHA,Okha,RMM,Rameswaram
+TPTY,Tirupati,RMM,Rameswaram
+RMM,Rameswaram,TPTY,Tirupati
+TEN,Tirunelveli,JAT,Jammu Tawi
+PDY,Puducherry,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,PDY,Puducherry
+MS,Chennai Egmore,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,MS,Chennai Egmore
+PDY,Puducherry,CAPE,Kanyakumari
+CAPE,Kanyakumari,PDY,Puducherry
+BGKT,Bhagat Ki Kothi,MQ,Mannargudi
+MQ,Mannargudi,BGKT,Bhagat Ki Kothi
+SNSI,Sainagar Shirdi,SC,Secunderabad Jn
+SC,Secunderabad Jn,SNSI,Sainagar Shirdi
+HYB,Hyderabad Decan,RXL,Raxaul Jn
+RXL,Raxaul Jn,HYB,Hyderabad Decan
+SC,Secunderabad Jn,DBG,Darbhanga Jn
+DBG,Darbhanga Jn,SC,Secunderabad Jn
+PUNE,Pune Jn,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,PUNE,Pune Jn
+BBS,Bhubaneswar,SC,Secunderabad Jn
+SC,Secunderabad Jn,BBS,Bhubaneswar
+RJT,Rajkot Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,RJT,Rajkot Jn
+SC,Secunderabad Jn,KRNT,Kurnool City
+KRNT,Kurnool City,SC,Secunderabad Jn
+MUGR,Manuguru,SC,Secunderabad Jn
+SC,Secunderabad Jn,MUGR,Manuguru
+SC,Secunderabad Jn,SKZR,Sirpur Kagazngr
+SKZR,Sirpur Kagazngr,SC,Secunderabad Jn
+SC,Secunderabad Jn,BKN,Bikaner Jn
+BKN,Bikaner Jn,SC,Secunderabad Jn
+CSTM,Mumbai Cst,SC,Secunderabad Jn
+SC,Secunderabad Jn,CSTM,Mumbai Cst
+MMR,Manmad Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,MMR,Manmad Jn
+BVC,Bhavnagar Trmus,CCT,Kakinada Town
+CCT,Kakinada Town,BVC,Bhavnagar Trmus
+SNSI,Sainagar Shirdi,CCT,Kakinada Town
+CCT,Kakinada Town,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,BZA,Vijayawada Jn
+BZA,Vijayawada Jn,SNSI,Sainagar Shirdi
+SBC,Bangalore Cy Jn,CCT,Kakinada Town
+CCT,Kakinada Town,SBC,Bangalore Cy Jn
+MTM,Machilipatnam,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,MTM,Machilipatnam
+NS,Narasapur,NSL,Nagarsol
+NSL,Nagarsol,NS,Narasapur
+COA,Kakinada Port,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,COA,Kakinada Port
+BZA,Vijayawada Jn,UBL,Hubli Jn
+UBL,Hubli Jn,BZA,Vijayawada Jn
+TVC,Trivandrum Cntl,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,TVC,Trivandrum Cntl
+SC,Secunderabad Jn,BPQ,Balharshah
+BPQ,Balharshah,SC,Secunderabad Jn
+NCJ,Nagercoil Jn,SBC,Bangalore Cy Jn
+GNT,Guntur Jn,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,GNT,Guntur Jn
+MTM,Machilipatnam,SC,Secunderabad Jn
+SC,Secunderabad Jn,MTM,Machilipatnam
+NS,Narasapur,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,NS,Narasapur
+MYS,Mysore Jn,DWR,Dharwar
+DWR,Dharwar,MYS,Mysore Jn
+UBL,Hubli Jn,NZM,H Nizamuddin
+MYS,Mysore Jn,BGK,Bagalkot
+BGK,Bagalkot,MYS,Mysore Jn
+YPR,Yesvantpur Jn,VSG,Vasco Da Gama
+VSG,Vasco Da Gama,YPR,Yesvantpur Jn
+MAS,Chennai Central,VSG,Vasco Da Gama
+VSG,Vasco Da Gama,MAS,Chennai Central
+VSG,Vasco Da Gama,VLNK,Vellankanni
+VLNK,Vellankanni,VSG,Vasco Da Gama
+UBL,Hubli Jn,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,UBL,Hubli Jn
+UBL,Hubli Jn,SC,Secunderabad Jn
+SC,Secunderabad Jn,UBL,Hubli Jn
+TPTY,Tirupati,MTM,Machilipatnam
+MTM,Machilipatnam,TPTY,Tirupati
+NS,Narasapur,TPTY,Tirupati
+TPTY,Tirupati,ADB,Adilabad
+ADB,Adilabad,TPTY,Tirupati
+TPTY,Tirupati,MQ,Mannargudi
+MQ,Mannargudi,TPTY,Tirupati
+TPTY,Tirupati,KOP,C Shahumharaj T
+KOP,C Shahumharaj T,TPTY,Tirupati
+HYB,Hyderabad Decan,TPTY,Tirupati
+TPTY,Tirupati,HYB,Hyderabad Decan
+PURI,Puri,TPTY,Tirupati
+TPTY,Tirupati,PURI,Puri
+BSP,Bilaspur Jn,TPTY,Tirupati
+TPTY,Tirupati,BSP,Bilaspur Jn
+MAQ,Mangalore Cntl,KCG,Kacheguda
+KCG,Kacheguda,MAQ,Mangalore Cntl
+PNBE,Patna Jn,PAU,Purna Jn
+PAU,Purna Jn,PNBE,Patna Jn
+KCG,Kacheguda,MDU,Madurai Jn
+MDU,Madurai Jn,KCG,Kacheguda
+CSTM,Mumbai Cst,NED,H Sahib Nanded
+NED,H Sahib Nanded,CSTM,Mumbai Cst
+AWB,Aurangabad,NED,H Sahib Nanded
+NED,H Sahib Nanded,AWB,Aurangabad
+AWB,Aurangabad,RU,Renigunta Jn
+RU,Renigunta Jn,AWB,Aurangabad
+NED,H Sahib Nanded,BKN,Bikaner Jn
+BKN,Bikaner Jn,NED,H Sahib Nanded
+KCG,Kacheguda,AK,Akola Jn
+AK,Akola Jn,KCG,Kacheguda
+MS,Chennai Egmore,COA,Kakinada Port
+COA,Kakinada Port,MS,Chennai Egmore
+MS,Chennai Egmore,KCG,Kacheguda
+KCG,Kacheguda,MS,Chennai Egmore
+MMR,Manmad Jn,DAB,Dharmabad
+DAB,Dharmabad,MMR,Manmad Jn
+HWH,Howrah Jn,JDB,Jagdalpur
+JDB,Jagdalpur,HWH,Howrah Jn
+SRC,Santragachi Jn,AII,Ajmer Jn
+AII,Ajmer Jn,SRC,Santragachi Jn
+LTT,Lokmanyatilak T,SHM,Shalimar
+SHM,Shalimar,LTT,Lokmanyatilak T
+HWH,Howrah Jn,VSG,Vasco Da Gama
+VSG,Vasco Da Gama,HWH,Howrah Jn
+TATA,Tatanagar Jn,JAT,Jammu Tawi
+TATA,Tatanagar Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,TATA,Tatanagar Jn
+ROU,Rourkela,BBS,Bhubaneswar
+BBS,Bhubaneswar,ROU,Rourkela
+ROU,Rourkela,KRPU,Koraput
+KRPU,Koraput,ROU,Rourkela
+ROU,Rourkela,JAT,Jammu Tawi
+JAT,Jammu Tawi,ROU,Rourkela
+TATA,Tatanagar Jn,CPR,Chhapra
+CPR,Chhapra,TATA,Tatanagar Jn
+TATA,Tatanagar Jn,DNR,Danapur
+DNR,Danapur,TATA,Tatanagar Jn
+TATA,Tatanagar Jn,ALLP,Alleppey
+CPR,Chhapra,FBD,Farrukhabad
+FBD,Farrukhabad,CPR,Chhapra
+DURG,Durg,NTV,Nautanwa
+NTV,Nautanwa,DURG,Durg
+DURG,Durg,CNB,Kanpur Central
+CNB,Kanpur Central,DURG,Durg
+DURG,Durg,AII,Ajmer Jn
+AII,Ajmer Jn,DURG,Durg
+DRZ,Dalli Rajhara,R,Raipur Jn
+R,Raipur Jn,DRZ,Dalli Rajhara
+DURG,Durg,JDB,Jagdalpur
+JDB,Jagdalpur,DURG,Durg
+DURG,Durg,JP,Jaipur
+JP,Jaipur,DURG,Durg
+INDB,Indore Jn Bg,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,INDB,Indore Jn Bg
+BPL,Bhopal  Jn,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,BPL,Bhopal  Jn
+BSP,Bilaspur Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,BSP,Bilaspur Jn
+GAD,Gevra Road,NGP,Nagpur
+DURG,Durg,ABKP,Ambikapur
+ABKP,Ambikapur,DURG,Durg
+SBP,Sambalpur,RGDA,Rayagada
+RGDA,Rayagada,SBP,Sambalpur
+SBP,Sambalpur,PURI,Puri
+PURI,Puri,SBP,Sambalpur
+SBP,Sambalpur,NED,H Sahib Nanded
+NED,H Sahib Nanded,SBP,Sambalpur
+SBP,Sambalpur,BSB,Varanasi Jn
+BSB,Varanasi Jn,SBP,Sambalpur
+PURI,Puri,OKHA,Okha
+OKHA,Okha,PURI,Puri
+CKP,Chakradharpur,BBN,Barabil
+BBN,Barabil,CKP,Chakradharpur
+PURI,Puri,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,PURI,Puri
+BBS,Bhubaneswar,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,BBS,Bhubaneswar
+BBN,Barabil,PURI,Puri
+PURI,Puri,BBN,Barabil
+PURI,Puri,JYG,Jaynagar
+JYG,Jaynagar,PURI,Puri
+PURI,Puri,AII,Ajmer Jn
+AII,Ajmer Jn,PURI,Puri
+PURI,Puri,DURG,Durg
+DURG,Durg,PURI,Puri
+BBS,Bhubaneswar,JNRD,Junagarh Road
+JNRD,Junagarh Road,BBS,Bhubaneswar
+BBS,Bhubaneswar,JDB,Jagdalpur
+JDB,Jagdalpur,BBS,Bhubaneswar
+PURI,Puri,PNBE,Patna Jn
+PNBE,Patna Jn,PURI,Puri
+HTE,Hatia,PURI,Puri
+PURI,Puri,HTE,Hatia
+BBS,Bhubaneswar,SBC,Bangalore Cy Jn
+SBC,Bangalore Cy Jn,BBS,Bhubaneswar
+PURI,Puri,JU,Jodhpur Jn
+JU,Jodhpur Jn,PURI,Puri
+PURI,Puri,HW,Haridwar Jn
+HW,Haridwar Jn,PURI,Puri
+RMM,Rameswaram,BBS,Bhubaneswar
+BBS,Bhubaneswar,RMM,Rameswaram
+VSKP,Visakhapatnam,GIMB,Gandhidham Bg
+GIMB,Gandhidham Bg,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,ASR,Amritsar Jn
+ASR,Amritsar Jn,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,NED,H Sahib Nanded
+NED,H Sahib Nanded,VSKP,Visakhapatnam
+TATA,Tatanagar Jn,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,TATA,Tatanagar Jn
+KRBA,Korba,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,KRBA,Korba
+VSKP,Visakhapatnam,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,QLN,Kollam Jn
+QLN,Kollam Jn,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,BGKT,Bhagat Ki Kothi
+BGKT,Bhagat Ki Kothi,VSKP,Visakhapatnam
+RNC,Ranchi,JYG,Jaynagar
+JYG,Jaynagar,RNC,Ranchi
+RNC,Ranchi,LTT,Lokmanyatilak T
+LTT,Lokmanyatilak T,RNC,Ranchi
+RNC,Ranchi,BSB,Varanasi Jn
+BSB,Varanasi Jn,RNC,Ranchi
+HWH,Howrah Jn,HTE,Hatia
+HTE,Hatia,HWH,Howrah Jn
+RNC,Ranchi,DUMK,Dumka
+DUMK,Dumka,RNC,Ranchi
+PNBE,Patna Jn,HTE,Hatia
+HTE,Hatia,PNBE,Patna Jn
+RJPB,Rajendranagar T,HTE,Hatia
+HTE,Hatia,RJPB,Rajendranagar T
+RNC,Ranchi,NJP,New Jalpaiguri
+NJP,New Jalpaiguri,RNC,Ranchi
+RNC,Ranchi,AII,Ajmer Jn
+AII,Ajmer Jn,RNC,Ranchi
+HWH,Howrah Jn,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,HWH,Howrah Jn
+IPR,Islampur,RJPB,Rajendranagar T
+RJPB,Rajendranagar T,IPR,Islampur
+MRIJ,Murliganj,PNBE,Patna Jn
+PNBE,Patna Jn,MRIJ,Murliganj
+BCT,Mumbai Central,OKHA,Okha
+OKHA,Okha,BCT,Mumbai Central
+BDTS,Bandra Terminus,JAM,Jamnagar
+JAM,Jamnagar,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,DDN,Dehradun
+DDN,Dehradun,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,LJN,Lucknow Ne
+LJN,Lucknow Ne,BDTS,Bandra Terminus
+BCT,Mumbai Central,FZR,Firozpur Cant
+FZR,Firozpur Cant,BCT,Mumbai Central
+ADI,Ahmedabad Jn,HW,Haridwar Jn
+HW,Haridwar Jn,ADI,Ahmedabad Jn
+BL,Valsad,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,BL,Valsad
+BDTS,Bandra Terminus,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,BDTS,Bandra Terminus
+ST,Surat,CPR,Chhapra
+CPR,Chhapra,ST,Surat
+ST,Surat,BGP,Bhagalpur
+BGP,Bhagalpur,ST,Surat
+BDTS,Bandra Terminus,PNBE,Patna Jn
+PNBE,Patna Jn,BDTS,Bandra Terminus
+BL,Valsad,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,BL,Valsad
+ST,Surat,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,ST,Surat
+BL,Valsad,JU,Jodhpur Jn
+JU,Jodhpur Jn,BL,Valsad
+UDN,Udhna Jn,BSB,Varanasi Jn
+BSB,Varanasi Jn,UDN,Udhna Jn
+ST,Surat,JAM,Jamnagar
+JAM,Jamnagar,ST,Surat
+BDTS,Bandra Terminus,RMR,Ramnagar
+RMR,Ramnagar,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,BGKT,Bhagat Ki Kothi
+BGKT,Bhagat Ki Kothi,BDTS,Bandra Terminus
+ADI,Ahmedabad Jn,UHP,Udhampur
+UHP,Udhampur,ADI,Ahmedabad Jn
+BDTS,Bandra Terminus,BHUJ,Bhuj
+BHUJ,Bhuj,BDTS,Bandra Terminus
+ADI,Ahmedabad Jn,DBG,Darbhanga Jn
+DBG,Darbhanga Jn,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,BSB,Varanasi Jn
+BSB,Varanasi Jn,ADI,Ahmedabad Jn
+SC,Secunderabad Jn,PBR,Porbandar
+PBR,Porbandar,SC,Secunderabad Jn
+BCT,Mumbai Central,PBR,Porbandar
+PBR,Porbandar,BCT,Mumbai Central
+ADI,Ahmedabad Jn,VRL,Veraval
+VRL,Veraval,ADI,Ahmedabad Jn
+SMNH,Somnath,OKHA,Okha
+OKHA,Okha,SMNH,Somnath
+KCVL,Kochuveli,BVC,Bhavnagar Trmus
+BVC,Bhavnagar Trmus,KCVL,Kochuveli
+KCVL,Kochuveli,PBR,Porbandar
+PBR,Porbandar,KCVL,Kochuveli
+PBR,Porbandar,DEE,Delhi S Rohilla
+DEE,Delhi S Rohilla,PBR,Porbandar
+PBR,Porbandar,MFP,Muzaffarpur Jn
+MFP,Muzaffarpur Jn,PBR,Porbandar
+INDB,Indore Jn Bg,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,CDG,Chandigarh
+CDG,Chandigarh,INDB,Indore Jn Bg
+GNC,Gandhinagar Cap,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,GNC,Gandhinagar Cap
+PUNE,Pune Jn,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,PUNE,Pune Jn
+INDB,Indore Jn Bg,RJPB,Rajendranagar T
+RJPB,Rajendranagar T,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,HBJ,Habibganj
+HBJ,Habibganj,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,ASR,Amritsar Jn
+ASR,Amritsar Jn,INDB,Indore Jn Bg
+UDZ,Udaipur City,RTM,Ratlam Jn
+INDB,Indore Jn Bg,UDZ,Udaipur City
+UDZ,Udaipur City,INDB,Indore Jn Bg
+ADI,Ahmedabad Jn,LKO,Lucknow Nr
+LKO,Lucknow Nr,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,SLN,Sultanpur
+SLN,Sultanpur,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,GKP,Gorakhpur Jn
+GKP,Gorakhpur Jn,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,AII,Ajmer Jn
+AII,Ajmer Jn,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,KOAA,Kolkata
+KOAA,Kolkata,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,ALD,Allahabad Jn
+ALD,Allahabad Jn,ADI,Ahmedabad Jn
+BDTS,Bandra Terminus,GIMB,Gandhidham Bg
+GIMB,Gandhidham Bg,BDTS,Bandra Terminus
+OKHA,Okha,DDN,Dehradun
+DDN,Dehradun,OKHA,Okha
+TN,Tuticorin,OKHA,Okha
+OKHA,Okha,TN,Tuticorin
+OKHA,Okha,BSB,Varanasi Jn
+BSB,Varanasi Jn,OKHA,Okha
+OKHA,Okha,JP,Jaipur
+JP,Jaipur,OKHA,Okha
+OKHA,Okha,NDT,Nathdwara
+NDT,Nathdwara,OKHA,Okha
+TEN,Tirunelveli,HAPA,Hapa
+HAPA,Hapa,TEN,Tirunelveli
+RJT,Rajkot Jn,DEE,Delhi S Rohilla
+DEE,Delhi S Rohilla,RJT,Rajkot Jn
+UDZ,Udaipur City,NJP,New Jalpaiguri
+NJP,New Jalpaiguri,UDZ,Udaipur City
+KOAA,Kolkata,AII,Ajmer Jn
+AII,Ajmer Jn,KOAA,Kolkata
+AII,Ajmer Jn,HW,Haridwar Jn
+HW,Haridwar Jn,AII,Ajmer Jn
+AII,Ajmer Jn,ASR,Amritsar Jn
+ASR,Amritsar Jn,AII,Ajmer Jn
+RTM,Ratlam Jn,AII,Ajmer Jn
+AII,Ajmer Jn,RTM,Ratlam Jn
+SHM,Shalimar,UDZ,Udaipur City
+UDZ,Udaipur City,SHM,Shalimar
+KURJ,Khajuraho,UDZ,Udaipur City
+UDZ,Udaipur City,KURJ,Khajuraho
+JP,Jaipur,KYQ,Kamakhya
+KYQ,Kamakhya,JP,Jaipur
+JP,Jaipur,BPL,Bhopal  Jn
+BPL,Bhopal  Jn,JP,Jaipur
+JP,Jaipur,SC,Secunderabad Jn
+SC,Secunderabad Jn,JP,Jaipur
+JP,Jaipur,LJN,Lucknow Ne
+LJN,Lucknow Ne,JP,Jaipur
+JP,Jaipur,CDG,Chandigarh
+CDG,Chandigarh,JP,Jaipur
+KOTA,Kota Jn,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,KOTA,Kota Jn
+KOTA,Kota Jn,JAT,Jammu Tawi
+JAT,Jammu Tawi,KOTA,Kota Jn
+KOTA,Kota Jn,UHP,Udhampur
+UHP,Udhampur,KOTA,Kota Jn
+UDZ,Udaipur City,ADI,Ahmedabad Jn
+ADIJ,Ahmedabad Mg,UDZ,Udaipur City
+SUR,Solapur Jn,G,Gondia Jn
+RBL,Rae Bareli Jn,LTT,Lokmanyatilak T
+KURJ,Khajuraho,BSB,Varanasi Jn
+BSB,Varanasi Jn,KURJ,Khajuraho
+INDB,Indore Jn Bg,BIX,Bhind
+BIX,Bhind,INDB,Indore Jn Bg
+CSTM,Mumbai Cst,LUR,Latur
+LUR,Latur,CSTM,Mumbai Cst
+LTT,Lokmanyatilak T,NZM,H Nizamuddin
+NZM,H Nizamuddin,LTT,Lokmanyatilak T
+BSL,Bhusaval Jn,NGP,Nagpur
+NGP,Nagpur,BSL,Bhusaval Jn
+LTT,Lokmanyatilak T,KRMI,Karmali
+KRMI,Karmali,LTT,Lokmanyatilak T
+GNT,Guntur Jn,KCG,Kacheguda
+KCG,Kacheguda,GNT,Guntur Jn
+TPTY,Tirupati,KCG,Kacheguda
+KCG,Kacheguda,TPTY,Tirupati
+PUNE,Pune Jn,MUV,Manduadih
+MUV,Manduadih,PUNE,Pune Jn
+SUR,Solapur Jn,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,SUR,Solapur Jn
+BPL,Bhopal  Jn,DMO,Damoh
+DMO,Damoh,BPL,Bhopal  Jn
+BPL,Bhopal  Jn,INDB,Indore Jn Bg
+INDB,Indore Jn Bg,BPL,Bhopal  Jn
+SDAH,Sealdah,PURI,Puri
+PURI,Puri,SDAH,Sealdah
+MAS,Chennai Central,MDU,Madurai Jn
+MDU,Madurai Jn,MAS,Chennai Central
+SHM,Shalimar,PNBE,Patna Jn
+PNBE,Patna Jn,SHM,Shalimar
+BKN,Bikaner Jn,HWH,Howrah Jn
+PPTA,Patliputra,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,PPTA,Patliputra
+CSTM,Mumbai Cst,PNBE,Patna Jn
+DEE,Delhi S Rohilla,UHP,Udhampur
+UHP,Udhampur,DEE,Delhi S Rohilla
+PDY,Puducherry,NDLS,New Delhi
+NDLS,New Delhi,PDY,Puducherry
+BSB,Varanasi Jn,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,BSB,Varanasi Jn
+GAYA,Gaya Jn,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,GAYA,Gaya Jn
+NHLN,Naharlagun,NDLS,New Delhi
+NDLS,New Delhi,NHLN,Naharlagun
+CNB,Kanpur Central,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,CNB,Kanpur Central
+KURJ,Khajuraho,NZM,H Nizamuddin
+BDTS,Bandra Terminus,CDG,Chandigarh
+CDG,Chandigarh,BDTS,Bandra Terminus
+LJN,Lucknow Ne,MTC,Meerut City
+MTC,Meerut City,LJN,Lucknow Ne
+SNSI,Sainagar Shirdi,KLK,Kalka
+KLK,Kalka,SNSI,Sainagar Shirdi
+NED,H Sahib Nanded,UHL,Una Himachal
+UHL,Una Himachal,NED,H Sahib Nanded
+NDLS,New Delhi,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,NDLS,New Delhi
+BKN,Bikaner Jn,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,BKN,Bikaner Jn
+JU,Jodhpur Jn,JP,Jaipur
+JP,Jaipur,JU,Jodhpur Jn
+JSM,Jaisalmer,BKN,Bikaner Jn
+BKN,Bikaner Jn,JSM,Jaisalmer
+JU,Jodhpur Jn,GIMB,Gandhidham Bg
+GIMB,Gandhidham Bg,JU,Jodhpur Jn
+RDP,Radhikapur,ANVT,Anand Vihar Trm
+MAS,Chennai Central,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,MAS,Chennai Central
+KGP,Kharagpur Jn,VM,Villupuram Jn
+VM,Villupuram Jn,KGP,Kharagpur Jn
+PRR,Purulia Jn,VM,Villupuram Jn
+VM,Villupuram Jn,PRR,Purulia Jn
+MAQ,Mangalore Cntl,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,MAQ,Mangalore Cntl
+MAS,Chennai Central,NJP,New Jalpaiguri
+NJP,New Jalpaiguri,MAS,Chennai Central
+MAS,Chennai Central,HLZ,Haldia
+HLZ,Haldia,MAS,Chennai Central
+TPTY,Tirupati,CBE,Coimbatore Jn
+CBE,Coimbatore Jn,TPTY,Tirupati
+SBC,Bangalore Cy Jn,TPTY,Tirupati
+TPTY,Tirupati,SBC,Bangalore Cy Jn
+BSP,Bilaspur Jn,TEN,Tirunelveli
+TEN,Tirunelveli,BSP,Bilaspur Jn
+RMM,Rameswaram,CAPE,Kanyakumari
+CAPE,Kanyakumari,RMM,Rameswaram
+TPJ,Tiruchchirapali,TEN,Tirunelveli
+TEN,Tirunelveli,TPJ,Tiruchchirapali
+MAS,Chennai Central,BKN,Bikaner Jn
+BKN,Bikaner Jn,MAS,Chennai Central
+MAO,Madgaon,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,MAO,Madgaon
+MAS,Chennai Central,ALLP,Alleppey
+ALLP,Alleppey,MAS,Chennai Central
+TVC,Trivandrum Cntl,SHM,Shalimar
+SHM,Shalimar,TVC,Trivandrum Cntl
+INDB,Indore Jn Bg,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,INDB,Indore Jn Bg
+KRBA,Korba,TVC,Trivandrum Cntl
+TVC,Trivandrum Cntl,KRBA,Korba
+MAS,Chennai Central,ED,Erode Jn
+ED,Erode Jn,MAS,Chennai Central
+MAS,Chennai Central,PLNI,Palani
+PLNI,Palani,MAS,Chennai Central
+YPR,Yesvantpur Jn,SVDK,Shmata Vd Katra
+SVDK,Shmata Vd Katra,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,CDG,Chandigarh
+CDG,Chandigarh,YPR,Yesvantpur Jn
+CDG,Chandigarh,MDU,Madurai Jn
+SBC,Bangalore Cy Jn,NZM,H Nizamuddin
+NZM,H Nizamuddin,SBC,Bangalore Cy Jn
+YPR,Yesvantpur Jn,JP,Jaipur
+JP,Jaipur,YPR,Yesvantpur Jn
+VSKP,Visakhapatnam,MAS,Chennai Central
+MAS,Chennai Central,VSKP,Visakhapatnam
+HWH,Howrah Jn,SBP,Sambalpur
+SBP,Sambalpur,HWH,Howrah Jn
+SRC,Santragachi Jn,MAS,Chennai Central
+MAS,Chennai Central,SRC,Santragachi Jn
+PRDP,Paradip,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,PRDP,Paradip
+SRC,Santragachi Jn,PRDP,Paradip
+PRDP,Paradip,SRC,Santragachi Jn
+BSP,Bilaspur Jn,ERS,Ernakulam Jn
+ERS,Ernakulam Jn,BSP,Bilaspur Jn
+HWH,Howrah Jn,MYS,Mysore Jn
+MYS,Mysore Jn,HWH,Howrah Jn
+SHM,Shalimar,MAS,Chennai Central
+MAS,Chennai Central,SHM,Shalimar
+PURI,Puri,ST,Surat
+ST,Surat,PURI,Puri
+BHUJ,Bhuj,SHM,Shalimar
+SHM,Shalimar,BHUJ,Bhuj
+HWH,Howrah Jn,SSPN,Sai P Nilayam
+SSPN,Sai P Nilayam,HWH,Howrah Jn
+SHM,Shalimar,PURI,Puri
+PURI,Puri,SHM,Shalimar
+BSP,Bilaspur Jn,PNBE,Patna Jn
+PNBE,Patna Jn,BSP,Bilaspur Jn
+PUNE,Pune Jn,HTE,Hatia
+HTE,Hatia,PUNE,Pune Jn
+SRC,Santragachi Jn,MAQ,Mangalore Cntl
+MAQ,Mangalore Cntl,SRC,Santragachi Jn
+SHM,Shalimar,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,SHM,Shalimar
+SRC,Santragachi Jn,TPTY,Tirupati
+TPTY,Tirupati,SRC,Santragachi Jn
+SRC,Santragachi Jn,ANVT,Anand Vihar Trm
+ANVT,Anand Vihar Trm,SRC,Santragachi Jn
+PURI,Puri,MAS,Chennai Central
+MAS,Chennai Central,PURI,Puri
+BBS,Bhubaneswar,TPTY,Tirupati
+TPTY,Tirupati,BBS,Bhubaneswar
+DGHA,Digha Flag Stn,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,DGHA,Digha Flag Stn
+KGP,Kharagpur Jn,PRR,Purulia Jn
+PRR,Purulia Jn,KGP,Kharagpur Jn
+DGHA,Digha Flag Stn,PURI,Puri
+PURI,Puri,DGHA,Digha Flag Stn
+PUNE,Pune Jn,BBS,Bhubaneswar
+PURI,Puri,YPR,Yesvantpur Jn
+YPR,Yesvantpur Jn,PURI,Puri
+SNSI,Sainagar Shirdi,HWH,Howrah Jn
+HWH,Howrah Jn,SNSI,Sainagar Shirdi
+OKHA,Okha,HWH,Howrah Jn
+MAO,Madgaon,HAPA,Hapa
+HAPA,Hapa,MAO,Madgaon
+BL,Valsad,PURI,Puri
+PURI,Puri,BL,Valsad
+INDB,Indore Jn Bg,HWH,Howrah Jn
+HWH,Howrah Jn,INDB,Indore Jn Bg
+BDTS,Bandra Terminus,HSR,Hisar
+HSR,Hisar,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,HW,Haridwar Jn
+HW,Haridwar Jn,BDTS,Bandra Terminus
+KLK,Kalka,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,ADI,Ahmedabad Jn
+ADI,Ahmedabad Jn,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,JSM,Jaisalmer
+JSM,Jaisalmer,BDTS,Bandra Terminus
+BDTS,Bandra Terminus,PIT,Palitana
+PIT,Palitana,BDTS,Bandra Terminus
+RJT,Rajkot Jn,REWA,Rewa
+REWA,Rewa,RJT,Rajkot Jn
+HAPA,Hapa,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,HAPA,Hapa
+KOTA,Kota Jn,SGNR,Shri Ganganagar
+SGNR,Shri Ganganagar,KOTA,Kota Jn
+AII,Ajmer Jn,BDTS,Bandra Terminus
+KTW,Kotdwara,HWH,Howrah Jn
+BLGT,Balurghat,SDAH,Sealdah
+SHC,Saharsa Jn,DNR,Danapur
+DNR,Danapur,SHC,Saharsa Jn
+SKTN,Shakti Nagar,BSB,Varanasi Jn
+SGRL,Singrauli,PNBE,Patna Jn
+PNBE,Patna Jn,SGRL,Singrauli
+KTW,Kotdwara,DEE,Delhi S Rohilla
+BSB,Varanasi Jn,CNB,Kanpur Central
+CNB,Kanpur Central,BSB,Varanasi Jn
+SKTN,Shakti Nagar,BE,Bareilly
+BE,Bareilly,SKTN,Shakti Nagar
+BSC,Bulandshahr,ALD,Allahabad Jn
+HW,Haridwar Jn,BME,Barmer
+BME,Barmer,HW,Haridwar Jn
+RMR,Ramnagar,JSM,Jaisalmer
+RMR,Ramnagar,DLI,Delhi
+BKN,Bikaner Jn,GHY,Guwahati
+DBG,Darbhanga Jn,NTSK,New Tinsukia Jn
+KIR,Katihar Jn,TATA,Tatanagar Jn
+CHRM,Chirmiri,DURG,Durg
+BRKA,Barka Kana,RJPB,Rajendranagar T
+MDS,Mandasor,MTC,Meerut City
+MTC,Meerut City,MDS,Mandasor
+ST,Surat,HAPA,Hapa
+HAPA,Hapa,ST,Surat
+DR,Dadar,RN,Ratnagiri
+RN,Ratnagiri,DR,Dadar
+DIVA,Diva,SWV,Sawantwadi Road
+SWV,Sawantwadi Road,DIVA,Diva
+CSTM,Mumbai Cst,PVR,Pandharpur
+PVR,Pandharpur,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,BJP,Bijapur
+BJP,Bijapur,CSTM,Mumbai Cst
+CSTM,Mumbai Cst,SNSI,Sainagar Shirdi
+SNSI,Sainagar Shirdi,CSTM,Mumbai Cst
+DHI,Dhule,CSTM,Mumbai Cst
+BPQ,Balharshah,CSTM,Mumbai Cst
+PUNE,Pune Jn,MMR,Manmad Jn
+MMR,Manmad Jn,PUNE,Pune Jn
+PUNE,Pune Jn,NZB,Nizamabad
+NZB,Nizamabad,PUNE,Pune Jn
+NZB,Nizamabad,PVR,Pandharpur
+PVR,Pandharpur,NZB,Nizamabad
+PUNE,Pune Jn,BRMT,Baramati
+BRMT,Baramati,PUNE,Pune Jn
+REWA,Rewa,CHRM,Chirmiri
+CHRM,Chirmiri,REWA,Rewa
+MJ,Marwar Jn,MVJ,Mavli Jn
+MVJ,Mavli Jn,MJ,Marwar Jn
+TPU,Tanakpur,ASH,Aishbagh
+KLK,Kalka,SML,Simla
+SML,Simla,KLK,Kalka
+DJ,Darjeeling,KGN,Kurseong
+KGN,Kurseong,DJ,Darjeeling
+DJ,Darjeeling,DJRZ,To Darjeeling
+SGUJ,Siliguri Jn,SGUD,Siliguri
+KGN,Kurseong,KGND,To Kurseong
+UJN,Ujjain Jn,AK,Akola Jn
+AK,Akola Jn,UJN,Ujjain Jn
+INDM,Indore Jn Mg,AK,Akola Jn
+AK,Akola Jn,INDM,Indore Jn Mg
+HWH,Howrah Jn,MKA,Mokameh Jn
+MKA,Mokameh Jn,HWH,Howrah Jn
+KOAA,Kolkata,JSME,Jasidih Jn
+JSME,Jasidih Jn,KOAA,Kolkata
+GRD,Giridih,MDP,Madhupur Jn
+SPC,Sitapur City,DLI,Delhi
+DLI,Delhi,SPC,Sitapur City
+PYG,Prayag Ghat,LKO,Lucknow Nr
+LKO,Lucknow Nr,PYG,Prayag Ghat
+HSR,Hisar,ASR,Amritsar Jn
+ASR,Amritsar Jn,SDLP,Sadulpur Jn
+BTI,Bhatinda Jn,LGH,Lalgarh Jn
+LGH,Lalgarh Jn,ABS,Abohar
+ABS,Abohar,JU,Jodhpur Jn
+JU,Jodhpur Jn,BTI,Bhatinda Jn
+JU,Jodhpur Jn,AII,Ajmer Jn
+AII,Ajmer Jn,JU,Jodhpur Jn
+ADI,Ahmedabad Jn,JP,Jaipur
+JP,Jaipur,ADI,Ahmedabad Jn
+BPL,Bhopal  Jn,JU,Jodhpur Jn
+JU,Jodhpur Jn,BPL,Bhopal  Jn
+JP,Jaipur,HSR,Hisar
+HSR,Hisar,JP,Jaipur
+RMR,Ramnagar,BSB,Varanasi Jn
+KYQ,Kamakhya,LMG,Lumding Jn
+LMG,Lumding Jn,KYQ,Kamakhya
+MTDM,Metur Dam,MS,Chennai Egmore
+MTP,Metupalaiyam,UAM,Udagamandalam
+UAM,Udagamandalam,MTP,Metupalaiyam
+ONR,Coonoor,UAM,Udagamandalam
+UAM,Udagamandalam,ONR,Coonoor
+CMNR,Chamarajanagar,TPTY,Tirupati
+TPTY,Tirupati,CMNR,Chamarajanagar
+BNC,Bangalore Cant,BZA,Vijayawada Jn
+BZA,Vijayawada Jn,BNC,Bangalore Cant
+MDU,Madurai Jn,PUU,Punalur
+PUU,Punalur,MDU,Madurai Jn
+SUR,Solapur Jn,DWR,Dharwar
+DWR,Dharwar,SUR,Solapur Jn
+HPT,Hospet Jn,SBC,Bangalore Cy Jn
+BJP,Bijapur,BMO,Bolarum
+HYB,Hyderabad Decan,BJP,Bijapur
+MTM,Machilipatnam,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,MTM,Machilipatnam
+TPTY,Tirupati,COA,Kakinada Port
+COA,Kakinada Port,TPTY,Tirupati
+NS,Narasapur,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,NS,Narasapur
+BZA,Vijayawada Jn,RGDA,Rayagada
+RGDA,Rayagada,BZA,Vijayawada Jn
+UBL,Hubli Jn,TPTY,Tirupati
+TPTY,Tirupati,UBL,Hubli Jn
+TPTY,Tirupati,GTL,Guntakal Jn
+GTL,Guntakal Jn,TPTY,Tirupati
+DD,Daund Jn,NED,H Sahib Nanded
+NED,H Sahib Nanded,DD,Daund Jn
+HYB,Hyderabad Decan,AWB,Aurangabad
+AWB,Aurangabad,HYB,Hyderabad Decan
+HYB,Hyderabad Decan,PBN,Parbhani Jn
+NED,H Sahib Nanded,HYB,Hyderabad Decan
+RAL,Repalle,SC,Secunderabad Jn
+KCG,Kacheguda,RAL,Repalle
+SC,Secunderabad Jn,RAL,Repalle
+HWH,Howrah Jn,CKP,Chakradharpur
+CKP,Chakradharpur,HWH,Howrah Jn
+HWH,Howrah Jn,BKSC,Bokaro Stl City
+BKSC,Bokaro Stl City,HWH,Howrah Jn
+TATA,Tatanagar Jn,ITR,Itwari
+ITR,Itwari,TATA,Tatanagar Jn
+TATA,Tatanagar Jn,BSP,Bilaspur Jn
+BSP,Bilaspur Jn,TATA,Tatanagar Jn
+BSP,Bilaspur Jn,CHRM,Chirmiri
+CHRM,Chirmiri,BSP,Bilaspur Jn
+CHRM,Chirmiri,CHD,Chandia Road
+CHD,Chandia Road,CHRM,Chirmiri
+BSP,Bilaspur Jn,REWA,Rewa
+REWA,Rewa,BSP,Bilaspur Jn
+VSKP,Visakhapatnam,KRDL,Kirandul
+KRDL,Kirandul,VSKP,Visakhapatnam
+DURG,Durg,VSKP,Visakhapatnam
+VSKP,Visakhapatnam,DURG,Durg
+SDL,Shahdol,ABKP,Ambikapur
+ABKP,Ambikapur,SDL,Shahdol
+CWA,Chhindwara Jn,NGP,Nagpur
+NGP,Nagpur,CWA,Chhindwara Jn
+NGP,Nagpur,JBP,Jabalpur
+JBP,Jabalpur,NGP,Nagpur
+ST,Surat,BSL,Bhusaval Jn
+BSL,Bhusaval Jn,ST,Surat
+ST,Surat,AMI,Amravati
+AMI,Amravati,ST,Surat
+BVC,Bhavnagar Trmus,OKHA,Okha
+OKHA,Okha,BVC,Bhavnagar Trmus
+BVC,Bhavnagar Trmus,ST,Surat
+BVC,Bhavnagar Trmus,DEE,Delhi S Rohilla
+BPL,Bhopal  Jn,RTM,Ratlam Jn
+INDB,Indore Jn Bg,CWA,Chhindwara Jn
+CWA,Chhindwara Jn,INDB,Indore Jn Bg
+DHD,Dahod,HBJ,Habibganj
+HBJ,Habibganj,DHD,Dahod
+ADI,Ahmedabad Jn,BVI,Borivali
+VRL,Veraval,BCT,Mumbai Central
+ADI,Ahmedabad Jn,OKHA,Okha
+OKHA,Okha,ADI,Ahmedabad Jn
+KOTA,Kota Jn,JP,Jaipur
+JP,Jaipur,RTM,Ratlam Jn
+RTM,Ratlam Jn,AF,Agra Fort
+AF,Agra Fort,RTM,Ratlam Jn
+KOTA,Kota Jn,BIX,Bhind
+BIX,Bhind,KOTA,Kota Jn
+BAHL,Banihal,SINA,Srinagar
+SINA,Srinagar,BAHL,Banihal
+GRD,Giridih,DNR,Danapur
+DNR,Danapur,GRD,Giridih
+BRWD,Barwadih Jn,BE,Bareilly
