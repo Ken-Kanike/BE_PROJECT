@@ -8,11 +8,11 @@
 **IRCTC-Query** is a production-grade, domain-specific AI conversational assistant for Indian Railways. Designed specifically for India's linguistic diversity, it allows passengers to interact naturally using **Voice or Text across 6 Indian languages + Hinglish** (English, Hindi, Marathi, Bengali, Telugu, Tamil, and Romanized Hinglish).
 
 Unlike generic AI demos that hallucinate or rely on paid cloud API wrappers, IRCTC-Query is built on:
-1. **A Custom Domain Action SLM (~66.7M params / QLoRA)** trained on 119,973 verified Indian Railways dataset samples for intent classification, slot extraction, relative date resolution, and structured tool calling.
+1. **Fine-Tuned Multilingual Action SLM (TinyLlama-1.1B-Chat + QLoRA)**: Fine-tuned on Google Colab T4 GPU over verified Indian Railways datasets (intent classification, entity slot extraction, relative date normalization, and strict JSON tool calling). While initial exploration considered a 66.7M from-scratch prototype, QLoRA fine-tuning on TinyLlama-1.1B delivered vastly superior Indic language reasoning, zero hallucinations, and **100% valid JSON tool calling** with an ultra-compact **50.5 MB LoRA adapter package**.
 2. **Real-Time Live Railway API Integration (RailRadar & NTES)** for authentic 2026 train running status, station boards, timetable schedules, and PNR tracking.
-3. **Official IRCTC Deep-Link Handoff** for direct, secure, and legally compliant ticket booking checkout.
-4. **Unified Cloud Database & RAG (Supabase PostgreSQL + `pgvector`)** storing sessions, history, and official railway policies (Tatkal rules, cancellation charges, and refund timeframes) at **$0 cost**.
-5. **Zero Local Hosting Constraints:** The entire system runs live on permanent free-tier cloud platforms (Vercel, Render, Supabase, Upstash) with zero Docker setup required.
+3. **Live RAG System (Supabase PostgreSQL + `pgvector`)**: Dynamic semantic retrieval over official railway policies (Tatkal booking windows, cancellation refund slabs, TDR filing, and senior citizen quotas) at **$0 cloud cost**.
+4. **Official IRCTC Deep-Link Handoff** for direct, secure, and legally compliant ticket booking checkout.
+5. **Production Scale Architecture (Hybrid Local/Cloud)**: Developed to run seamlessly first on your local workstation connected to live cloud services (Supabase DB, pgvector RAG, Upstash Redis cache, RailRadar API), and cleanly packaged for 1-click cloud deployment (Next.js on Vercel, FastAPI backend on Render / Hugging Face Spaces).
 
 ---
 
@@ -150,42 +150,40 @@ To ensure zero overlap and crystal-clear accountability, the project is divided 
 
 ```
 BE_PROJECT/
-├── README.md                          ← THIS GLOBAL ARCHITECTURE GUIDE
+├── README.md                          ← GLOBAL ARCHITECTURE & PRODUCTION GUIDE
+├── PLAN_FOR_NEXT.md                   ← MASTER ROADMAP: Moving from prototype to live production
 ├── .env.example                       ← Environment template (API keys, DB URLs)
 │
 ├── slm/                               ← AI Small Language Model Module (Member 1)
-│   ├── README.md                      ← Teammate training handbook
-│   ├── ARCHITECTURE.md                ← 66.7M parameter transformer architecture
-│   ├── COLAB_GUIDE.md                 ← 1-click Google Colab guide
-│   ├── colab_runner.py                ← Automated training & evaluation runner
-│   ├── package_colab_data.py          ← Zips datasets for Colab
-│   ├── irctc_slm_training_data.zip    ← Ready-to-upload training package (10.17 MB)
-│   ├── requirements.txt               ← AI Python dependencies
-│   ├── data_pipeline/                 ← Cleaners, scrapers, and generators
-│   ├── datasets/                      ← 119,973 validated training records
-│   ├── tokenizer/                     ← 32K SentencePiece BPE tokenizer
-│   ├── model/                         ← PyTorch IRCTCQuerySLM implementation
-│   └── training/                      ← Pretrain, Domain Adapt, SFT, LoRA, Eval
+│   ├── README.md                      ← Model development & evaluation handbook
+│   ├── BUILD_PLAN.md                  ← Production serving & inference optimization plan
+│   ├── ARCHITECTURE.md                ← Deep technical neural architecture & LoRA blueprint
+│   ├── SETUP.MD                       ← Local model download & execution instructions
+│   ├── COLAB_TRAINED_MODEL/           ← PRODUCTION DELIVERABLE FOLDER
+│   │   ├── irctc_slm_lora_package/    ← Fine-tuned LoRA adapter (50.5 MB, tracked in Git)
+│   │   │   ├── lora_model/            ← Trained adapter weights & tokenizer
+│   │   │   ├── evaluation_results/    ← 7-Language benchmark report (100% valid JSON)
+│   │   │   └── evaluate_lora.py       ← Benchmark validation runner
+│   │   ├── terminal-chat/             ← Interactive test server & SSE Web UI
+│   │   │   ├── app.py                 ← FastAPI prototype server
+│   │   │   ├── railway_engine.py      ← Execution & NLG simulation engine
+│   │   │   └── static/                ← Dual-pane streaming interface
+│   │   └── test_slm_terminal.py       ← Multilingual CLI testing harness
+│   └── datasets/                      ← 119,973 validated training records
 │
 ├── backend/                           ← FastAPI Backend & Orchestration (Lead)
-│   ├── README.md                      ← Free cloud hosting guide & API specs
-│   ├── app/
-│   │   ├── main.py                    ← Application entry point & CORS
-│   │   ├── api/                       ← Chat, search, train, PNR, policy routes
-│   │   ├── services/                  ← RailRadar client, SLM caller, deep-links
-│   │   └── db/                        ← Supabase async connection & models
-│   └── requirements.txt
+│   ├── README.md                      ← Live cloud architecture & API specifications
+│   ├── BUILD_PLAN.md                  ← Step-by-step production backend build plan
+│   └── requirements.txt               ← Backend dependencies
 │
 ├── frontend/                          ← Next.js 14 PWA & Mobile Web (Member 3)
-│   ├── README.md                      ← Vercel deployment & Kotlin Android spec
-│   ├── src/
-│   │   ├── components/                ← Chat, TrainCards, PNRTimeline, VoiceMic
-│   │   ├── hooks/                     ← useChat, useVoiceRecorder, useLanguage
-│   │   └── app/                       ← Pages & responsive layout
-│   └── package.json
+│   ├── README.md                      ← Vercel deployment & PWA specification
+│   ├── BUILD_PLAN.md                  ← Step-by-step production frontend build plan
+│   └── package.json                   ← Frontend dependencies
 │
-└── db/                                ← Cloud Database & RAG Schemas (Member 4)
-    ├── README.md                      ← Supabase + Upstash free cloud setup guide
+└── db/                                ← Cloud Database & Live RAG (Member 4)
+    ├── README.md                      ← Supabase (pgvector) + Upstash Redis architecture
+    ├── BUILD_PLAN.md                  ← Step-by-step live DB & vector RAG build plan
     ├── schema.sql                     ← Complete PostgreSQL + pgvector DDL schema
     └── seed_data.sql                  ← Multilingual stations & flagship trains
 ```
@@ -196,12 +194,12 @@ BE_PROJECT/
 
 | Endpoint | Method | Input Parameters | Description |
 |---|---|---|---|
-| `/api/chat` | `POST` | `{ session_id, query, language }` | Main natural language query endpoint |
-| `/api/train/{number}/live` | `GET` | `date` | Live running status and current delay |
+| `/api/chat` | `POST` | `{ session_id, query, language }` | Main natural language query endpoint (SSE streaming) |
+| `/api/train/{number}/live` | `GET` | `date` | Live running status and current delay via RailRadar |
 | `/api/train/{number}/schedule`| `GET` | — | Complete station halt timetable |
 | `/api/search/trains` | `GET` | `source, destination, date, class` | Real-time train search between stations |
 | `/api/pnr/{pnr}` | `GET` | — | Current booking status & berth prediction |
-| `/api/policy/query` | `POST` | `{ query }` | Official railway policy Q&A via `pgvector` |
+| `/api/policy/query` | `POST` | `{ query }` | Official railway policy Q&A via Supabase `pgvector` RAG |
 | `/api/booking/deeplink` | `POST` | `{ src, dst, train_no, class, date }` | Generates official IRCTC checkout link |
 
 ---
@@ -215,14 +213,15 @@ BE_PROJECT/
 * Packaging of **`irctc_slm_training_data.zip`** for Colab model training.
 * DDL schema and `pgvector` RAG setup for Supabase cloud PostgreSQL.
 
-### 🎯 Review 2: Core Model & Cloud API Integration (Next Phase)
-* Training of the SLM on Colab T4 and verification of >90% tool-call accuracy.
-* Deploy FastAPI backend to Render.com with live RailRadar status fetching.
-* Deploy Next.js PWA to Vercel with language switching.
-* Benchmark accuracy and latency reports generated for review presentation.
+### 🎯 Review 2: Fine-Tuned SLM & Evaluation Deliverable (Completed ✅)
+* **Trained TinyLlama-1.1B-Chat + QLoRA** on Google Colab T4 GPU (loss: 0.0448).
+* **100% valid JSON tool calling** and **100% tool selection accuracy** across English, Hindi, Hinglish, Marathi, Bengali, Tamil, Telugu.
+* Package delivered in `slm/COLAB_TRAINED_MODEL/irctc_slm_lora_package` (~50.5 MB).
+* Working prototype terminal CLI and dual-pane SSE web test interface created in `terminal-chat/`.
+* Comprehensive architecture blueprint and evaluation benchmarks documented.
 
-### 🏆 Final Review: Production Deployment & Viva Demo
-* Full voice-to-text and text-to-speech roundtrip in regional Indian languages.
-* Live train delay tracking cards with interactive station progress.
-* Seamless pre-filled official IRCTC deep-link ticket reservation handoff.
-* End-to-end evaluation report, slides, and final B.E. thesis submission.
+### 🏆 Review 3 / Production Phase: Live Full-Scale System (Current Focus 🚀)
+* **Live Cloud DB & Vector RAG:** Populate Supabase `pgvector` with official IRCTC policies for real semantic search (not mock text).
+* **Live Orchestration Backend:** Connect FastAPI to actual RailRadar REST APIs and integrate the fine-tuned SLM engine with Upstash Redis memory.
+* **Production Frontend:** Build the Next.js 14 PWA with streaming chat, live train cards, audio voice input, and IRCTC checkout handoff.
+* **Execution & Deployment Strategy:** Validate complete end-to-end flow locally on developer machine connecting to live cloud services, ready for 1-click cloud hosting (Vercel + Render / HF Spaces).

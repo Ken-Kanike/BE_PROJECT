@@ -191,3 +191,12 @@ CREATE INDEX idx_agent_traces_session ON agent_traces(session_id);
 * **Upstash Redis:** 10,000 commands/day allows ~1,500 full multi-turn agent turns every day.
 * **Supabase PostgreSQL & pgvector:** 500 MB is enough to store 250,000 user memory records and 50,000 agent execution traces.
 * **Cost:** **$0.00 / month forever** (No credit cards needed).
+
+---
+
+## 📖 6. Implementation Blueprint & Build Guide
+
+For the exact SQL scripts, embedding ingestion pipeline for railway policy documents, and step-by-step database setup instructions:
+
+👉 **See the complete [`db/BUILD_PLAN.md`](file:///c:/Users/junai/Desktop/BE_PROJECT/db/BUILD_PLAN.md)**
+

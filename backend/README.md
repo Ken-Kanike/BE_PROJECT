@@ -145,10 +145,16 @@ REDIS_URL=rediss://default:[YOUR-TOKEN]@[YOUR-ENDPOINT].upstash.io:6379
 RAIL_RADAR_API_KEY=rg_75495a710a984eee9d21b6f7082a25bc
 RAIL_RADAR_BASE_URL=https://api.railradar.in/v1
 
-# ─── SLM Model Path ──────────────────────────────────────
-# Point to your trained model weights from slm/
-SLM_MODEL_PATH=../slm/outputs/lora_model
+# ─── SLM Model & LoRA Adapter Configuration ────────────
+# Path to fine-tuned LoRA package from slm/COLAB_TRAINED_MODEL
+SLM_ADAPTER_PATH=../slm/COLAB_TRAINED_MODEL/irctc_slm_lora_package/lora_model
+# Path to local base model weights (or "TinyLlama/TinyLlama-1.1B-Chat-v1.0" for HF Hub)
+SLM_BASE_MODEL_PATH=../slm/COLAB_TRAINED_MODEL/TinyLlama-1.1B-Chat-v1.0
+SLM_DEVICE=cuda # or cpu
 ```
+
+> 📖 **Complete Step-by-Step Backend Architecture & Code Blueprint:**  
+> For the comprehensive production engineering plan detailing file-by-file implementation, see **[`backend/BUILD_PLAN.md`](file:///c:/Users/junai/Desktop/BE_PROJECT/backend/BUILD_PLAN.md)**.
 
 ---
 

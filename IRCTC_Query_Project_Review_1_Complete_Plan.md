@@ -10,6 +10,10 @@
 - **2411137 — Shaikh Junaid Ibrahim**
 - **2411138 — Sonavane Soham Kaushal**
 
+> 📢 **IMPLEMENTATION & REVIEW 2 UPDATE (OCTOBER 2026):**  
+> While this Review-1 proposal originally explored building a 66.7M parameter transformer from scratch, actual experimental trials demonstrated that fine-tuning **TinyLlama-1.1B-Chat-v1.0 via QLoRA (Rank 16, Alpha 32)** on Google Colab T4 GPU achieved vastly superior linguistic understanding across 7 Indian language groups, faster convergence (loss 0.0448 in 66.7 minutes), and **100% valid JSON tool-call generation**.  
+> The deliverable package is located at `slm/COLAB_TRAINED_MODEL/irctc_slm_lora_package` (50.5 MB). The production build plans for live cloud deployment across Backend, Database, Live RAG, and Frontend are detailed in **[`PLAN_FOR_NEXT.md`](file:///c:/Users/junai/Desktop/BE_PROJECT/PLAN_FOR_NEXT.md)**.
+
 ---
 
 # Presentation Structure

@@ -217,3 +217,12 @@ fun VoiceChatScreen(viewModel: ChatViewModel = viewModel()) {
 }
 ```
 *Note: Both the Next.js PWA and Kotlin Android App connect to the exact same live FastAPI cloud backend!*
+
+---
+
+## 📖 7. Implementation Blueprint & Build Guide
+
+For the exact Next.js 14 component breakdown, SSE streaming consumer hooks, rich interactive train cards, voice recorder implementation, and step-by-step setup:
+
+👉 **See the complete [`frontend/BUILD_PLAN.md`](file:///c:/Users/junai/Desktop/BE_PROJECT/frontend/BUILD_PLAN.md)**
+
