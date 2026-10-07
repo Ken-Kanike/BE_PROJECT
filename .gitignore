@@ -36,3 +36,29 @@ Thumbs.db
 # Output reports (optional / generated)
 # railradar_test_report.json
 # railradar_test_report.md
+
+# Large Machine Learning Models & Checkpoints (>100MB)
+# Base foundation model weights (TinyLlama-1.1B ~2.2GB)
+TinyLlama-1.1B-Chat-v1.0/
+**/TinyLlama-1.1B-Chat-v1.0/
+base_model/
+**/base_model/
+slm/checkpoints/
+slm/outputs/
+
+# Large model binaries / tensors
+model.safetensors
+**/model.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Allow fine-tuned LoRA adapter files to be committed
+!adapter_model.safetensors
+!adapter_config.json
+!tokenizer.json
+!tokenizer_config.json
+!special_tokens_map.json
+!train_info.json
+

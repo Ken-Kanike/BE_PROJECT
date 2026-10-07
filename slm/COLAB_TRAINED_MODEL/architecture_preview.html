@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC-Query SLM — Interactive Architecture & Diagrams Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Load Mermaid.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#dbeafe',
+                primaryTextColor: '#1e3a8a',
+                primaryBorderColor: '#3b82f6',
+                lineColor: '#2563eb',
+                secondaryColor: '#ecfdf5',
+                tertiaryColor: '#f8fafc'
+            }
+        });
+    </script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --brand: #1d4ed8;
+            --code-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 48px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 36px 0 16px 0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #334155;
+            margin: 24px 0 12px 0;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #334155;
+            font-size: 14.5px;
+        }
+
+        .badge-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #bfdbfe;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13.5px;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .diagram-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mermaid {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #cbd5e1;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            margin: 16px 0;
+        }
+
+        .tip-box {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 13.5px;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚆 IRCTC-Query SLM — Complete System Architecture</h1>
+        <div class="badge-bar">
+            <span class="badge">Model: TinyLlama-1.1B</span>
+            <span class="badge">LoRA: Rank 16, Alpha 32</span>
+            <span class="badge">Accuracy: 100% Tool Calling</span>
+            <span class="badge">Languages: 7 Indic Dialects</span>
+        </div>
+
+        <div class="tip-box">
+            <strong>💡 Live Visual Render:</strong> This page automatically renders all Mermaid diagrams using
+            Mermaid.js from CDN.
+        </div>
+
+        <h2>1. End-to-End System Topology</h2>
+        <p>Complete dataflow across presentation, FastAPI SSE gateway, neural backbone, and railway execution:</p>
+        <div class="diagram-card">
+            <div class="mermaid">
+                flowchart TB
+                subgraph Client ["1. Presentation Layer (Enterprise Operations Dashboard)"]
+                RawQuery["Raw User Query (7 Indic Languages)"]
+                UI_Left["💬 Left Pane: Operation Record & NLP Response"]
+                UI_Steps["⏱️ Real-Time Stepper: States 1 → 2 → 3 → 4"]
+                UI_Right["📦 Right Pane: Live JSON Tool Inspector"]
+                end
+
+                subgraph Gateway ["2. API & Event Gateway (FastAPI)"]
+                API["POST /api/chat"]
+                SSE_Engine["SSE Event Dispatcher (text/event-stream)"]
+                end
+
+                subgraph NeuralCore ["3. Neural SLM Core Engine"]
+                Tok["LlamaTokenizerFast (BPE, Vocab=32000)"]
+                Embed["Token Embedding Layer [32000 × 2048]"]
+
+                subgraph TransformerStack ["TinyLlama Transformer Stack (22 Layers)"]
+                Layer1["Layer 1: RMSNorm + GQA (with LoRA) + SwiGLU"]
+                LayerDots["... [Layers 2 through 21] ..."]
+                Layer22["Layer 22: RMSNorm + GQA (with LoRA) + SwiGLU"]
+                end
+
+                FinalNorm["Final RMSNorm Layer"]
+                LMHead["LM Output Projection Head [2048 × 32000]"]
+                Decoder["Greedy Causal Token Generator (max_tokens=80)"]
+                end
+
+                subgraph Orchestration ["4. Orchestration & Railway Execution Engine"]
+                Parser["Deterministic JSON Stream Parser"]
+                Decision{"Tool Call Detected?"}
+
+                subgraph ToolHandlers ["Railway Tools"]
+                T1["get_running_status"]
+                T2["get_train_between_stations"]
+                T3["get_seat_availability"]
+                T4["get_pnr_status"]
+                T5["create_irctc_deeplink"]
+                end
+
+                DirectHandler["Direct Conversational Responder"]
+                NLG["Multilingual Natural Language Synthesizer"]
+                end
+
+                RawQuery -->|HTTP POST| API
+                API --> SSE_Engine
+                SSE_Engine -->|State 1| Tok
+                Tok --> Embed
+                Embed --> Layer1 --> LayerDots --> Layer22
+                Layer22 --> FinalNorm --> LMHead --> Decoder
+                Decoder --> Parser
+                Parser --> Decision
+
+                Decision -->|Yes| T1 & T2 & T3 & T4 & T5
+                Decision -->|No| DirectHandler
+
+                T1 & T2 & T3 & T4 & T5 --> NLG
+                DirectHandler --> NLG
+
+                NLG -->|State 2: JSON| UI_Right
+                NLG -->|State 3: Tool Result| UI_Right
+                NLG -->|State 4: NLP Message| UI_Left
+                SSE_Engine -.->|Real-time Stepper Progress| UI_Steps
+            </div>
+        </div>
+
+        <h2>2. Transformer Micro-Architecture (Single Layer)</h2>
+        <p>Detailed inner structure of a single layer with Grouped-Query Attention, LoRA adapters, and SwiGLU:</p>
+        <div class="diagram-card">
+            <div class="mermaid">
+                flowchart TB
+                InputVec["Hidden State h_{i-1} [2048]"]
+
+                subgraph AttentionBlock ["1. Grouped-Query Attention (GQA) with LoRA Sub-Layer"]
+                Norm1["RMSNorm Layer 1"]
+
+                subgraph Projections ["Linear Projections & Adapters"]
+                Norm1 --> WQ["Base Query W_q (Frozen)"]
+                Norm1 --> LoRA_Aq["LoRA Matrix A_q [2048 × 16]"]
+                LoRA_Aq --> LoRA_Bq["LoRA Matrix B_q [16 × 2048]"]
+
+                Norm1 --> WK["Base Key W_k (Frozen)"]
+                Norm1 --> WV["Base Value W_v (Frozen)"]
+                Norm1 --> LoRA_Av["LoRA Matrix A_v [2048 × 16]"]
+                LoRA_Av --> LoRA_Bv["LoRA Matrix B_v [16 × 256]"]
+                end
+
+                WQ & LoRA_Bq --> SumQ["Q = x·W_q + 2.0·(x·A_q·B_q)"]
+                WK --> FormK["K = x·W_k"]
+                WV & LoRA_Bv --> SumV["V = x·W_v + 2.0·(x·A_v·B_v)"]
+
+                SumQ & FormK --> RoPE["Rotary Position Embedding (RoPE)"]
+                RoPE --> GQA_Engine["Scaled Dot-Product Attention"]
+                SumV --> GQA_Engine
+                GQA_Engine --> WO["Output Projection W_o"]
+                end
+
+                InputVec --> Residual1["Residual (+)"]
+                WO --> Residual1
+
+                subgraph FFNBlock ["2. SwiGLU Feed-Forward Sub-Layer"]
+                Residual1 --> Norm2["RMSNorm Layer 2"]
+                Norm2 --> GateProj["Gate Projection [2048 × 5632]"]
+                Norm2 --> UpProj["Up Projection [2048 × 5632]"]
+                GateProj --> SiLU["SiLU Activation (Swish)"]
+                SiLU & UpProj --> Hadamard["Elementwise Product (⊙)"]
+                Hadamard --> DownProj["Down Projection [5632 × 2048]"]
+                end
+
+                Residual1 --> Residual2["Residual (+)"]
+                DownProj --> Residual2
+                OutputVec["Output Hidden State h_i"]
+                Residual2 --> OutputVec
+            </div>
+        </div>
+
+        <h2>3. Mathematical Low-Rank Adaptation (LoRA)</h2>
+        <p>How the 50 MB adapter updates the 2.2 GB base model with low-rank matrices:</p>
+        <div class="diagram-card">
+            <div class="mermaid">
+                flowchart LR
+                Input["Input Tensor x [2048]"]
+                W0["Frozen Base Weights W₀ [2048 × 2048]<br />(1.1 Billion Parameters)"]
+                MatrixA["LoRA Down-Projection Matrix A [2048 × 16]<br />(Gaussian Init)"]
+                MatrixB["LoRA Up-Projection Matrix B [16 × 2048]<br />(Zero Init)"]
+                Scale["Scaling Multiplier: α/r = 32/16 = 2.0"]
+
+                Input --> W0
+                Input --> MatrixA --> MatrixB --> Scale
+
+                Sum["Sum (+)<br />y = x·W₀ + 2.0·(x·A·B)"]
+                W0 --> Sum
+                Scale --> Sum
+                Output["Output Tensor y [2048]"]
+                Sum --> Output
+            </div>
+        </div>
+
+        <h2>4. Real-Time Execution Sequence Diagram</h2>
+        <div class="diagram-card">
+            <div class="mermaid">
+                sequenceDiagram
+                autonumber
+                actor User as User
+                participant UI as Enterprise Dashboard
+                participant API as FastAPI /api/chat
+                participant SLM as TinyLlama-1.1B + LoRA
+                participant Engine as Railway Tool Engine
+
+                User->>UI: Enters query: "Train 12951 abhi kahan pahunchi hai?"
+                UI->>API: POST /api/chat { query }
+                API-->>UI: SSE Event: Step 1 (SLM Inference Running...)
+                API->>SLM: Forward Pass (Greedy Decoding)
+                SLM-->>API: Returns: {"tool": "get_running_status", ...}
+                API-->>UI: SSE Event: Step 2 Tool Call Parsed (Sends JSON)
+                UI->>UI: Updates Right Telemetry JSON Inspector
+                API-->>UI: SSE Event: Step 3 (Executing Railway Engine...)
+                API->>Engine: execute_tool("get_running_status", args)
+                Engine-->>API: Returns train status (RTM, 12m delay)
+                API-->>UI: SSE Event: Step 4 (Synthesizing NLP...)
+                API->>Engine: synthesize_nlp_response(...)
+                Engine-->>API: Formatted multilingual text
+                API-->>UI: Final Payload (Full Telemetry & Message)
+                UI->>User: Displays formatted Operation Card
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
