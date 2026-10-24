@@ -1,0 +1,18 @@
+{
+  "name": "IRCTC-Query Multilingual Railway AI",
+  "short_name": "IRCTC Query",
+  "description": "Production Multilingual AI Assistant for Indian Railways with Real-Time Tracking & Policy RAG",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
