@@ -26,43 +26,47 @@ interface PNRStatusCardProps {
 
 export const PNRStatusCard: React.FC<PNRStatusCardProps> = ({ data }) => {
   return (
-    <div className="glass-card rounded-2xl p-4 mt-3 border border-emerald-500/30 shadow-2xl">
-      <div className="flex justify-between items-start border-b border-slate-700/60 pb-3 mb-3">
+    <div className="railway-card">
+      <div className="card-header">
         <div>
-          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-            PNR #{data.pnr_number}
-          </span>
-          <h3 className="text-sm font-bold text-slate-100 mt-1">
-            {data.train_number} - {data.train_name}
-          </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            {data.source_station} ➔ {data.destination_station} | Class: {data.travel_class}
-          </p>
+          <span className="card-tag">PNR Enquiry</span>
+          <div className="card-title">#{data.pnr_number}</div>
+          <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
+            {data.train_number} - {data.train_name} ({data.source_station} ➔ {data.destination_station})
+          </div>
         </div>
 
-        <div className="text-right">
-          <div className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
+        <div style={{ textAlign: 'right' }}>
+          <div style={{ fontSize: '11px', fontWeight: 800, color: '#e2e8f0', background: 'rgba(255,255,255,0.06)', padding: '3px 8px', borderRadius: '6px' }}>
             {data.chart_status}
           </div>
           {data.confirmation_probability && (
-            <p className="text-[11px] text-emerald-400 font-semibold mt-1">
-              Confirm Chance: {data.confirmation_probability}
-            </p>
+            <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, marginTop: '3px' }}>
+              Confirm: {data.confirmation_probability}
+            </div>
           )}
         </div>
       </div>
 
-      <div className="space-y-2">
-        <p className="text-[11px] text-slate-400 font-semibold uppercase">Passenger Status</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         {data.passengers.map((p, idx) => (
           <div
             key={idx}
-            className="flex justify-between items-center bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 text-xs"
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              background: 'rgba(7, 12, 22, 0.6)',
+              padding: '8px 12px',
+              borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.05)',
+              fontSize: '12px'
+            }}
           >
-            <span className="font-medium text-slate-300">Passenger {p.passenger_number}</span>
-            <div className="flex items-center gap-2">
-              <span className="text-slate-400 text-[11px]">Booking: {p.booking_status}</span>
-              <span className="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
+            <span style={{ color: '#cbd5e1' }}>Passenger {p.passenger_number}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '11px', color: '#64748b' }}>Booked: {p.booking_status}</span>
+              <span style={{ fontWeight: 800, color: '#34d399', background: 'rgba(16,185,129,0.1)', padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(16,185,129,0.3)' }}>
                 {p.current_status}
               </span>
             </div>

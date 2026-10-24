@@ -19,32 +19,26 @@ const AGENTS = [
 
 export const TelemetryInspector: React.FC<TelemetryInspectorProps> = ({ telemetry, isStreaming }) => {
   return (
-    <div className="h-full flex flex-col p-4 space-y-4 overflow-y-auto">
-      {/* Top Banner */}
-      <div className="glass-panel rounded-2xl p-4 border border-sky-500/20">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <h2 className="text-sm font-bold tracking-wide uppercase text-slate-100">
-              Multi-Agent Swarm Telemetry
-            </h2>
-          </div>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-950/60 text-sky-400 border border-sky-500/30">
-            TinyLlama-1.1B QLoRA
-          </span>
+    <div className="telemetry-pane">
+      {/* Top Banner Card */}
+      <div className="telemetry-header-card">
+        <div className="telemetry-header-title">
+          <h2>
+            <span className="pulse-dot" />
+            <span>Agent Swarm Telemetry</span>
+          </h2>
+          <span className="model-tag">TinyLlama-1.1B QLoRA</span>
         </div>
-        <p className="text-xs text-slate-400 mt-1">
+        <p style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>
           Real-time state graph telemetry streamed over Server-Sent Events (SSE).
         </p>
       </div>
 
       {/* 5-Step Pipeline Stepper */}
-      <div className="glass-panel rounded-2xl p-4 border border-slate-800">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-          Pipeline Execution Stepper
-        </h3>
+      <div className="stepper-card">
+        <div className="stepper-heading">Pipeline Execution Stepper</div>
 
-        <div className="space-y-3">
+        <div>
           {[
             { step: 1, label: 'Memory & State Recall', agent: 'Supervisor' },
             { step: 2, label: 'Safety & Guardrail Evaluation', agent: 'Guardrail' },
@@ -56,29 +50,21 @@ export const TelemetryInspector: React.FC<TelemetryInspectorProps> = ({ telemetr
             const isCompleted = telemetry.step > s.step || (telemetry.step === 5 && !isStreaming);
 
             return (
-              <div key={s.step} className="flex items-start gap-3 text-xs">
+              <div key={s.step} className="step-node">
                 <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[11px] transition-all ${
-                    isActive
-                      ? 'bg-sky-500 text-white animate-pulse shadow-lg shadow-sky-500/50'
-                      : isCompleted
-                      ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                      : 'bg-slate-800 text-slate-500 border border-slate-700'
+                  className={`step-circle ${
+                    isActive ? 'active' : isCompleted ? 'done' : 'idle'
                   }`}
                 >
                   {isCompleted && !isActive ? '✓' : s.step}
                 </div>
-                <div className="flex-1">
-                  <div className="flex justify-between items-center">
-                    <span className={`font-semibold ${isActive ? 'text-sky-300' : isCompleted ? 'text-slate-200' : 'text-slate-500'}`}>
-                      {s.label}
-                    </span>
-                    <span className="text-[10px] text-slate-400 font-mono">[{s.agent}]</span>
+                <div className="step-meta">
+                  <div className="step-title">
+                    <span>{s.label}</span>
+                    <span className="step-agent-name">[{s.agent}]</span>
                   </div>
                   {isActive && telemetry.message && (
-                    <p className="text-[11px] text-sky-400/90 mt-0.5 animate-fadeIn">
-                      {telemetry.message}
-                    </p>
+                    <div className="step-msg">{telemetry.message}</div>
                   )}
                 </div>
               </div>
@@ -87,57 +73,47 @@ export const TelemetryInspector: React.FC<TelemetryInspectorProps> = ({ telemetr
         </div>
       </div>
 
-      {/* Real-time Extracted Tool JSON */}
-      <div className="glass-panel rounded-2xl p-4 border border-slate-800 flex-1 flex flex-col min-h-[160px]">
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            SLM Emitted Action Schema
-          </h3>
+      {/* Code Inspector Box */}
+      <div className="inspector-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+          <div className="stepper-heading" style={{ margin: 0 }}>SLM Action Schema</div>
           {telemetry.elapsedMs && (
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+            <span style={{ fontSize: '10px', color: '#34d399', fontWeight: 700, fontFamily: 'monospace' }}>
               ⚡ {telemetry.elapsedMs} ms
             </span>
           )}
         </div>
 
-        <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-800/80 font-mono text-[11px] flex-1 overflow-x-auto text-sky-300 leading-relaxed">
+        <div className="code-box">
           {telemetry.parsedTool ? (
-            <pre className="whitespace-pre-wrap">
+            <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
               {JSON.stringify(telemetry.parsedTool, null, 2)}
             </pre>
           ) : (
-            <div className="text-slate-600 flex flex-col items-center justify-center h-full gap-1">
-              <span>Waiting for next query...</span>
-              <span className="text-[10px]">Strict JSON actions will appear here in real time.</span>
+            <div style={{ color: '#475569', textAlign: 'center', padding: '24px 0' }}>
+              <div>Awaiting user query...</div>
+              <div style={{ fontSize: '10px', marginTop: '4px' }}>JSON action tokens will render here in real time.</div>
             </div>
           )}
         </div>
       </div>
 
-      {/* 8-Agent Swarm Matrix */}
-      <div className="glass-panel rounded-2xl p-3 border border-slate-800">
-        <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-          Agent Swarm Architecture (8 Micro-Agents)
-        </h3>
-
-        <div className="grid grid-cols-2 gap-2 text-[10px]">
+      {/* 8-Agent Swarm Grid */}
+      <div className="stepper-card">
+        <div className="stepper-heading">8-Agent Swarm Matrix</div>
+        <div className="swarm-grid">
           {AGENTS.map((a, idx) => {
             const isAgentActive = telemetry.agent === a.name && isStreaming;
 
             return (
-              <div
-                key={idx}
-                className={`p-2 rounded-xl border transition-all ${
-                  isAgentActive
-                    ? 'bg-sky-500/20 border-sky-500/60 shadow-md shadow-sky-500/20 text-sky-200'
-                    : 'bg-slate-900/50 border-slate-800/60 text-slate-400'
-                }`}
-              >
-                <div className="flex items-center gap-1.5 font-bold truncate">
-                  <span className={`w-1.5 h-1.5 rounded-full ${isAgentActive ? 'bg-sky-400 animate-ping' : 'bg-slate-600'}`} />
-                  <span className="truncate">{a.name}</span>
+              <div key={idx} className={`agent-card ${isAgentActive ? 'active' : ''}`}>
+                <div className="agent-name">
+                  <span className="agent-dot" />
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {a.name.replace('Agent', '')}
+                  </span>
                 </div>
-                <div className="text-[9px] text-slate-500 truncate mt-0.5">{a.role}</div>
+                <div className="agent-role">{a.role}</div>
               </div>
             );
           })}

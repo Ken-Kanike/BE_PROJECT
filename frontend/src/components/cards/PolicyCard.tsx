@@ -17,37 +17,37 @@ export const PolicyCard: React.FC<PolicyCardProps> = ({ data }) => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="glass-card rounded-2xl p-4 mt-3 border border-purple-500/30 shadow-2xl">
-      <div className="flex justify-between items-start border-b border-slate-700/60 pb-2.5 mb-3">
+    <div className="railway-card" style={{ borderColor: 'rgba(168, 85, 247, 0.35)' }}>
+      <div className="card-header">
         <div>
-          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
-            OFFICIAL IRCTC POLICY
+          <span className="card-tag" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', borderColor: 'rgba(168, 85, 247, 0.3)' }}>
+            Official IRCTC Policy (RAG)
           </span>
-          <h3 className="text-sm font-bold text-slate-100 mt-1">{data.title}</h3>
-          <p className="text-xs text-slate-400">{data.section}</p>
+          <div className="card-title">{data.title}</div>
+          <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>{data.section}</div>
         </div>
-        <div className="text-[11px] font-medium text-purple-300 bg-purple-900/30 px-2 py-1 rounded-lg border border-purple-700/40">
-          Match: {(data.similarity * 100).toFixed(0)}%
+        <div style={{ fontSize: '11px', color: '#c084fc', background: 'rgba(168, 85, 247, 0.1)', padding: '3px 8px', borderRadius: '6px', border: '1px solid rgba(168, 85, 247, 0.25)' }}>
+          Score: {(data.similarity * 100).toFixed(0)}%
         </div>
       </div>
 
-      <div className="bg-slate-900/70 p-3 rounded-xl border border-slate-800 text-xs text-slate-200 leading-relaxed">
+      <div style={{ background: 'rgba(7, 12, 22, 0.6)', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)', fontSize: '12px', lineHeight: 1.6, color: '#e2e8f0' }}>
         <p>{data.official_rule_summary}</p>
 
         {expanded && (
-          <div className="mt-3 pt-3 border-t border-slate-800 text-slate-300 text-[11px] whitespace-pre-line font-mono bg-black/40 p-2.5 rounded-lg">
+          <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.08)', fontFamily: 'monospace', fontSize: '11px', color: '#cbd5e1', whiteSpace: 'pre-wrap' }}>
             {data.full_clause}
           </div>
         )}
       </div>
 
-      <div className="flex justify-between items-center text-[10px] text-slate-400 mt-2.5 pt-1">
+      <div className="card-footer">
         <span>Doc: {data.document_source}</span>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="text-sky-400 hover:text-sky-300 underline font-semibold transition-colors"
+          style={{ background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
         >
-          {expanded ? 'Hide full clause ▲' : 'View full official clause ▼'}
+          {expanded ? '▲ Hide clause' : '▼ View full official clause'}
         </button>
       </div>
     </div>

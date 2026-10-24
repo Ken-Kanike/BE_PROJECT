@@ -20,7 +20,7 @@ const LANGUAGES = [
 ];
 
 const SUGGESTIONS = [
-  { text: 'Train 12951 abhi kahan pahunchi hai?', label: '📍 12951 Status' },
+  { text: 'Train 12951 abhi kahan pahunchi hai?', label: '📍 12951 Live Status' },
   { text: 'मुंबई से नई दिल्ली की ट्रेन बताओ कल', label: '🚆 Mumbai ➔ Delhi' },
   { text: 'PNR 4521896325 ka status batao', label: '🎫 PNR 4521896325' },
   { text: 'Tatkal ticket cancel karne par kitna refund milta hai?', label: '📜 Tatkal Policy' },
@@ -36,12 +36,10 @@ export default function Home() {
   const { messages, telemetry, isStreaming, sendMessage } = useChatStream();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom of messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isStreaming]);
 
-  // Voice recording integration (Web Speech API)
   const handleVoiceInput = () => {
     if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
       alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
@@ -76,8 +74,7 @@ export default function Home() {
       setIsRecording(false);
     };
 
-    recognition.onerror = (event: any) => {
-      console.warn('Speech recognition error:', event.error);
+    recognition.onerror = () => {
       setIsRecording(false);
     };
 
@@ -96,37 +93,28 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen max-h-screen bg-[#070B14] text-slate-100">
-      {/* ============================================================== */}
-      {/* 1. TOP NAVBAR / APP HEADER                                     */}
-      {/* ============================================================== */}
-      <header className="h-16 px-4 md:px-6 flex items-center justify-between border-b border-slate-800/80 bg-[#0A0F1D]/80 backdrop-blur-md z-20 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center text-xl shadow-lg shadow-blue-500/20">
-            🚆
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-extrabold text-base md:text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-300 bg-clip-text text-transparent">
-                IRCTC-Query
-              </h1>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-sky-400 border border-blue-500/30">
-                Multi-Agent Swarm
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 hidden sm:block">
-              Multilingual Indian Railways AI • 7 Indic Languages • Live NTES/RailRadar
+    <div className="app-shell">
+      {/* 1. TOP NAVBAR */}
+      <header className="top-navbar">
+        <div className="brand-wrapper">
+          <div className="brand-icon">🚆</div>
+          <div className="brand-title-group">
+            <h1>
+              <span>IRCTC-Query</span>
+              <span className="badge-swarm">8-Agent Swarm</span>
+            </h1>
+            <p className="brand-subtitle">
+              Multilingual Indian Railways AI • Indic Voice & Text • RailRadar 2026 Live
             </p>
           </div>
         </div>
 
-        {/* Right Tools: Language Selector + Status */}
-        <div className="flex items-center gap-2.5">
+        <div className="nav-actions">
           {/* Language Selector */}
           <select
             value={selectedLang}
             onChange={(e) => setSelectedLang(e.target.value)}
-            className="bg-slate-900 border border-slate-700/80 text-xs font-semibold text-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-sky-500 transition-colors"
+            className="language-selector"
           >
             {LANGUAGES.map((l) => (
               <option key={l.code} value={l.code}>
@@ -135,23 +123,23 @@ export default function Home() {
             ))}
           </select>
 
-          {/* Cloud Badge */}
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          {/* Status Indicator */}
+          <div className="status-indicator-pill">
+            <span className="pulse-dot" />
             <span>Live APIs Active</span>
           </div>
 
-          {/* Mobile Tab Toggle */}
-          <div className="flex md:hidden bg-slate-900 p-0.5 rounded-xl border border-slate-800 text-xs font-bold">
+          {/* Mobile Tab Switcher */}
+          <div className="mobile-tab-switch">
             <button
               onClick={() => setMobileTab('chat')}
-              className={`px-2.5 py-1 rounded-lg transition-all ${mobileTab === 'chat' ? 'bg-blue-600 text-white' : 'text-slate-400'}`}
+              className={`mobile-tab-btn ${mobileTab === 'chat' ? 'active' : ''}`}
             >
               💬 Chat
             </button>
             <button
               onClick={() => setMobileTab('telemetry')}
-              className={`px-2.5 py-1 rounded-lg transition-all ${mobileTab === 'telemetry' ? 'bg-blue-600 text-white' : 'text-slate-400'}`}
+              className={`mobile-tab-btn ${mobileTab === 'telemetry' ? 'active' : ''}`}
             >
               ⚡ Swarm
             </button>
@@ -159,39 +147,28 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ============================================================== */}
-      {/* 2. MAIN DUAL-PANE BODY                                         */}
-      {/* ============================================================== */}
-      <main className="flex-1 flex overflow-hidden">
-        {/* LEFT PANE: Chat Timeline Canvas */}
+      {/* 2. DUAL-PANE BODY */}
+      <main className="dual-pane-body">
+        {/* LEFT PANE: Chat Canvas */}
         <section
-          className={`flex-1 flex flex-col h-full border-r border-slate-800/80 bg-[#070B14] relative ${
-            mobileTab === 'chat' ? 'flex' : 'hidden md:flex'
-          }`}
+          className="chat-canvas-pane"
+          style={{ display: mobileTab === 'chat' ? 'flex' : undefined }}
         >
-          {/* Scrollable Chat Area */}
-          <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+          {/* Scrollable Messages Area */}
+          <div className="chat-messages-container">
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex gap-3 max-w-3xl ${msg.sender === 'user' ? 'ml-auto justify-end' : 'mr-auto justify-start'}`}
+                className={`message-row ${msg.sender === 'user' ? 'user' : 'assistant'}`}
               >
                 {msg.sender === 'assistant' && (
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-600 to-blue-500 flex items-center justify-center text-sm shadow-md shrink-0 mt-0.5">
-                    🤖
-                  </div>
+                  <div className="avatar bot">🤖</div>
                 )}
 
-                <div
-                  className={`p-4 rounded-2xl max-w-[90%] sm:max-w-[85%] text-sm leading-relaxed shadow-lg ${
-                    msg.sender === 'user'
-                      ? 'bg-blue-600 text-white rounded-br-none'
-                      : 'bg-[#101A2C] border border-slate-800/80 text-slate-100 rounded-bl-none'
-                  }`}
-                >
-                  <p className="whitespace-pre-wrap">{msg.text}</p>
+                <div className={`message-bubble ${msg.sender === 'user' ? 'user' : 'assistant'}`}>
+                  <p className="message-text">{msg.text}</p>
 
-                  {/* Render Structured Embedded Railway Cards */}
+                  {/* Render Structured Railway Cards */}
                   {msg.cardType === 'LIVE_TRAIN_STATUS' && msg.cardData && (
                     <LiveStatusCard data={msg.cardData} />
                   )}
@@ -208,26 +185,20 @@ export default function Home() {
                     <IRCTCBookingCard data={msg.cardData} />
                   )}
 
-                  <div className="text-[10px] text-right mt-1.5 opacity-60">
-                    {msg.timestamp}
-                  </div>
+                  <div className="message-time">{msg.timestamp}</div>
                 </div>
 
                 {msg.sender === 'user' && (
-                  <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sm shadow-md shrink-0 mt-0.5">
-                    👤
-                  </div>
+                  <div className="avatar user">👤</div>
                 )}
               </div>
             ))}
 
             {isStreaming && (
-              <div className="flex gap-3 mr-auto max-w-xl">
-                <div className="w-8 h-8 rounded-xl bg-sky-600 flex items-center justify-center text-sm animate-pulse shrink-0">
-                  ⚡
-                </div>
-                <div className="p-3.5 rounded-2xl bg-[#101A2C] border border-sky-500/30 text-xs text-sky-300 flex items-center gap-2 shadow-lg">
-                  <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />
+              <div className="message-row assistant">
+                <div className="avatar bot">🤖</div>
+                <div className="streaming-active-pill">
+                  <div className="radar-spinner" />
                   <span>
                     {telemetry.message || 'Multi-Agent Swarm Reasoning in progress...'}
                   </span>
@@ -238,9 +209,9 @@ export default function Home() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Suggestion Chips */}
-          <div className="px-4 py-2 border-t border-slate-800/40 flex items-center gap-2 overflow-x-auto shrink-0 no-scrollbar">
-            <span className="text-[11px] font-bold text-slate-400 shrink-0">Try:</span>
+          {/* Quick Suggestions Chips */}
+          <div className="suggestion-bar">
+            <span className="suggestion-label">Quick:</span>
             {SUGGESTIONS.map((s, idx) => (
               <button
                 key={idx}
@@ -249,51 +220,44 @@ export default function Home() {
                   sendMessage(s.text, selectedLang);
                 }}
                 disabled={isStreaming}
-                className="px-3 py-1 rounded-full text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 whitespace-nowrap transition-all disabled:opacity-50"
+                className="chip-btn"
               >
                 {s.label}
               </button>
             ))}
           </div>
 
-          {/* Bottom Chat Input Bar */}
-          <div className="p-3 md:p-4 bg-[#0A0F1D] border-t border-slate-800/80 shrink-0">
-            <form onSubmit={handleFormSubmit} className="flex items-center gap-2">
-              {/* Mic Button */}
+          {/* Bottom Chat Input Dock */}
+          <div className="input-dock">
+            <form onSubmit={handleFormSubmit} className="input-form">
               <button
                 type="button"
                 onClick={handleVoiceInput}
-                className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all ${
-                  isRecording
-                    ? 'bg-rose-600 text-white animate-pulse shadow-lg shadow-rose-600/50'
-                    : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700'
-                }`}
-                title="Voice input in your selected language"
+                className={`mic-btn ${isRecording ? 'recording' : ''}`}
+                title="Voice input in selected regional language"
               >
                 {isRecording ? '🔴' : '🎙️'}
               </button>
 
-              {/* Text Input */}
               <input
                 type="text"
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
                 placeholder={
                   selectedLang === 'hi'
-                    ? 'ट्रेन नंबर, PNR या यात्रा का प्रश्न पूछें...'
+                    ? 'ट्रेन नंबर, PNR या यात्रा संबंधी प्रश्न पूछें...'
                     : selectedLang === 'mr'
                     ? 'गाडी क्रमांक, PNR किंवा प्रश्न विचारा...'
-                    : 'Ask train status, PNR, schedule, or rules...'
+                    : 'Ask train live status, PNR, search, or IRCTC rules...'
                 }
                 disabled={isStreaming}
-                className="flex-1 bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors disabled:opacity-60"
+                className="chat-input"
               />
 
-              {/* Send Button */}
               <button
                 type="submit"
                 disabled={!inputQuery.trim() || isStreaming}
-                className="h-11 px-5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white flex items-center gap-1.5 shadow-lg shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="send-btn"
               >
                 <span>Send</span>
                 <span>➔</span>
@@ -302,11 +266,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* RIGHT PANE: Multi-Agent Swarm Telemetry Inspector */}
+        {/* RIGHT PANE: Multi-Agent Swarm Telemetry */}
         <section
-          className={`w-full md:w-[420px] lg:w-[460px] h-full bg-[#0A0F1D] shrink-0 border-l border-slate-800/80 ${
-            mobileTab === 'telemetry' ? 'flex' : 'hidden md:flex'
-          }`}
+          style={{ display: mobileTab === 'telemetry' ? 'flex' : undefined }}
+          className="telemetry-pane-container"
         >
           <TelemetryInspector telemetry={telemetry} isStreaming={isStreaming} />
         </section>
