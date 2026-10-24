@@ -95,6 +95,21 @@ class DatabaseManager:
                 document_attached TEXT,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS user_profiles (
+                user_id TEXT PRIMARY KEY,
+                full_name TEXT NOT NULL DEFAULT '',
+                age INTEGER DEFAULT 28,
+                gender TEXT DEFAULT 'M',
+                mobile TEXT DEFAULT '',
+                email TEXT DEFAULT '',
+                address TEXT DEFAULT '',
+                berth_preference TEXT DEFAULT 'LB',
+                food_preference TEXT DEFAULT 'VEG',
+                concession_category TEXT DEFAULT 'GENERAL',
+                aadhaar_number TEXT DEFAULT '',
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
         """)
         conn.commit()
         conn.close()
@@ -287,6 +302,62 @@ class DatabaseManager:
                 item["passengers"] = []
             result.append(item)
         return result
+
+    def get_user_profile(self, user_id: str = "default_user") -> Dict[str, Any]:
+        """Retrieves user profile details."""
+        conn = self._get_sqlite_conn()
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM user_profiles WHERE user_id = ?", (user_id,))
+        row = cur.fetchone()
+        if not row:
+            # Create default empty profile
+            cur.execute("""
+                INSERT INTO user_profiles 
+                (user_id, full_name, age, gender, mobile, email, address, berth_preference, food_preference, concession_category, aadhaar_number)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (user_id, "Rahul Sharma", 28, "M", "9876543210", "passenger@gmail.com", "New Delhi, India", "LB", "VEG", "GENERAL", "XXXX-XXXX-4512"))
+            conn.commit()
+            cur.execute("SELECT * FROM user_profiles WHERE user_id = ?", (user_id,))
+            row = cur.fetchone()
+        conn.close()
+        return dict(row)
+
+    def update_user_profile(self, user_id: str = "default_user", profile_data: Dict[str, Any] = None) -> Dict[str, Any]:
+        """Updates user profile details."""
+        if not profile_data:
+            return self.get_user_profile(user_id)
+        
+        current = self.get_user_profile(user_id)
+        updated = {
+            "full_name": profile_data.get("full_name") or profile_data.get("name") or current.get("full_name", ""),
+            "age": int(profile_data.get("age", current.get("age", 28))),
+            "gender": profile_data.get("gender") or current.get("gender", "M"),
+            "mobile": profile_data.get("mobile") or profile_data.get("phone") or current.get("mobile", ""),
+            "email": profile_data.get("email") or current.get("email", ""),
+            "address": profile_data.get("address") or current.get("address", ""),
+            "berth_preference": profile_data.get("berth_preference") or profile_data.get("berth") or current.get("berth_preference", "LB"),
+            "food_preference": profile_data.get("food_preference") or current.get("food_preference", "VEG"),
+            "concession_category": profile_data.get("concession_category") or current.get("concession_category", "GENERAL"),
+            "aadhaar_number": profile_data.get("aadhaar_number") or profile_data.get("aadhaar") or current.get("aadhaar_number", "")
+        }
+
+        conn = self._get_sqlite_conn()
+        cur = conn.cursor()
+        cur.execute("""
+            UPDATE user_profiles
+            SET full_name = ?, age = ?, gender = ?, mobile = ?, email = ?,
+                address = ?, berth_preference = ?, food_preference = ?,
+                concession_category = ?, aadhaar_number = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE user_id = ?
+        """, (
+            updated["full_name"], updated["age"], updated["gender"], updated["mobile"],
+            updated["email"], updated["address"], updated["berth_preference"],
+            updated["food_preference"], updated["concession_category"], updated["aadhaar_number"],
+            user_id
+        ))
+        conn.commit()
+        conn.close()
+        return self.get_user_profile(user_id)
 
 
 db_manager = DatabaseManager()

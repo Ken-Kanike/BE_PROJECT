@@ -142,7 +142,30 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 3. Live Running Status Query
+        # 3. User Profile & Account Details Update Intent
+        if any(past in q_lower for past in ["अपडेट कर दी", "अपडेट कर दिया", "अपडेट हो गया", "अपडेट हो गई", "updated my details", "updated profile", "already updated"]):
+            return None
+
+        profile_keywords = [
+            "update details", "change details", "my details", "profile", "update profile", "change name",
+            "change address", "edit details", "my account", "save details", "user details", "my info",
+            "डिटेल्स अपडेट", "विवरण अपडेट", "प्रोफ़ाइल", "नाम बदलना", "पता अपडेट", "जानकारी अपडेट",
+            "विवरण बदलना", "अपनी डिटेल्स", "डिटेल अपडेट", "नाम पता", "प्रोफाइल", "विवरण",
+            "சுயவிவரம்", "விவரங்கள்", "பெயர் மாற்றம்", "முகவரி",
+            "ప్రొఫైల్", "వివరాలు", "పేరు మార్చండి", "చిరునామా",
+            "પ્રોફાઇલ", "વિગતો", "નામ બદલો", "સરનામું",
+            "माहिती अपडेट", "तपशील बदला", "नाव बदला", "पत्ता",
+            "প্রোফাইল", "বিবরণ আপডেট", "নাম পরিবর্তন", "ঠিকানা"
+        ]
+        if any(k in q_lower for k in profile_keywords) or ("अपडेट" in q_lower and ("डिटेल" in q_lower or "नाम" in q_lower or "पता" in q_lower or "प्रोफ़ाइल" in q_lower or "विवरण" in q_lower)):
+            return {
+                "tool": "manage_user_profile",
+                "arguments": {
+                    "query": q
+                }
+            }
+
+        # 4. Live Running Status Query
         live_keywords = [
             "kahan", "status", "running", "late", "pahunchi", "delay", "live", "locat",
             "कहाँ", "स्थिति", "पहुंची", "लेट", "देरी",
@@ -161,7 +184,7 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 4. Seat Availability Query
+        # 5. Seat Availability Query
         seat_keywords = [
             "seat", "seats", "availability", "berth", "खाली", "उपलब्ध", "बची", "सीट",
             "இடங்கள்", "இருக்கை", "சீட்",
@@ -178,7 +201,7 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 5. Fare / Ticket Price Query
+        # 6. Fare / Ticket Price Query
         fare_keywords = [
             "fare", "kiraya", "ticket price", "rate", "cost", "किराया", "दर", "किंमत",
             "கட்டணம்", "விலை",
@@ -197,7 +220,7 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 6. Coach Position Query
+        # 7. Coach Position Query
         coach_keywords = [
             "coach", "bogie", "platform", "position", "rake", "डिब्बा", "प्लेटफॉर्म", "स्थान",
             "கோச்", "பெட்டி", "பிளாட்பாரம்",
@@ -214,7 +237,7 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 7. Station Live Board Query
+        # 8. Station Live Board Query
         station_board_keywords = [
             "station board", "arrivals", "departures", "stn live", "स्टेशन बोर्ड", "आगमन", "प्रस्थान",
             "நிலையம்", "வருகை", "புறப்பாடு",
@@ -231,18 +254,18 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 8. Train Search Between Stations (Tamil, Telugu, Gujarati, Bengali, Marathi, Hindi, English)
+        # 9. Train Search & Route-aware Booking Between Stations
         found_stns = self._extract_stations_from_query(q)
         if len(found_stns) >= 2:
             src = found_stns[0][0]
             dst = found_stns[1][0]
-            # If explicit book intent is present, book for the extracted stations
+            # Only trigger immediate book_ticket if train number is specifically stated
             book_explicit = ["book", "booking", "reserve", "बुक", "आरक्षण", "முன்பதிவு", "రిజర్వేషన్", "બુક", "বুকિંગ"]
-            if any(k in q_lower for k in book_explicit):
+            if train_match and any(k in q_lower for k in book_explicit):
                 return {
                     "tool": "book_ticket",
                     "arguments": {
-                        "train_number": train_no,
+                        "train_number": train_match.group(1),
                         "source": src,
                         "destination": dst,
                         "travel_class": "3A",
@@ -250,6 +273,7 @@ class SLMDispatcherAgent:
                         "journey_date": (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
                     }
                 }
+            # Otherwise search trains first so user can choose train and give passenger info
             return {
                 "tool": "search_trains",
                 "arguments": {
@@ -259,7 +283,7 @@ class SLMDispatcherAgent:
                 }
             }
 
-        # 9. Generic Train Booking (without station pair in query)
+        # 10. Generic Train Booking
         book_keywords = [
             "book", "booking", "reserve", "बुक", "आरक्षण",
             "டிக்கெட்", "பதிவு",
@@ -268,19 +292,27 @@ class SLMDispatcherAgent:
             "বুকিং", "টিকিট"
         ]
         if any(k in q_lower for k in book_keywords) and not any(k in q_lower for k in ["cancel", "refund", "रद्द"]):
-            src = found_stns[0][0] if len(found_stns) == 1 else ""
-            dst = ""
-            return {
-                "tool": "book_ticket",
-                "arguments": {
-                    "train_number": train_no,
-                    "source": src,
-                    "destination": dst,
-                    "travel_class": "3A",
-                    "quota": "GN",
-                    "journey_date": (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
+            if train_match:
+                return {
+                    "tool": "book_ticket",
+                    "arguments": {
+                        "train_number": train_match.group(1),
+                        "source": found_stns[0][0] if len(found_stns) == 1 else "",
+                        "destination": "",
+                        "travel_class": "3A",
+                        "quota": "GN",
+                        "journey_date": (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
+                    }
                 }
-            }
+            elif len(found_stns) == 1:
+                return {
+                    "tool": "search_trains",
+                    "arguments": {
+                        "source": found_stns[0][0],
+                        "destination": "NDLS" if found_stns[0][0] != "NDLS" else "MMCT",
+                        "journey_date": (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
+                    }
+                }
 
         # Regex search pattern across Indic grammar
         between_match = re.search(r"(?:from|से|থেকে|முதல்|నుండి|થી|તે)\s+([^\s]+)\s+(?:to|se|की|कडे|செல்லும்|வரை|వరకు|સુધી|পর্যন্ত)\s+([^\s]+)", q, re.IGNORECASE)

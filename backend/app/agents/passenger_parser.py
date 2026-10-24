@@ -101,3 +101,70 @@ def extract_passenger_details(text: str) -> Dict[str, Any]:
         'gender': gender,
         'berth_preference': berth
     }
+
+
+def is_book_for_me_query(text: str) -> bool:
+    """Detects if user says to book for themselves using saved profile."""
+    t = text.lower()
+    for_me_phrases = [
+        "for me", "for myself", "my ticket", "book for me",
+        "मेरे लिए", "मेरे नाम", "मेरे खुद के लिए", "हाँ मेरे लिए", "मेरे लिए बुक",
+        "எனக்காக", "என் பெயரில்",
+        "నా కోసం", "నా పేరుతో",
+        "મારા માટે", "મારા નામે",
+        "माझ्यासाठी", "माझ्या नावावर",
+        "আমার জন্য", "আমার নামে"
+    ]
+    return any(p in t for p in for_me_phrases)
+
+
+def extract_profile_fields(text: str) -> Dict[str, Any]:
+    """Extracts profile fields (name, age, mobile, address, berth) from text."""
+    fields: Dict[str, Any] = {}
+    norm = text.translate(INDIC_DIGITS_TABLE)
+
+    # Mobile
+    mobile_match = re.search(r'\b([6-9]\d{9})\b', norm)
+    if mobile_match:
+        fields['mobile'] = mobile_match.group(1)
+
+    # Email
+    email_match = re.search(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', text)
+    if email_match:
+        fields['email'] = email_match.group(0)
+
+    # Age
+    age_match = re.search(r'\b(?:age|उम्र|वय|साल|वर्ष)\s*[:=]?\s*(\d{1,2})\b', norm, re.I)
+    if not age_match:
+        age_match = re.search(r'\b(\d{1,2})\s*(?:years|वर्ष|साल)\b', norm, re.I)
+    if age_match:
+        fields['age'] = int(age_match.group(1))
+
+    # Gender
+    if GENDER_FEMALE_REGEX.search(norm):
+        fields['gender'] = 'F'
+    elif re.search(r'\b(male|man|m\b|पुरुष|ஆண்|పురుషుడు|પુરુષ|পুরুষ)\b', norm, re.I):
+        fields['gender'] = 'M'
+
+    # Berth
+    for pattern, b_code in BERTH_PATTERNS:
+        if pattern.search(norm):
+            fields['berth_preference'] = b_code
+            break
+
+    # Name
+    name_match = re.search(r'(?:name\s+is|name|नाम\s*है|नाम|பெயர்|పేరు|નામ|नाव|নাম)\s*[:=]?\s*([A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF\s]{2,25})', text, re.I)
+    if name_match:
+        candidate = name_match.group(1).strip()
+        # Clean delimiters
+        cand_toks = [t for t in candidate.split() if t.lower() not in STOP_WORDS]
+        if cand_toks:
+            fields['full_name'] = ' '.join(cand_toks[:3])
+
+    # Address
+    addr_match = re.search(r'(?:address|पता|पत्ता|முகவரி|చిరునామా|સરનામું|ঠিকানা)\s*[:=]?\s*([A-Za-z0-9\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF,\s-]{3,60})', text, re.I)
+    if addr_match:
+        fields['address'] = addr_match.group(1).strip()
+
+    return fields
+

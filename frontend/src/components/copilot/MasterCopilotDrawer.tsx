@@ -21,6 +21,176 @@ interface Message {
   cardData?: any;
 }
 
+const InlineProfileCard: React.FC<{ initialProfile: any; onProfileSaved?: (savedProfile: any) => void }> = ({
+  initialProfile,
+  onProfileSaved
+}) => {
+  const [formData, setFormData] = useState({
+    full_name: initialProfile?.full_name || 'Rahul Sharma',
+    age: initialProfile?.age || 28,
+    gender: initialProfile?.gender || 'M',
+    mobile: initialProfile?.mobile || '9876543210',
+    address: initialProfile?.address || 'New Delhi, India',
+    berth_preference: initialProfile?.berth_preference || 'LB'
+  });
+  const [isSaving, setIsSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    try {
+      const local = localStorage.getItem('irctc_user_profile');
+      if (local) {
+        const parsed = JSON.parse(local);
+        setFormData((prev) => ({ ...prev, ...parsed }));
+      }
+    } catch {}
+  }, []);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      let res = await fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      if (!res.ok) {
+        res = await fetch('http://127.0.0.1:8000/api/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+      }
+      if (res.ok) {
+        const data = await res.json();
+        const savedData = { ...formData, ...(data.profile || {}) };
+        setFormData(savedData);
+        localStorage.setItem('irctc_user_profile', JSON.stringify(savedData));
+        window.dispatchEvent(new CustomEvent('PROFILE_UPDATED', { detail: savedData }));
+        setSaved(true);
+        setTimeout(() => setSaved(false), 3500);
+        if (onProfileSaved) {
+          onProfileSaved(savedData);
+        }
+      } else {
+        alert('अपडेट विफल रहा');
+      }
+    } catch {
+      alert('सर्वर त्रुटि');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <div style={{ marginTop: '10px', background: '#f8fafc', borderRadius: '8px', padding: '12px', border: '1.5px solid #213d77', color: '#1e293b' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
+        <strong style={{ fontSize: '12px', color: '#213d77' }}>👤 व्यक्तिगत प्रोफ़ाइल विवरण (In-Chat Edit)</strong>
+        <Link href="/settings" style={{ fontSize: '10px', color: '#2563eb', fontWeight: 700, textDecoration: 'none' }}>
+          पूर्ण सेटिंग्स ➔
+        </Link>
+      </div>
+
+      {saved && (
+        <div style={{ background: '#dcfce7', color: '#15803d', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, marginBottom: '8px' }}>
+          ✅ प्रोफ़ाइल सफलतापूर्वक सुरक्षित हो गई!
+        </div>
+      )}
+
+      <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+          <div>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>पूरा नाम</label>
+            <input
+              type="text"
+              value={formData.full_name}
+              onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+              style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+            />
+          </div>
+          <div>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>उम्र</label>
+            <input
+              type="number"
+              value={formData.age}
+              onChange={(e) => setFormData({ ...formData, age: parseInt(e.target.value) || 20 })}
+              style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+            />
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+          <div>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>लिंग</label>
+            <select
+              value={formData.gender}
+              onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+              style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1', background: '#fff' }}
+            >
+              <option value="M">पुरुष (Male)</option>
+              <option value="F">महिला (Female)</option>
+              <option value="T">अन्य (Other)</option>
+            </select>
+          </div>
+          <div>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>पसंदीदा बर्थ</label>
+            <select
+              value={formData.berth_preference}
+              onChange={(e) => setFormData({ ...formData, berth_preference: e.target.value })}
+              style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1', background: '#fff' }}
+            >
+              <option value="LB">लोअर बर्थ (LB)</option>
+              <option value="MB">मिडिल बर्थ (MB)</option>
+              <option value="UB">अपर बर्थ (UB)</option>
+              <option value="SL">साइड लोअर (SL)</option>
+              <option value="SU">साइड अपर (SU)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>मोबाइल नंबर</label>
+          <input
+            type="tel"
+            value={formData.mobile}
+            onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+            style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+          />
+        </div>
+
+        <div>
+          <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>पता (Address)</label>
+          <input
+            type="text"
+            value={formData.address}
+            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+            style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={isSaving}
+          style={{
+            background: '#fb792b',
+            color: '#fff',
+            border: 'none',
+            padding: '6px',
+            borderRadius: '4px',
+            fontSize: '11px',
+            fontWeight: 800,
+            cursor: 'pointer',
+            marginTop: '2px'
+          }}
+        >
+          {isSaving ? '⏳ सहेजा जा रहा है...' : '💾 विवरण सहेजें (Save Profile)'}
+        </button>
+      </form>
+    </div>
+  );
+};
+
 export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   isOpen,
   onClose,
@@ -45,10 +215,34 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   const [uploadedDocName, setUploadedDocName] = useState('');
   const [payingBookingId, setPayingBookingId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, currentStepMsg, isStreaming]);
+
+  // Handle local confirmation when profile is saved without re-triggering AI workflow
+  const handleProfileSaved = (savedData: any) => {
+    const confirmText = `✅ प्रोफ़ाइल विवरण सुरक्षित कर लिया गया है: ${savedData.full_name}, ${savedData.age} वर्ष (${savedData.berth_preference || 'LB'} बर्थ)।`;
+    setMessages((prev) => {
+      const last = prev[prev.length - 1];
+      if (last && last.role === 'assistant' && last.content.startsWith('✅ प्रोफ़ाइल विवरण सुरक्षित')) {
+        return [
+          ...prev.slice(0, -1),
+          { ...last, content: confirmText, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+        ];
+      }
+      return [
+        ...prev,
+        {
+          id: Date.now().toString(),
+          role: 'assistant',
+          content: confirmText,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }
+      ];
+    });
+  };
 
   // Voice Recognition via Web Speech API
   const handleVoiceToggle = () => {
@@ -58,14 +252,19 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
     }
 
     if (isListening) {
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch (e) {}
+      }
       setIsListening(false);
       return;
     }
 
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
+    recognition.continuous = true;
+    recognition.interimResults = true;
 
     const langCodes: Record<string, string> = {
       hi: 'hi-IN',
@@ -83,15 +282,35 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
     recognition.onerror = () => setIsListening(false);
 
     recognition.onresult = (event: any) => {
-      const transcript = event.results[0][0].transcript;
-      setInputQuery(transcript);
-      handleSendMessage(transcript);
+      let combinedTranscript = '';
+      for (let i = 0; i < event.results.length; i++) {
+        combinedTranscript += event.results[i][0].transcript + ' ';
+      }
+      const finalClean = combinedTranscript.trim();
+      if (finalClean) {
+        setInputQuery(finalClean);
+      }
+      // CRITICAL FIX: Do NOT auto-send! Let text remain in inputQuery for user review until Send button is clicked!
     };
 
-    recognition.start();
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+      setIsListening(true);
+    } catch (err) {
+      console.warn('Speech start error', err);
+    }
   };
 
   const handleSendMessage = async (queryText?: string) => {
+    // If voice recognition is currently listening, stop it on send
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch (e) {}
+    }
+    setIsListening(false);
+
     const textToSend = (queryText || inputQuery).trim();
     if (!textToSend || isStreaming) return;
 
@@ -346,6 +565,12 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
         >
           📎 रियायत अपलोड
         </button>
+        <button
+          onClick={() => handleSendMessage('मुझे अपनी डिटेल्स अपडेट करनी है')}
+          style={{ background: '#eff6ff', border: '1px solid #93c5fd', padding: '4px 8px', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, color: '#1e40af' }}
+        >
+          👤 प्रोफ़ाइल / विवरण बदलें
+        </button>
       </div>
 
       {/* Chat Messages Area */}
@@ -488,6 +713,55 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
                 >
                   📄 आधिकारिक ई-टिकट (ERS) देखें व प्रिंट करें ➔
                 </Link>
+              </div>
+            )}
+
+            {/* 5. INLINE USER PROFILE CARD */}
+            {m.cardType === 'INLINE_PROFILE_CARD' && (
+              <InlineProfileCard
+                initialProfile={m.cardData}
+                onProfileSaved={handleProfileSaved}
+              />
+            )}
+
+            {/* 6. AWAITING PASSENGERS ACTION BAR */}
+            {m.cardType === 'AWAITING_PASSENGERS_PROMPT' && m.cardData && (
+              <div style={{ marginTop: '10px', background: '#f8fafc', borderRadius: '8px', padding: '10px', border: '1px solid #cbd5e1' }}>
+                <div style={{ fontSize: '11px', color: '#475569', marginBottom: '8px', fontWeight: 700 }}>
+                  ⚡ त्वरित विकल्प (Quick Actions):
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  <button
+                    onClick={() => handleSendMessage('हाँ, मेरे लिए बुक करो')}
+                    style={{
+                      background: '#213d77',
+                      color: '#ffffff',
+                      border: 'none',
+                      padding: '6px 12px',
+                      borderRadius: '4px',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    👤 मेरे लिए बुक करें (Use My Profile)
+                  </button>
+                  <button
+                    onClick={() => handleSendMessage('मुझे अपनी डिटेल्स अपडेट करनी है')}
+                    style={{
+                      background: '#ffffff',
+                      color: '#213d77',
+                      border: '1px solid #213d77',
+                      padding: '6px 12px',
+                      borderRadius: '4px',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    ✏️ प्रोफ़ाइल विवरण बदलें
+                  </button>
+                </div>
               </div>
             )}
 

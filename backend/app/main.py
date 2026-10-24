@@ -27,6 +27,7 @@ from app.api.health import router as health_router
 from app.api.payment import router as payment_router
 from app.api.upload import router as upload_router
 from app.api.bookings import router as bookings_router
+from app.api.profile import router as profile_router
 from fastapi.staticfiles import StaticFiles
 
 
@@ -75,6 +76,7 @@ app.include_router(booking_router, prefix=settings.API_PREFIX)
 app.include_router(payment_router, prefix=settings.API_PREFIX)
 app.include_router(upload_router, prefix=settings.API_PREFIX)
 app.include_router(bookings_router, prefix=settings.API_PREFIX)
+app.include_router(profile_router, prefix=settings.API_PREFIX)
 app.include_router(health_router, prefix=settings.API_PREFIX)
 
 

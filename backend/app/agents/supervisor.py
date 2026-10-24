@@ -14,8 +14,13 @@ from app.agents.pnr_agent import pnr_agent
 from app.agents.policy_agent import policy_agent
 from app.agents.booking_agent import booking_agent
 from app.agents.synthesizer import synthesizer_agent
-from app.agents.passenger_parser import is_passenger_info_query, extract_passenger_details
-from app.services.railradar_client import railradar_client
+from app.agents.passenger_parser import (
+    is_passenger_info_query,
+    extract_passenger_details,
+    is_book_for_me_query,
+    extract_profile_fields
+)
+from app.services.railradar_client import railradar_client, KNOWN_TRAINS
 from app.services.cache_service import cache_service
 from app.services.db_service import db_manager
 
@@ -123,8 +128,77 @@ class RailwayOrchestratorSupervisor:
         card_data = None
         api_endpoint = "none"
 
+        # Check if user wants to view or update their profile
+        if parsed_tool and parsed_tool.get("tool") == "manage_user_profile":
+            active_agent = "SaarthiUserProfileAgent"
+            yield {
+                "step": 4,
+                "agent": active_agent,
+                "status": "AGENT_EXECUTION",
+                "message": "Retrieving and updating user account details & preferences...",
+                "timestamp": time.time()
+            }
+            extracted_fields = extract_profile_fields(query)
+            if extracted_fields:
+                prof = db_manager.update_user_profile("default_user", extracted_fields)
+            else:
+                prof = db_manager.get_user_profile("default_user")
+
+            card_type = "INLINE_PROFILE_CARD"
+            card_data = prof
+            api_endpoint = "/api/profile"
+
+        # Check if user says "book for me" using saved profile
+        elif is_book_for_me_query(query):
+            active_agent = "SaarthiPassengerBookingAgent"
+            yield {
+                "step": 4,
+                "agent": active_agent,
+                "status": "AGENT_EXECUTION",
+                "message": "Retrieving passenger info from saved user profile...",
+                "timestamp": time.time()
+            }
+            prof = db_manager.get_user_profile("default_user")
+            p_details = {
+                "name": prof.get("full_name") or "Self Passenger",
+                "age": prof.get("age", 28),
+                "gender": prof.get("gender", "M"),
+                "berth_preference": prof.get("berth_preference", "LB")
+            }
+            active_state["passengers"] = [p_details]
+
+            src = active_state.get("source", "MMCT")
+            dst = active_state.get("destination", "NDLS")
+            train_no = active_state.get("train_number", "12951")
+            train_name = active_state.get("train_name", "Tejas Rajdhani Express")
+            cls_ = active_state.get("travel_class", "3A")
+            fare_res = await railradar_client.get_fare_breakdown(train_no, src, dst, cls_)
+            unit_fare = fare_res.get("fare_components", {}).get("total_fare", 1820)
+
+            card_type = "INLINE_CHECKOUT_CARD"
+            tentative_pnr = f"452{random.randint(1000000, 9999999)}"
+            booking_id = f"BK_{datetime.now().strftime('%Y%m%d%H%M')}_{uuid.uuid4().hex[:6].upper()}"
+            card_data = {
+                "booking_id": booking_id,
+                "train_number": train_no,
+                "train_name": train_name,
+                "source": src,
+                "destination": dst,
+                "journey_date": active_state.get("journey_date") or (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d"),
+                "travel_class": cls_,
+                "quota": "GN",
+                "passengers": [p_details],
+                "total_fare": float(unit_fare),
+                "amount_paisa": int(unit_fare * 100),
+                "currency": "INR",
+                "pnr_number": tentative_pnr
+            }
+            active_state["booking_record"] = card_data
+            active_state["stage"] = "READY_TO_PAY"
+            await cache_service.set(f"journey_state:{session_id}", active_state, ttl=1800)
+
         # Check if user query contains passenger details (conversational slot-filling)
-        if is_passenger_info_query(query):
+        elif is_passenger_info_query(query):
             active_agent = "SaarthiPassengerBookingAgent"
             yield {
                 "step": 4,
@@ -211,6 +285,10 @@ class RailwayOrchestratorSupervisor:
                     "message": "RailRadarLiveAgent querying timetable schedules between stations...",
                     "timestamp": time.time()
                 }
+                # Clear previous session passengers on new search
+                active_state.pop("passengers", None)
+                active_state.pop("booking_record", None)
+
                 src = args.get("source") or active_state.get("source", "MMCT")
                 dst = args.get("destination") or active_state.get("destination", "NDLS")
                 date = args.get("journey_date")
@@ -222,9 +300,9 @@ class RailwayOrchestratorSupervisor:
                 active_state["destination"] = dst
                 if card_data and card_data.get("trains"):
                     top_t = card_data["trains"][0]
-                    active_state["train_number"] = top_t.get("train_number", "12951")
-                    active_state["train_name"] = top_t.get("train_name", "Tejas Rajdhani Express")
-                active_state["stage"] = "AWAITING_PASSENGERS"
+                    active_state["train_number"] = top_t.get("train_number")
+                    active_state["train_name"] = top_t.get("train_name")
+                active_state["stage"] = "AWAITING_TRAIN_AND_PASSENGERS"
                 await cache_service.set(f"journey_state:{session_id}", active_state, ttl=1800)
 
             elif tool_name == "get_pnr_status":
@@ -266,9 +344,15 @@ class RailwayOrchestratorSupervisor:
                     "message": "IRCTCBookingAgent synthesizing booking card...",
                     "timestamp": time.time()
                 }
-                train_no = args.get("train_number") or active_state.get("train_number", "12951")
+                train_no = args.get("train_number") or active_state.get("train_number") or "12951"
+                active_state["train_number"] = train_no
+                if train_no in KNOWN_TRAINS:
+                    active_state["train_name"] = KNOWN_TRAINS[train_no]["name"]
+
                 src = args.get("source") or active_state.get("source", "MMCT")
                 dst = args.get("destination") or active_state.get("destination", "NDLS")
+                active_state["source"] = src
+                active_state["destination"] = dst
 
                 # If passengers already provided in state, jump to inline checkout
                 if active_state.get("passengers"):
@@ -280,7 +364,7 @@ class RailwayOrchestratorSupervisor:
                     card_data = {
                         "booking_id": f"BK_{datetime.now().strftime('%Y%m%d%H%M')}_{uuid.uuid4().hex[:6].upper()}",
                         "train_number": train_no,
-                        "train_name": active_state.get("train_name", "Tejas Rajdhani Express"),
+                        "train_name": active_state.get("train_name", f"Train #{train_no}"),
                         "source": src,
                         "destination": dst,
                         "journey_date": (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d"),
@@ -298,6 +382,7 @@ class RailwayOrchestratorSupervisor:
                     card_type = "AWAITING_PASSENGERS_PROMPT"
                     card_data = {
                         "train_number": train_no,
+                        "train_name": active_state.get("train_name", f"Train #{train_no}"),
                         "source": src,
                         "destination": dst
                     }

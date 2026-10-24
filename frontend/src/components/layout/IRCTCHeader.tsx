@@ -61,7 +61,7 @@ export const IRCTCHeader: React.FC<HeaderProps> = ({ onToggleCopilot }) => {
             🎫 मेरी बुकिंग (My Bookings)
           </Link>
           <Link href="/settings" className={`nav-item ${pathname === '/settings' ? 'active' : ''}`}>
-            ⚙️ सेटिंग्स (Settings)
+            👤 प्रोफ़ाइल व सेटिंग्स (Profile & Settings)
           </Link>
         </div>
       </nav>

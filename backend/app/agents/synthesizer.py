@@ -70,20 +70,39 @@ class MultilingualSynthesizerAgent:
         # 2B. AWAITING PASSENGERS PROMPT
         elif card_type == "AWAITING_PASSENGERS_PROMPT":
             train_no = card_data.get("train_number", "12951") if card_data else "12951"
+            train_name = card_data.get("train_name", "") if card_data else ""
+            t_label = f"#{train_no} ({train_name})" if train_name else f"#{train_no}"
             if lang in ("hi", "hindi", "hinglish"):
-                return f"ट्रेन #{train_no} की बुकिंग के लिए कृपया यात्री का नाम, उम्र, लिंग और सीट पसंद बताएं (जैसे: 'अमित कुमार, ३२ साल, पुरुष, लोअर बर्थ')।"
+                return f"आपने ट्रेन {t_label} चुनी है। कृपया बताएं कि टिकट किसके लिए बुक करना है? यात्री का नाम, उम्र, लिंग और बर्थ पसंद बताएं (उदा. 'अमित कुमार, ३२ साल, पुरुष, लोअर बर्थ')। यदि आप अपने लिए बुक करना चाहते हैं, तो 'हाँ, मेरे लिए' कहें।"
             elif lang in ("ta", "tamil"):
-                return f"ரயில் #{train_no} பதிவு செய்ய பயணியின் பெயர், வயது, பாலினம் மற்றும் இருக்கை விருப்பத்தைக் குறிப்பிடவும் (எ.கா: 'தினேஷ், 25 வயது, ஆண், கீழ் படுக்கை')."
+                return f"நீங்கள் ரயில் {t_label} தேர்ந்தெடுத்துள்ளீர்கள். யாருக்கு டிக்கெட் பதிவு செய்ய வேண்டும்? பெயர், வயது, பாலினம், படுக்கை விருப்பத்தைக் கூறவும் (அல்லது உங்கள் சுயவிவரத்தைப் பயன்படுத்த 'எனக்காக' எனக் கூறவும்)."
             elif lang in ("te", "telugu"):
-                return f"రైలు #{train_no} బుకింగ్ కోసం దయచేసి ప్రయాణీకుల పేరు, వయస్సు మరియు బెర్త్ ప్రాధాన్యతను తెలపండి."
+                return f"మీరు రైలు {t_label} ఎంచుకున్నారు. టికెట్ ఎవరి కోసం బుక్ చేయాలి? పేరు, వయస్సు, లింగం, బెర్త్ తెలపండి (లేదా 'నా కోసం' అని చెప్పండి)."
             elif lang in ("gu", "gujarati"):
-                return f"ટ્રેન #{train_no} ના બુકિંગ માટે કૃપા કરીને મુસાફરનું નામ, ઉંમર અને સીટ જણાવો."
+                return f"તમે ટ્રેન {t_label} પસંદ કરી છે. ટિકિટ કોના માટે બુક કરવી છે? મુસાફરનું નામ, ઉંમર, લિંગ અને બર્થ જણાવો (અથવા 'મારા માટે' કહો)."
             elif lang in ("bn", "bengali"):
-                return f"ট্রেন #{train_no} বুকিং করতে অনুগ্রহ করে যাত্রীর নাম, বয়স এবং সিট পছন্দ জানান।"
+                return f"আপনি ট্রেন {t_label} বেছে নিয়েছেন। টিকিট কার জন্য বুক করতে চান? নাম, বয়স, লিঙ্গ এবং বার্থ জানান (অথবা 'আমার জন্য' বলুন)।"
             elif lang in ("mr", "marathi"):
-                return f"गाडी #{train_no} च्या बुकिंगसाठी कृपया प्रवाशाचे नाव, वय आणि बर्थ सांगा."
+                return f"तुम्ही गाडी {t_label} निवडली आहे. तिकीट कोणासाठी बुक करायचे आहे? प्रवाशाचे नाव, वय, लिंग आणि बर्थ सांगा (किंवा 'माझ्यासाठी' म्हणा)."
             else:
-                return f"To book Train #{train_no}, please provide passenger details: Name, Age, Gender, and Berth preference (e.g. 'Rahul, 28, male, lower berth')."
+                return f"You selected Train {t_label}. Who is traveling? Please provide passenger details: Name, Age, Gender, and Berth preference (or say 'For me' to use your saved profile)."
+
+        # 2B-2. INLINE USER PROFILE CARD
+        elif card_type == "INLINE_PROFILE_CARD":
+            if lang in ("hi", "hindi", "hinglish"):
+                return "यहाँ आपकी IRCTC प्रोफ़ाइल और यात्री विवरण हैं। आप नीचे दिए गए कार्ड से अपना नाम, उम्र, लिंग, मोबाइल, पता व पसंदीदा बर्थ अपडेट कर सकते हैं।"
+            elif lang in ("ta", "tamil"):
+                return "உங்கள் IRCTC பயனர் விவரங்கள் கீழே உள்ளன. உங்கள் பெயர், வயது, மொபைல் எண், முகவரி மற்றும் படுக்கை விருப்பத்தை நேரடியாகப் புதுப்பிக்கலாம்:"
+            elif lang in ("te", "telugu"):
+                return "ఇక్కడ మీ IRCTC ప్రొఫైల్ వివరాలు ఉన్నాయి. మీ పేరు, వయస్సు, మొబైల్ నంబర్ మరియు చిరునామాను క్రింది కార్డ్‌లో అప్‌డేట్ చేయండి:"
+            elif lang in ("gu", "gujarati"):
+                return "અહીં તમારી IRCTC પ્રોફાઇલ અને મુસાફર વિગતો છે. તમે નામ, ઉંમર, મોબાઇલ નંબર અને સરનામું અપડેટ કરી શકો છો:"
+            elif lang in ("bn", "bengali"):
+                return "এখানে আপনার IRCTC প্রোফাইল বিবরণ রয়েছে। আপনি নিচের কার্ড থেকে নাম, বয়স, মোবাইল নম্বর এবং ঠিকানা আপডেট করতে পারেন:"
+            elif lang in ("mr", "marathi"):
+                return "येथे तुमचे IRCTC प्रोफाईल तपशील आहेत. तुम्ही खालील कार्डमधून नाव, वय, मोबाईल आणि पत्ता अपडेट करू शकता:"
+            else:
+                return "Here are your IRCTC profile and passenger details. You can update your Name, Age, Gender, Mobile, Address, and Berth preference directly in the card below:"
 
         # 2C. INLINE CHECKOUT READY
         elif card_type == "INLINE_CHECKOUT_CARD" and card_data:
