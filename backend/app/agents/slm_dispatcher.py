@@ -268,12 +268,14 @@ class SLMDispatcherAgent:
             "বুকিং", "টিকিট"
         ]
         if any(k in q_lower for k in book_keywords) and not any(k in q_lower for k in ["cancel", "refund", "रद्द"]):
+            src = found_stns[0][0] if len(found_stns) == 1 else ""
+            dst = ""
             return {
                 "tool": "book_ticket",
                 "arguments": {
                     "train_number": train_no,
-                    "source": "MMCT",
-                    "destination": "NDLS",
+                    "source": src,
+                    "destination": dst,
                     "travel_class": "3A",
                     "quota": "GN",
                     "journey_date": (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
@@ -303,7 +305,7 @@ class SLMDispatcherAgent:
             "ট্রেন", "গাড়ি", "দেখাও"
         ]
         if any(w in q_lower for w in train_intent_words):
-            if len(found_stns) == 1:
+            if len(found_stns) >= 1:
                 src = found_stns[0][0]
                 dst = "NDLS" if src != "NDLS" else "MMCT"
                 return {
@@ -314,15 +316,8 @@ class SLMDispatcherAgent:
                         "journey_date": (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
                     }
                 }
-            # Generic popular route default
-            return {
-                "tool": "search_trains",
-                "arguments": {
-                    "source": "MMCT",
-                    "destination": "NDLS",
-                    "journey_date": (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
-                }
-            }
+            # If no station found, let conversational dialogue ask for station
+            return None
 
         # 10. Policy / RAG Rules Query (Tatkal, cancellation, refund, concession, quota)
         policy_keywords = [

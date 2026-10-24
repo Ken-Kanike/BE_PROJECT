@@ -1,6 +1,9 @@
 import time
 import json
 import logging
+import uuid
+import random
+from datetime import datetime, timedelta
 from typing import AsyncGenerator, Dict, Any
 
 from app.schemas.state import RailwayState
@@ -11,8 +14,9 @@ from app.agents.pnr_agent import pnr_agent
 from app.agents.policy_agent import policy_agent
 from app.agents.booking_agent import booking_agent
 from app.agents.synthesizer import synthesizer_agent
+from app.agents.passenger_parser import is_passenger_info_query, extract_passenger_details
+from app.services.railradar_client import railradar_client
 from app.services.cache_service import cache_service
-
 from app.services.db_service import db_manager
 
 logger = logging.getLogger(__name__)
@@ -119,7 +123,65 @@ class RailwayOrchestratorSupervisor:
         card_data = None
         api_endpoint = "none"
 
-        if parsed_tool and "tool" in parsed_tool:
+        # Check if user query contains passenger details (conversational slot-filling)
+        if is_passenger_info_query(query):
+            active_agent = "SaarthiPassengerBookingAgent"
+            yield {
+                "step": 4,
+                "agent": active_agent,
+                "status": "AGENT_EXECUTION",
+                "message": "Extracting and validating passenger details across Indic languages...",
+                "timestamp": time.time()
+            }
+            p_details = extract_passenger_details(query)
+            active_state["passengers"] = [p_details]
+
+            # Check if concession or disability was mentioned
+            doc_keywords = ["concession", "certificate", "aadhaar", "senior citizen", "divyangjan", "handicap", "disability", "रियायत", "प्रमाण", "आधार", "दिव्यांग", "சான்றிதழ்", "முதியோர்"]
+            is_concession = any(k in query.lower() for k in doc_keywords)
+
+            if is_concession:
+                card_type = "INLINE_DOCUMENT_DROP"
+                card_data = {
+                    "doc_type": "CONCESSION_PROOF",
+                    "title": "Concession Certificate / ID Required",
+                    "passenger": p_details,
+                    "description": "Please drop your Divyangjan / Senior Citizen concession certificate or Aadhaar card."
+                }
+                active_state["stage"] = "AWAITING_DOCS"
+            else:
+                src = active_state.get("source", "MMCT")
+                dst = active_state.get("destination", "NDLS")
+                train_no = active_state.get("train_number", "12951")
+                train_name = active_state.get("train_name", "Tejas Rajdhani Express")
+                cls_ = active_state.get("travel_class", "3A")
+                fare_res = await railradar_client.get_fare_breakdown(train_no, src, dst, cls_)
+                unit_fare = fare_res.get("fare_components", {}).get("total_fare", 1820)
+
+                card_type = "INLINE_CHECKOUT_CARD"
+                tentative_pnr = f"452{random.randint(1000000, 9999999)}"
+                booking_id = f"BK_{datetime.now().strftime('%Y%m%d%H%M')}_{uuid.uuid4().hex[:6].upper()}"
+                card_data = {
+                    "booking_id": booking_id,
+                    "train_number": train_no,
+                    "train_name": train_name,
+                    "source": src,
+                    "destination": dst,
+                    "journey_date": active_state.get("journey_date") or (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d"),
+                    "travel_class": cls_,
+                    "quota": "SS" if is_concession else "GN",
+                    "passengers": [p_details],
+                    "total_fare": float(unit_fare),
+                    "amount_paisa": int(unit_fare * 100),
+                    "currency": "INR",
+                    "pnr_number": tentative_pnr
+                }
+                active_state["booking_record"] = card_data
+                active_state["stage"] = "READY_TO_PAY"
+
+            await cache_service.set(f"journey_state:{session_id}", active_state, ttl=1800)
+
+        elif parsed_tool and "tool" in parsed_tool:
             tool_name = parsed_tool["tool"]
             args = parsed_tool.get("arguments", {})
 
@@ -137,7 +199,6 @@ class RailwayOrchestratorSupervisor:
                 card_type = res["card_type"]
                 card_data = res["card_data"]
                 api_endpoint = res["api_endpoint"]
-                # Update scratchpad journey state
                 active_state["train_number"] = train_no
                 await cache_service.set(f"journey_state:{session_id}", active_state, ttl=1800)
 
@@ -154,11 +215,16 @@ class RailwayOrchestratorSupervisor:
                 dst = args.get("destination") or active_state.get("destination", "NDLS")
                 date = args.get("journey_date")
                 res = await railradar_live_agent.search_trains(src, dst, date)
-                card_type = res["card_type"]
+                card_type = "INLINE_TRAIN_SELECTION"
                 card_data = res["card_data"]
                 api_endpoint = res["api_endpoint"]
                 active_state["source"] = src
                 active_state["destination"] = dst
+                if card_data and card_data.get("trains"):
+                    top_t = card_data["trains"][0]
+                    active_state["train_number"] = top_t.get("train_number", "12951")
+                    active_state["train_name"] = top_t.get("train_name", "Tejas Rajdhani Express")
+                active_state["stage"] = "AWAITING_PASSENGERS"
                 await cache_service.set(f"journey_state:{session_id}", active_state, ttl=1800)
 
             elif tool_name == "get_pnr_status":
@@ -197,19 +263,46 @@ class RailwayOrchestratorSupervisor:
                     "step": 4,
                     "agent": active_agent,
                     "status": "AGENT_EXECUTION",
-                    "message": "IRCTCBookingAgent synthesizing official pre-filled booking deep-link...",
+                    "message": "IRCTCBookingAgent synthesizing booking card...",
                     "timestamp": time.time()
                 }
-                train_no = args.get("train_number", "12951")
-                src = args.get("source", "MMCT")
-                dst = args.get("destination", "NDLS")
-                date = args.get("journey_date", "2026-11-10")
-                cls_ = args.get("travel_class", "3A")
-                quota = args.get("quota", "GN")
-                res = await booking_agent.generate_booking_card(train_no, src, dst, date, cls_, quota)
-                card_type = res["card_type"]
-                card_data = res["card_data"]
-                api_endpoint = res["api_endpoint"]
+                train_no = args.get("train_number") or active_state.get("train_number", "12951")
+                src = args.get("source") or active_state.get("source", "MMCT")
+                dst = args.get("destination") or active_state.get("destination", "NDLS")
+
+                # If passengers already provided in state, jump to inline checkout
+                if active_state.get("passengers"):
+                    p_details = active_state["passengers"][0]
+                    fare_res = await railradar_client.get_fare_breakdown(train_no, src, dst, "3A")
+                    unit_fare = fare_res.get("fare_components", {}).get("total_fare", 1820)
+                    card_type = "INLINE_CHECKOUT_CARD"
+                    tentative_pnr = f"452{random.randint(1000000, 9999999)}"
+                    card_data = {
+                        "booking_id": f"BK_{datetime.now().strftime('%Y%m%d%H%M')}_{uuid.uuid4().hex[:6].upper()}",
+                        "train_number": train_no,
+                        "train_name": active_state.get("train_name", "Tejas Rajdhani Express"),
+                        "source": src,
+                        "destination": dst,
+                        "journey_date": (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d"),
+                        "travel_class": "3A",
+                        "quota": "GN",
+                        "passengers": [p_details],
+                        "total_fare": float(unit_fare),
+                        "amount_paisa": int(unit_fare * 100),
+                        "currency": "INR",
+                        "pnr_number": tentative_pnr
+                    }
+                    active_state["booking_record"] = card_data
+                    active_state["stage"] = "READY_TO_PAY"
+                else:
+                    card_type = "AWAITING_PASSENGERS_PROMPT"
+                    card_data = {
+                        "train_number": train_no,
+                        "source": src,
+                        "destination": dst
+                    }
+                    active_state["stage"] = "AWAITING_PASSENGERS"
+                await cache_service.set(f"journey_state:{session_id}", active_state, ttl=1800)
 
             elif tool_name == "get_seat_availability":
                 active_agent = railradar_live_agent.agent_name
@@ -268,16 +361,12 @@ class RailwayOrchestratorSupervisor:
                 api_endpoint = res["api_endpoint"]
 
         # Compute UI remote control actions
+        # (Notice: NEVER navigate or open external modals over the chat window)
         ui_actions = []
-        if card_type == "TRAIN_SEARCH_RESULTS" and card_data:
+        if card_type in ("TRAIN_SEARCH_RESULTS", "INLINE_TRAIN_SELECTION") and card_data:
             src = card_data.get("source_station", "MMCT")
             dst = card_data.get("destination_station", "NDLS")
             ui_actions.append({"action": "FORM_AUTOFILL", "form_id": "reservation_card", "fields": {"source": src, "destination": dst}})
-            ui_actions.append({"action": "NAVIGATE", "target_url": f"/trains?from={src}&to={dst}"})
-        elif card_type == "DOCUMENT_DROP_REQUEST":
-            ui_actions.append({"action": "POPUP_DOCUMENT_DROP", "doc_type": card_data.get("doc_type", "CONCESSION_PROOF")})
-        elif card_type == "IRCTC_BOOKING":
-            ui_actions.append({"action": "TRIGGER_CHECKOUT_MODAL", "train_number": card_data.get("train_number")})
 
         # -------------------------------------------------------------
         # STEP 5: Multilingual Response Synthesis & Card Packaging

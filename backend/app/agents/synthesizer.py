@@ -45,29 +45,69 @@ class MultilingualSynthesizerAgent:
                 delay_str = "running on schedule" if delay == 0 else f"running {delay} minutes behind schedule"
                 return f"Train {train_no} ({train_name}) is currently at {stn} and is {delay_str}. Next expected halt is {next_stn} at {eta}."
 
-        # 2. TRAIN SEARCH RESULTS SYNTHESIS
-        elif card_type == "TRAIN_SEARCH_RESULTS" and card_data:
+        # 2. TRAIN SEARCH RESULTS & INLINE SELECTION SYNTHESIS
+        elif card_type in ("TRAIN_SEARCH_RESULTS", "INLINE_TRAIN_SELECTION") and card_data:
             src = card_data.get("source_station", "")
             dst = card_data.get("destination_station", "")
             trains = card_data.get("trains", [])
             count = len(trains)
 
-            if lang in ("hi", "hindi"):
-                return f"{src} से {dst} के बीच {count} प्रमुख ट्रेनें उपलब्ध हैं। विवरण नीचे दिया गया है:"
-            elif lang in ("hinglish", "hi-en"):
-                return f"{src} se {dst} ke liye {count} popular trains available hain. Details neeche card me dekhein:"
+            if lang in ("hi", "hindi", "hinglish"):
+                return f"{src} से {dst} के बीच {count} ट्रेनें मिलीं। नीचे दिए गए कार्ड से ट्रेन चुनें या बताएं कौन यात्रा कर रहा है (उदा. 'राहुल, २८ वर्ष, पुरुष, लोअर बर्थ')।"
             elif lang in ("mr", "marathi"):
-                return f"{src} ते {dst} दरम्यान {count} मुख्य गाड्या उपलब्ध आहेत:"
+                return f"{src} ते {dst} दरम्यान {count} गाड्या उपलब्ध आहेत. खालील यादीतून गाडी निवडा किंवा प्रवाशाचे नाव, वय आणि बर्थ सांगा:"
             elif lang in ("bn", "bengali"):
-                return f"{src} থেকে {dst}-এর জন্য {count}টি প্রধান ট্রেন পাওয়া গেছে:"
+                return f"{src} থেকে {dst}-এর জন্য {count}টি ট্রেন পাওয়া গেছে। ট্রেন বেছে নিন অথবা যাত্রীর নাম, বয়স এবং বার্থ জানান:"
             elif lang in ("ta", "tamil"):
-                return f"{src} முதல் {dst} வரை {count} ரயில்கள் கிடைக்கின்றன. விவரங்கள் கீழே உள்ள கார்டில் கொடுக்கப்பட்டுள்ளன:"
+                return f"{src} முதல் {dst} வரை {count} ரயில்கள் கிடைக்கின்றன. கீழே ரயிலைத் தேர்ந்தெடுக்கவும் அல்லது பயணியின் விவரங்களைக் கூறவும் (எ.கா. 'தினேஷ், 25 வயது, ஆண், கீழ் படுக்கை'):"
             elif lang in ("te", "telugu"):
-                return f"{src} నుండి {dst} వరకు {count} ప్రధాన రైళ్లు అందుబాటులో ఉన్నాయి:"
+                return f"{src} నుండి {dst} వరకు {count} రైళ్లు ఉన్నాయి. రైలును ఎంచుకోండి లేదా ప్రయాణీకుల వివరాలను తెలియజేయండి:"
             elif lang in ("gu", "gujarati"):
-                return f"{src} થી {dst} વચ્ચે {count} મુખ્ય ટ્રેનો ઉપલબ્ધ છે:"
+                return f"{src} થી {dst} વચ્ચે {count} ટ્રેનો ઉપલબ્ધ છે. ટ્રેન પસંદ કરો અથવા મુસાફરનું નામ, ઉંમર અને બર્થ જણાવો:"
             else:
-                return f"Found {count} scheduled trains operating between {src} and {dst}. View options below:"
+                return f"Found {count} scheduled trains between {src} and {dst}. Select a train below or tell me who is traveling (e.g. 'Rahul, 28, male, lower berth'):"
+
+        # 2B. AWAITING PASSENGERS PROMPT
+        elif card_type == "AWAITING_PASSENGERS_PROMPT":
+            train_no = card_data.get("train_number", "12951") if card_data else "12951"
+            if lang in ("hi", "hindi", "hinglish"):
+                return f"ट्रेन #{train_no} की बुकिंग के लिए कृपया यात्री का नाम, उम्र, लिंग और सीट पसंद बताएं (जैसे: 'अमित कुमार, ३२ साल, पुरुष, लोअर बर्थ')।"
+            elif lang in ("ta", "tamil"):
+                return f"ரயில் #{train_no} பதிவு செய்ய பயணியின் பெயர், வயது, பாலினம் மற்றும் இருக்கை விருப்பத்தைக் குறிப்பிடவும் (எ.கா: 'தினேஷ், 25 வயது, ஆண், கீழ் படுக்கை')."
+            elif lang in ("te", "telugu"):
+                return f"రైలు #{train_no} బుకింగ్ కోసం దయచేసి ప్రయాణీకుల పేరు, వయస్సు మరియు బెర్త్ ప్రాధాన్యతను తెలపండి."
+            elif lang in ("gu", "gujarati"):
+                return f"ટ્રેન #{train_no} ના બુકિંગ માટે કૃપા કરીને મુસાફરનું નામ, ઉંમર અને સીટ જણાવો."
+            elif lang in ("bn", "bengali"):
+                return f"ট্রেন #{train_no} বুকিং করতে অনুগ্রহ করে যাত্রীর নাম, বয়স এবং সিট পছন্দ জানান।"
+            elif lang in ("mr", "marathi"):
+                return f"गाडी #{train_no} च्या बुकिंगसाठी कृपया प्रवाशाचे नाव, वय आणि बर्थ सांगा."
+            else:
+                return f"To book Train #{train_no}, please provide passenger details: Name, Age, Gender, and Berth preference (e.g. 'Rahul, 28, male, lower berth')."
+
+        # 2C. INLINE CHECKOUT READY
+        elif card_type == "INLINE_CHECKOUT_CARD" and card_data:
+            p_list = card_data.get("passengers", [])
+            p_name = p_list[0].get("name", "Passenger") if p_list else "Passenger"
+            p_age = p_list[0].get("age", 28) if p_list else 28
+            p_berth = p_list[0].get("berth_preference", "LB") if p_list else "LB"
+            fare = card_data.get("total_fare", 1820)
+            train_no = card_data.get("train_number", "12951")
+
+            if lang in ("hi", "hindi", "hinglish"):
+                return f"मैंने {p_name} ({p_age} वर्ष, {p_berth} बर्थ) के लिए ट्रेन #{train_no} का टिकट तैयार कर दिया है। कुल किराया ₹{fare} है। बुकिंग पूरी करने के लिए नीचे 'पेमेंट करें' पर क्लिक करें।"
+            elif lang in ("ta", "tamil"):
+                return f"{p_name} ({p_age} வயது, {p_berth} படுக்கை) பயணியின் விவரங்கள் தயார்! கட்டணம் ₹{fare}. பணம் செலுத்தி உறுதிப்படுத்த கீழே உள்ள பொத்தானைக் கிளிக் செய்யவும்."
+            elif lang in ("te", "telugu"):
+                return f"{p_name} ({p_age} సం., {p_berth} బెర్త్) కోసం టిక్కెట్ సిద్ధంగా ఉంది. మొత్తం ఛార్జ్ ₹{fare}. క్రింది బటన్ ద్వారా పేమెంట్ పూర్తి చేయండి."
+            elif lang in ("gu", "gujarati"):
+                return f"{p_name} ({p_age} વર્ષ, {p_berth} બર્થ) માટે ટિકિટ તૈયાર છે. કુલ ભાડું ₹{fare} છે. નીચે આપેલા બટનથી પેમેન્ટ કરો."
+            elif lang in ("bn", "bengali"):
+                return f"{p_name} ({p_age} বছর, {p_berth} বার্থ)-এর জন্য টিকিট প্রস্তুত। মোট ভাড়া ₹{fare}। নিচের বোতামে ক্লিক করে পেমেন্ট সম্পূর্ণ করুন।"
+            elif lang in ("mr", "marathi"):
+                return f"{p_name} ({p_age} वर्षे, {p_berth} बर्थ) साठी तिकीट तयार आहे. एकूण भाडे ₹{fare}. खालील बटनावर क्लिक करून पेमेंट पूर्ण करा."
+            else:
+                return f"I have prepared the booking for {p_name} ({p_age} yrs, {p_berth} Berth) on Train #{train_no}. Total fare is ₹{fare}. Click Pay Now below to confirm via Razorpay."
 
         # 3. PNR STATUS SYNTHESIS
         elif card_type == "PNR_STATUS" and card_data:

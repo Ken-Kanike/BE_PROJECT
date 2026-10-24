@@ -7,32 +7,65 @@ export default function MyBookingsPage() {
   const [bookings, setBookings] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchBookings = async () => {
-      try {
-        const res = await fetch('http://127.0.0.1:8000/api/bookings');
-        if (res.ok) {
-          const data = await res.json();
-          setBookings(data.bookings || []);
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setIsLoading(false);
+  const fetchBookings = async () => {
+    setIsLoading(true);
+    try {
+      // Try local relative proxy first, then direct backend port
+      let res = await fetch('/api/bookings', { cache: 'no-store' });
+      if (!res.ok) {
+        res = await fetch('http://127.0.0.1:8000/api/bookings', { cache: 'no-store' });
       }
-    };
+      if (res.ok) {
+        const data = await res.json();
+        setBookings(data.bookings || []);
+      }
+    } catch (err) {
+      console.error('Failed to load bookings:', err);
+      try {
+        const directRes = await fetch('http://127.0.0.1:8000/api/bookings', { cache: 'no-store' });
+        if (directRes.ok) {
+          const directData = await directRes.json();
+          setBookings(directData.bookings || []);
+        }
+      } catch (e2) {
+        console.error('Direct backend fallback also failed:', e2);
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
     fetchBookings();
   }, []);
 
   return (
     <div style={{ maxWidth: '950px', margin: '28px auto', padding: '0 20px' }}>
-      <div className="irctc-card" style={{ background: '#213d77', color: '#fff', textAlign: 'center', padding: '24px' }}>
+      <div className="irctc-card" style={{ background: '#213d77', color: '#fff', textAlign: 'center', padding: '24px', position: 'relative' }}>
         <h1 style={{ fontSize: '22px', fontWeight: 800, margin: 0 }}>
           🎫 मेरी बुकिंग व ई-टिकट इतिहास (My Bookings)
         </h1>
         <p style={{ fontSize: '13px', color: '#93c5fd', marginTop: '6px' }}>
           आपके द्वारा बुक किए गए सभी आरक्षित टिकट, कोच/बर्थ आवंटन व प्रिंट करने योग्य रसीदें
         </p>
+        <button
+          onClick={fetchBookings}
+          style={{
+            position: 'absolute',
+            right: '20px',
+            top: '24px',
+            background: 'rgba(255,255,255,0.15)',
+            color: '#fff',
+            border: '1px solid rgba(255,255,255,0.3)',
+            padding: '6px 12px',
+            borderRadius: '6px',
+            fontSize: '12px',
+            cursor: 'pointer',
+            fontWeight: 700
+          }}
+        >
+          🔄 रीफ्रेश करें
+        </button>
       </div>
 
       {isLoading ? (
@@ -76,8 +109,21 @@ export default function MyBookingsPage() {
                 <div><strong>यात्रा तिथि:</strong> {b.journey_date}</div>
                 <div><strong>श्रेणी / कोटा:</strong> {b.travel_class} ({b.quota || 'GN'})</div>
                 <div><strong>कुल किराया:</strong> ₹{b.total_fare} (Paid via Razorpay)</div>
-                <div><strong>यात्री संख्या:</strong> {(b.passengers || []).length} यात्री</div>
+                <div><strong>बुकिंग आईडी:</strong> {b.booking_id}</div>
               </div>
+
+              {b.passengers && b.passengers.length > 0 && (
+                <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '6px', marginBottom: '12px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>यात्री विवरण (Passenger Manifest):</div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {b.passengers.map((p: any, pIdx: number) => (
+                      <span key={pIdx} style={{ background: '#e0e7ff', color: '#1e3a8a', padding: '3px 8px', borderRadius: '4px', fontSize: '12px', fontWeight: 600 }}>
+                        👤 {p.name || `यात्री ${pIdx + 1}`} ({p.age || '—'} / {p.gender || 'M'}) {p.berth_preference ? `[${p.berth_preference}]` : ''}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', borderTop: '1px dashed #cbd5e1', paddingTop: '12px' }}>
                 <Link
