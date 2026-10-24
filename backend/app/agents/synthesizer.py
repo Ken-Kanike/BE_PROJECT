@@ -89,20 +89,23 @@ class MultilingualSynthesizerAgent:
 
         # 2B-2. INLINE USER PROFILE CARD
         elif card_type == "INLINE_PROFILE_CARD":
+            p_name = card_data.get("full_name") or "यात्री" if card_data else "यात्री"
+            p_age = card_data.get("age", 28) if card_data else 28
+            p_berth = card_data.get("berth_preference", "LB") if card_data else "LB"
             if lang in ("hi", "hindi", "hinglish"):
-                return "यहाँ आपकी IRCTC प्रोफ़ाइल और यात्री विवरण हैं। आप नीचे दिए गए कार्ड से अपना नाम, उम्र, लिंग, मोबाइल, पता व पसंदीदा बर्थ अपडेट कर सकते हैं।"
+                return f"मैंने आपकी प्रोफ़ाइल में विवरण ({p_name}, {p_age} वर्ष, {p_berth} बर्थ) दर्ज कर दिया है। आप नीचे दिए गए कार्ड से अन्य विवरण भी जांच या बदल सकते हैं:"
             elif lang in ("ta", "tamil"):
-                return "உங்கள் IRCTC பயனர் விவரங்கள் கீழே உள்ளன. உங்கள் பெயர், வயது, மொபைல் எண், முகவரி மற்றும் படுக்கை விருப்பத்தை நேரடியாகப் புதுப்பிக்கலாம்:"
+                return f"உங்கள் சுயவிவரம் ({p_name}, {p_age} வயது) புதுப்பிக்கப்பட்டது. கூடுதல் விவரங்களை கீழே உள்ள கார்டில் மாற்றலாம்:"
             elif lang in ("te", "telugu"):
-                return "ఇక్కడ మీ IRCTC ప్రొఫైల్ వివరాలు ఉన్నాయి. మీ పేరు, వయస్సు, మొబైల్ నంబర్ మరియు చిరునామాను క్రింది కార్డ్‌లో అప్‌డేట్ చేయండి:"
+                return f"మీ ప్రొఫైల్ ({p_name}, {p_age} సం.) అప్‌డేట్ చేయబడింది. క్రింది కార్డ్‌లో మరిన్ని వివరాలను మార్చవచ్చు:"
             elif lang in ("gu", "gujarati"):
-                return "અહીં તમારી IRCTC પ્રોફાઇલ અને મુસાફર વિગતો છે. તમે નામ, ઉંમર, મોબાઇલ નંબર અને સરનામું અપડેટ કરી શકો છો:"
+                return f"તમારી પ્રોફાઇલ ({p_name}, {p_age} વર્ષ) અપડેટ થઈ ગઈ છે. નીચેના કાર્ડમાંથી વધુ વિગતો બદલી શકો છો:"
             elif lang in ("bn", "bengali"):
-                return "এখানে আপনার IRCTC প্রোফাইল বিবরণ রয়েছে। আপনি নিচের কার্ড থেকে নাম, বয়স, মোবাইল নম্বর এবং ঠিকানা আপডেট করতে পারেন:"
+                return f"আপনার প্রোফাইল ({p_name}, {p_age} বছর) আপডেট করা হয়েছে। নিচের কার্ড থেকে আরও তথ্য পরিবর্তন করতে পারেন:"
             elif lang in ("mr", "marathi"):
-                return "येथे तुमचे IRCTC प्रोफाईल तपशील आहेत. तुम्ही खालील कार्डमधून नाव, वय, मोबाईल आणि पत्ता अपडेट करू शकता:"
+                return f"तुमचे प्रोफाईल ({p_name}, {p_age} वर्षे) अपडेट केले आहे. खालील कार्डमधून अधिक तपशील बदलू शकता:"
             else:
-                return "Here are your IRCTC profile and passenger details. You can update your Name, Age, Gender, Mobile, Address, and Berth preference directly in the card below:"
+                return f"I have updated your profile with {p_name} ({p_age} yrs, {p_berth} berth). You can review or edit additional details in the card below:"
 
         # 2C. INLINE CHECKOUT READY
         elif card_type == "INLINE_CHECKOUT_CARD" and card_data:

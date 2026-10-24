@@ -21,7 +21,7 @@ interface Message {
   cardData?: any;
 }
 
-const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated: (msg: string) => void }> = ({
+const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated?: (savedData: any) => void }> = ({
   initialProfile,
   onProfileUpdated
 }) => {
@@ -37,14 +37,26 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated: (msg:
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    try {
-      const local = localStorage.getItem('irctc_user_profile');
-      if (local) {
-        const parsed = JSON.parse(local);
-        setFormData((prev) => ({ ...prev, ...parsed }));
-      }
-    } catch {}
-  }, []);
+    if (initialProfile) {
+      setFormData((prev) => ({
+        ...prev,
+        full_name: initialProfile.full_name || prev.full_name,
+        age: initialProfile.age || prev.age,
+        gender: initialProfile.gender || prev.gender,
+        mobile: initialProfile.mobile || prev.mobile,
+        address: initialProfile.address || prev.address,
+        berth_preference: initialProfile.berth_preference || prev.berth_preference
+      }));
+    } else {
+      try {
+        const local = localStorage.getItem('irctc_user_profile');
+        if (local) {
+          const parsed = JSON.parse(local);
+          setFormData((prev) => ({ ...prev, ...parsed }));
+        }
+      } catch {}
+    }
+  }, [initialProfile]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,7 +82,9 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated: (msg:
         window.dispatchEvent(new CustomEvent('PROFILE_UPDATED', { detail: savedData }));
         setSaved(true);
         setTimeout(() => setSaved(false), 3500);
-        onProfileUpdated(`मैंने अपनी प्रोफ़ाइल अपडेट कर दी: ${savedData.full_name}, ${savedData.age} वर्ष, ${savedData.berth_preference} बर्थ`);
+        if (onProfileUpdated) {
+          onProfileUpdated(savedData);
+        }
       } else {
         alert('अपडेट विफल रहा');
       }
@@ -328,6 +342,14 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
         cardData: resData.card_data
       };
       setMessages((prev) => [...prev, assistantMsg]);
+
+      // Immediate state sync if profile details were extracted/updated by agent
+      if (resData.card_type === 'INLINE_PROFILE_CARD' && resData.card_data) {
+        try {
+          localStorage.setItem('irctc_user_profile', JSON.stringify(resData.card_data));
+          window.dispatchEvent(new CustomEvent('PROFILE_UPDATED', { detail: resData.card_data }));
+        } catch {}
+      }
 
       // Note: Only background autofill is dispatched; NO page navigation or modal popups over chat
       if (resData.ui_actions && Array.isArray(resData.ui_actions)) {
@@ -695,7 +717,17 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
             {m.cardType === 'INLINE_PROFILE_CARD' && (
               <InlineProfileCard
                 initialProfile={m.cardData}
-                onProfileUpdated={(updatedMsg) => handleSendMessage(updatedMsg)}
+                onProfileUpdated={(savedData) => {
+                  setMessages((prev) => [
+                    ...prev,
+                    {
+                      id: Date.now().toString(),
+                      role: 'assistant',
+                      content: `✅ आपकी प्रोफ़ाइल सफलतापूर्वक सुरक्षित कर ली गई है (${savedData.full_name}, ${savedData.age} वर्ष, ${savedData.berth_preference || 'LB'} बर्थ)।`,
+                      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    }
+                  ]);
+                }}
               />
             )}
 

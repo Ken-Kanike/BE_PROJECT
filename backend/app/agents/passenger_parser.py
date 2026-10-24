@@ -25,9 +25,9 @@ GENDER_FEMALE_REGEX = re.compile(
 )
 
 BERTH_PATTERNS = [
-    (re.compile(r'\b(lower|lb|नीचे|कீழ்|లోయర్|નીચેની|খালি|खालची)\b', re.I), 'LB'),
-    (re.compile(r'\b(middle|mb|मध्य|बीच|நடு|మిడిల్|વચ્ચેની|মাঝের)\b', re.I), 'MB'),
-    (re.compile(r'\b(upper|ub|ऊपर|மேல்|అప్పర్|ઉપરની|উপরের|वरची)\b', re.I), 'UB'),
+    (re.compile(r'\b(lower|lb|नीचे|लोअर|लोवर|कீழ்|లోయర్|નીચેની|খালি|खालची)\b', re.I), 'LB'),
+    (re.compile(r'\b(middle|mb|मध्य|बीच|मिडिल|நடு|మిడిల్|વચ્ચેની|মাঝের)\b', re.I), 'MB'),
+    (re.compile(r'\b(upper|ub|ऊपर|अपर|மேல்|అప్పర్|ઉપરની|উপরের|वरची)\b', re.I), 'UB'),
     (re.compile(r'\b(side lower|sl|साइड लोअर|సైడ్ లోయర్)\b', re.I), 'SL'),
     (re.compile(r'\b(side upper|su|साइड अपर|సైడ్ అప్పర్)\b', re.I), 'SU')
 ]
@@ -118,53 +118,92 @@ def is_book_for_me_query(text: str) -> bool:
     return any(p in t for p in for_me_phrases)
 
 
+STOP_PROFILE_WORDS = {
+    'update', 'change', 'details', 'detail', 'profile', 'ticket', 'train', 'book',
+    'चेंज', 'बदल', 'बदलकर', 'अपडेट', 'डिटेल', 'डिटेल्स', 'प्रोफाइल', 'प्रोफ़ाइल',
+    'कर', 'दो', 'दीजिए', 'रखो', 'रखिए', 'टू', 'to', 'को', 'है', 'था', 'रखना',
+    'and', 'aur', 'और', 'मत्तु', 'మరియు', 'તેમજ', 'এবং', 'आणि'
+}
+
+
+def _clean_extracted_name(cand: str) -> Optional[str]:
+    """Cleans punctuation, delimiters, and stop words from candidate name."""
+    cand = re.split(r'\b(and|aur|और|with|&|उम्र|age|मोबाइल|phone|पता|address)\b', cand, flags=re.I)[0]
+    tokens = [t for t in cand.split() if t.lower() not in STOP_PROFILE_WORDS]
+    if tokens:
+        return ' '.join(tokens[:2])
+    return None
+
+
 def extract_profile_fields(text: str) -> Dict[str, Any]:
-    """Extracts profile fields (name, age, mobile, address, berth) from text."""
+    """Extracts profile fields (name, age, mobile, address, berth) from text across Indic languages."""
     fields: Dict[str, Any] = {}
     norm = text.translate(INDIC_DIGITS_TABLE)
 
-    # Mobile
+    # 1. Mobile
     mobile_match = re.search(r'\b([6-9]\d{9})\b', norm)
     if mobile_match:
         fields['mobile'] = mobile_match.group(1)
 
-    # Email
+    # 2. Email
     email_match = re.search(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', text)
     if email_match:
         fields['email'] = email_match.group(0)
 
-    # Age
-    age_match = re.search(r'\b(?:age|उम्र|वय|साल|वर्ष)\s*[:=]?\s*(\d{1,2})\b', norm, re.I)
+    # 3. Age
+    age_match = re.search(r'(?:age|उम्र|आयु|वय|साल|वर्ष)[^\d]{0,20}(\d{1,2})\b', norm, re.I)
     if not age_match:
         age_match = re.search(r'\b(\d{1,2})\s*(?:years|वर्ष|साल)\b', norm, re.I)
+    if not age_match and re.search(r'\b(?:age|उम्र|आयु)\b', norm, re.I):
+        age_match = re.search(r'(?:to|टू)\s*(\d{1,2})\b', norm, re.I)
     if age_match:
         fields['age'] = int(age_match.group(1))
 
-    # Gender
+    # 4. Gender
     if GENDER_FEMALE_REGEX.search(norm):
         fields['gender'] = 'F'
     elif re.search(r'\b(male|man|m\b|पुरुष|ஆண்|పురుషుడు|પુરુષ|পুরুষ)\b', norm, re.I):
         fields['gender'] = 'M'
 
-    # Berth
+    # 5. Berth
     for pattern, b_code in BERTH_PATTERNS:
         if pattern.search(norm):
             fields['berth_preference'] = b_code
             break
 
-    # Name
-    name_match = re.search(r'(?:name\s+is|name|नाम\s*है|नाम|பெயர்|పేరు|નામ|नाव|নাম)\s*[:=]?\s*([A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF\s]{2,25})', text, re.I)
-    if name_match:
-        candidate = name_match.group(1).strip()
-        # Clean delimiters
-        cand_toks = [t for t in candidate.split() if t.lower() not in STOP_WORDS]
-        if cand_toks:
-            fields['full_name'] = ' '.join(cand_toks[:3])
+    # 6. Name Extraction (Multi-pattern)
+    # Case A: 'to / टू <Name>' in context of name change (e.g. "नाम चेंज कर दो टू राकेश", "change name to Rakesh")
+    m_to = re.search(r'(?:to|टू)\s+([A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF]+(?:\s+[A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF]+)?)', text, re.I)
+    if m_to and any(k in text.lower() for k in ['name', 'नाम', 'डिटेल', 'profile', 'बदल', 'चेंज', 'பெயர்', 'పేరు', 'નામ', 'नाव', 'নাম']):
+        cand_name = _clean_extracted_name(m_to.group(1))
+        if cand_name:
+            fields['full_name'] = cand_name
 
-    # Address
-    addr_match = re.search(r'(?:address|पता|पत्ता|முகவரி|చిరునామా|સરનામું|ঠিকানা)\s*[:=]?\s*([A-Za-z0-9\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF,\s-]{3,60})', text, re.I)
+    # Case B: 'नाम बदलकर / चेंज करके / बदल कर <Name> कर दो / रखो'
+    if 'full_name' not in fields:
+        m_change = re.search(r'(?:नाम|name)\s*(?:चेंज\s*करके|बदलकर|बदल\s*कर|चेंज|बदल)?\s*([A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF]+(?:\s+[A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF]+)?)\s*(?:कर\s*दो|रखो|रखिए|कर\s*दीजिए|करा|કરવા)', text, re.I)
+        if m_change:
+            raw_cand = m_change.group(1).strip()
+            raw_cand = re.sub(r'^(?:को|to|टू|चेंज|बदल|करके)\s+', '', raw_cand, flags=re.I).strip()
+            cand_name = _clean_extracted_name(raw_cand)
+            if cand_name:
+                fields['full_name'] = cand_name
+
+    # Case C: Explicit 'name: X', 'नाम: X', 'नाम है X', 'name is X'
+    if 'full_name' not in fields:
+        m_explicit = re.search(r'(?:name\s+is|name\s*[:=]|नाम\s*है|नाम\s*[:=])\s*([A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF]+(?:\s+[A-Za-z\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF]+)?)', text, re.I)
+        if m_explicit:
+            cand_name = _clean_extracted_name(m_explicit.group(1))
+            if cand_name:
+                fields['full_name'] = cand_name
+
+    # 7. Address
+    addr_match = re.search(r'(?:address|पता|पत्ता|मुखவரி|చిరునామా|સરનામું|ঠিকানা)\s*(?:change\s*to|to|टू|को|कर\s*दो|[:=])?\s*([A-Za-z0-9\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0A80-\u0AFF\u0980-\u09FF,\s-]{3,60})', text, re.I)
     if addr_match:
-        fields['address'] = addr_match.group(1).strip()
+        raw_addr = addr_match.group(1).strip()
+        raw_addr = re.sub(r'\s*(?:कर\s*दो|कर\s*दीजिए|रखो|रखिए|कर\s*दे)\s*$', '', raw_addr).strip()
+        if len(raw_addr) >= 3:
+            fields['address'] = raw_addr
 
     return fields
 
