@@ -1,7 +1,7 @@
 # 🖥️ IRCTC-Query Backend — Multi-Agent Orchestrator
 ## Production FastAPI Engine + 8-Agent Swarm + Live RailRadar API + RAG + Upstash Redis
 
-> **STATUS:** **100% Implemented & Verified (12/12 Automated Tests Passing)**  
+> **STATUS:** **100% Implemented & Verified (15/15 Automated Tests Passing)**  
 > **ARCHITECTURE:** Hierarchical Multi-Agent Swarm over Fine-Tuned TinyLlama-1.1B QLoRA.  
 > **CLOUD COST:** $0.00 (Permanent Free Tiers across Supabase, Upstash, and RailRadar).
 
@@ -81,24 +81,29 @@ backend/
     │   ├── railradar_client.py        ← Authenticated HTTP client for RailRadar 2026 API
     │   ├── rag_service.py             ← 384-dim semantic policy search (all-MiniLM-L6-v2)
     │   ├── cache_service.py           ← Multi-tier cache (Upstash Redis + in-memory TTL)
+    │   ├── ticket_generator.py        ← Official IRCTC Electronic Reservation Slip (ERS) generator
+    │   ├── email_service.py           ← Automated email dispatcher via Gmail SMTP
     │   ├── deeplink_builder.py        ← Official IRCTC booking deep-link generator
-    │   └── db_service.py              ← Unified database bridge for sessions and traces
+    │   └── db_service.py              ← Unified database bridge for sessions, bookings & traces
     │
     ├── agents/
-    │   ├── supervisor.py              ← Orchestrator / Supervisor Agent (Master loop)
+    │   ├── supervisor.py              ← Orchestrator / Supervisor Agent (Master remote control loop)
     │   ├── guardrail.py               ← Safety & Guardrail Agent
-    │   ├── slm_dispatcher.py          ← SLM Dispatcher Agent (TinyLlama LoRA + fallback)
-    │   ├── railradar_live_agent.py    ← Live GPS & Train timetable specialist
+    │   ├── slm_dispatcher.py          ← SLM Dispatcher Agent (7-language station parser)
+    │   ├── railradar_live_agent.py    ← Live GPS, seat matrix, fares & coach specialist
     │   ├── pnr_agent.py               ← PNR status & confirmation probability specialist
     │   ├── policy_agent.py            ← Official IRCTC rules RAG specialist
-    │   ├── booking_agent.py           ← 1-click booking deep-link specialist
+    │   ├── booking_agent.py           ← In-app autonomous booking coordinator
     │   └── synthesizer.py             ← Multilingual response generator & UI card builder
     │
     └── api/
-        ├── chat.py                    ← POST /api/chat (SSE streaming & JSON fallback)
-        ├── train.py                   ← GET /api/train/{number}/live & /schedule
+        ├── chat.py                    ← POST /api/chat (SSE streaming & remote UI control actions)
+        ├── train.py                   ← GET /api/train/{num}/live, /seats, /fare, /coaches, /stations
         ├── search.py                  ← GET /api/search/trains
         ├── pnr.py                     ← GET /api/pnr/{pnr}
+        ├── payment.py                 ← POST /api/payment/create-order & /api/payment/verify
+        ├── upload.py                  ← POST /api/upload/document (Concession proof drop)
+        ├── bookings.py                ← GET /api/bookings, /api/bookings/{pnr}, /ticket
         ├── policy.py                  ← POST /api/policy/query
         ├── booking.py                 ← POST /api/booking/deeplink
         └── health.py                  ← GET /api/health & /api/traces
@@ -110,15 +115,22 @@ backend/
 
 | Endpoint | Method | Params / Payload | Description |
 |---|---|---|---|
-| `/api/chat` | `POST` | `{"session_id": "...", "query": "...", "language": "hi"}` | **Primary query endpoint**. Streams real-time 5-step pipeline events over SSE or returns JSON. |
+| `/api/chat` | `POST` | `{"session_id": "...", "query": "...", "language": "ta"}` | **Primary query endpoint**. Streams real-time 5-step pipeline events over SSE and emits `ui_actions` (FORM_AUTOFILL, NAVIGATE, POPUP_DOCUMENT_DROP, TRIGGER_CHECKOUT_MODAL). |
+| `/api/payment/create-order` | `POST` | `{"amount": 1475.0, "currency": "INR", "receipt": "..."}` | Creates Razorpay order using test credentials from `.env`. |
+| `/api/payment/verify` | `POST` | `{"razorpay_order_id": "...", "razorpay_payment_id": "...", ...}` | Cryptographic HMAC-SHA256 signature verification, berth allocation, DB write, ERS generation & email dispatch. |
+| `/api/upload/document` | `POST` | Multipart Form: `file`, `document_type`, `passenger_name` | In-app concession proof drop tool for Senior Citizen/Divyangjan. |
+| `/api/bookings` | `GET` | — | Retrieves all confirmed passenger bookings. |
+| `/api/bookings/{pnr}` | `GET` | — | Retrieves single booking details by 10-digit PNR. |
+| `/api/bookings/{pnr}/ticket` | `GET` | — | Downloads/views official printable HTML/SVG ERS ticket. |
 | `/api/train/{number}/live` | `GET` | — | Live GPS train location, delay minutes, next halt ETA. |
-| `/api/train/{number}/schedule`| `GET` | — | Station halt timetable and route details. |
-| `/api/search/trains` | `GET` | `source=MMCT&destination=NDLS&date=YYYY-MM-DD` | Search all scheduled trains between stations. |
+| `/api/train/{number}/seats` | `GET` | `source=MMCT&dest=NDLS&date=YYYY-MM-DD` | Live RailRadar seat availability matrix (GN, TQ, PT, SS). |
+| `/api/train/{number}/fare` | `GET` | `source=MMCT&dest=NDLS` | Dynamic fare breakdown across classes (1A, 2A, 3A, SL). |
+| `/api/train/{number}/coaches` | `GET` | — | Full rake coach composition and berth mapping. |
+| `/api/train/stations/{code}/live` | `GET` | — | Live railway station departure/arrival digital board. |
+| `/api/search/trains` | `GET` | `source=MMCT&destination=NDLS&date=YYYY-MM-DD` | Search scheduled trains between stations. |
 | `/api/pnr/{pnr}` | `GET` | — | 10-digit PNR booking status and confirmation probability. |
 | `/api/policy/query` | `POST` | `{"query": "Tatkal refund"}` | Vector semantic search over official IRCTC circulars. |
-| `/api/booking/deeplink`| `POST`| `{"train_number": "12951", ...}` | Generates pre-filled official IRCTC checkout URL. |
 | `/api/health` | `GET` | — | Liveness probe (model, vector store, and live API status). |
-| `/api/traces` | `GET` | `limit=15` | Retrieves recent agent execution audit logs. |
 
 ---
 
@@ -143,14 +155,24 @@ docker compose up --build
 
 Run the full end-to-end test suite anytime:
 ```bash
-python test_backend_full.py
+python backend/test_backend_full_v2.py
 ```
-**Results:** **12 / 12 Tests Passed (100%)**
-- Database session creation & persistence
+**Results:** **15 / 15 Tests Passed (100%)**
+- Database session creation & persistent history
 - Guardrail safety evaluation and jailbreak prevention
 - Live GPS tracking via authentic RailRadar API
-- Route train search between stations
-- PNR prediction and chart status
+- Tamil station entity extraction: Mumbai ➔ Chennai (`MMCT` ➔ `MAS`)
+- Tamil SLM multilingual response synthesis
+- Gujarati station route extraction: Ahmedabad ➔ Mumbai (`ADI` ➔ `MMCT`)
+- Hindi live train running status query
+- RailRadar live seat availability matrix
+- RailRadar dynamic fare breakdown
+- RailRadar coach position
+- RailRadar station live departure board
+- Concession document upload tool
+- Razorpay order creation
+- Razorpay cryptographic HMAC-SHA256 signature verification & ERS generation
+- Bookings database query & disk ticket verification
 - Policy vector similarity search (Tatkal, refund slabs)
 - Multi-Agent stream execution across Hindi, Marathi, Bengali, and English
 - Audit trace logging in `agent_traces` table

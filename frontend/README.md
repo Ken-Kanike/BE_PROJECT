@@ -1,38 +1,58 @@
-# 🎨 IRCTC-Query Frontend — Production Next.js PWA
-## Dual-Pane Conversational Interface + Live Multi-Agent Telemetry Inspector + Multilingual Voice UI
+# 🎨 IRCTC-Query Frontend — Official Indian Railways AI Portal
+## Multi-Page IRCTC Government Experience + Master Flow Copilot (सारथी) + In-App Booking & ERS
 
-> **STATUS:** **Implemented & PWA Enabled**  
-> **FRAMEWORK:** Next.js (App Router) + TypeScript + Tailwind CSS.  
-> **PLATFORMS:** Responsive Web & Installable Mobile App (Android & iOS PWA).
+> **STATUS:** **Production Ready & Multi-Page Activated**  
+> **AESTHETIC:** Official Indian Railways Portal Theme (Navy `#213d77`, Saffron `#fb792b`, Off-white `#f4f6fa`).  
+> **FRAMEWORK:** Next.js 16 (App Router) + TypeScript + Vanilla CSS Design Tokens.  
+> **PLATFORMS:** Responsive Web, Desktop, & Installable Mobile PWA (Android & iOS).
 
 ---
 
 ## 📌 1. Design & Architecture
 
-Designed specifically for Indian Railways passengers, the frontend combines an intuitive conversational interface with real-time AI transparency:
+Designed to mirror the official **Indian Railway Catering and Tourism Corporation (IRCTC)** portal with authentic government branding and modern agentic intelligence:
 
-1. **Dual-Pane Experience (Desktop):**
-   - **Left Pane (Conversational Canvas):** Multi-turn chat timeline, 7-language selector (Hindi, English, Hinglish, Marathi, Bengali, Tamil, Telugu), voice recording with Web Speech API, quick suggestion chips, and rich action cards.
-   - **Right Pane (Multi-Agent Swarm Telemetry):** Real-time 5-step execution stepper (Memory Recall ➔ Guardrail ➔ SLM Reasoning ➔ Specialist Worker ➔ Synthesis), 8-agent swarm status matrix, and live syntax-highlighted JSON schema inspector.
+1. **Official Government Header & Top Utility Strip:**
+   - **Top Utility Bar:** Live Indian Standard Time (IST) running clock, accessibility font size scaling (`A- A A+`), 7-language selector (Hindi, English, Tamil, Telugu, Gujarati, Marathi, Bengali), and national alert ticker.
+   - **Branding:** Indian Railways circular emblem, CRIS compliance mark, and official IRCTC logo.
+   - **Primary Navigation Bar:** Links to Home, Trains, PNR Status, Live GPS, Station Boards, My Bookings (`मेरी बुकिंग`), and Settings.
 
-2. **Mobile Adaptive Mode (Smartphones):**
-   - Automatically collapses into a sleek mobile app layout with a top tab switcher: **"💬 Chat Canvas"** and **"⚡ Swarm Telemetry"**.
-   - Installable on mobile home screens as a standalone PWA via `public/manifest.json` and `public/sw.js`.
+2. **Authentic Vande Bharat Hero & 3-Tab Booking Card:**
+   - **Tab 1: टिकट आरक्षण (Book Ticket):** Station code search with swap button, calendar date picker, quota dropdown (General, Tatkal, Premium Tatkal, Ladies, Divyangjan), and class filter (All, 1A, 2A, 3A, CC, SL).
+   - **Tab 2: पीएनआर स्थिति (PNR Status):** Instant 10-digit PNR query bar with fast lookup.
+   - **Tab 3: चार्ट / वेकेंसी (Charts / Vacancy):** Live train vacant berth chart inspector.
 
----
-
-## 🃏 2. Embedded Railway Action Cards
-
-Instead of plain text walls, responses render rich interactive widgets:
-- **`LiveStatusCard`:** Train name, train number, current station, next halt with ETA, distance covered, and dynamic delay badge (`✓ ON TIME` or `⚠️ 14 mins late`).
-- **`TrainSearchCard`:** Timetable between stations, departure/arrival times, travel duration, travel class badges (1A, 2A, 3A, SL), and direct booking link.
-- **`PNRStatusCard`:** 10-digit PNR, chart preparation status, confirmation probability (e.g. `98% High Chance`), and passenger coach/berth allocation.
-- **`PolicyCard`:** Official Indian Railways rule summary, match similarity percentage, citation document name, and expandable full legal clause.
-- **`IRCTCBookingCard`:** Verified pre-filled official IRCTC booking handoff button.
+3. **Autonomous Master Flow Copilot (सारथी):**
+   - Slide-over drawer accessible from the floating action badge (`🤖 सारथी AI Copilot`).
+   - Integrated Web Speech API microphone for hands-free regional voice input.
+   - **Remote UI Control:** Can auto-fill forms, navigate between portal pages, pop up the document upload tool, or trigger checkout for illiterate or elderly passengers.
 
 ---
 
-## 🗂️ 3. Folder Structure
+## 🌐 2. Multi-Page Portal Directory
+
+| Route | Page Name | Core Responsibilities |
+|---|---|---|
+| `/` | **Home Portal** | Official header, Vande Bharat banner, 3-tab reservation card, quick feature showcase. |
+| `/trains` | **Train Search & Seat Matrix** | Live seat availability across classes, dynamic fare breakdown, and 1-click booking. |
+| `/pnr` | **Live PNR Status Tracker** | 10-digit PNR lookup with ML confirmation probability score and coach/berth details. |
+| `/live` | **Live Train Running Status** | Real-time GPS station halt timeline, delay minutes, and next scheduled station. |
+| `/stations` | **Station Live Departure Board** | Digital railway platform board with upcoming arrivals & departures. |
+| `/bookings` | **My Bookings (`मेरी बुकिंग`)** | History of confirmed e-tickets, PNRs, passenger records, and ERS links. |
+| `/bookings/[pnr]` | **Printable ERS Ticket** | Official Electronic Reservation Slip with scannable QR code, CRIS barcode & print button. |
+| `/settings` | **Language & System Health** | Indic voice/dialect switcher and live system liveness diagnostics. |
+
+---
+
+## 💳 3. In-App Autonomous Booking & Concession Proof
+
+- **In-App Razorpay Checkout Modal (`RazorpayCheckoutModal.tsx`):** Pre-configured with test mode keys (`rzp_test_...`), verifying payments locally without external redirects.
+- **In-App Document Drop Tool (`DocumentDropModal.tsx`):** Drag-and-drop or camera capture for Senior Citizen / Divyangjan concession ID proofs.
+- **Printable ERS Ticket:** Pixel-perfect official IRCTC ticket with `@media print` styling for 1-click printing or PDF export.
+
+---
+
+## 🗂️ 4. Folder Structure
 
 ```
 frontend/
@@ -43,50 +63,53 @@ frontend/
 │
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx                 ← Root layout with PWA meta & fonts
-│   │   ├── page.tsx                   ← Main Dual-Pane Assistant Dashboard
-│   │   └── globals.css                ← Midnight Railway Glassmorphic styling
+│   │   ├── layout.tsx                 ← Root layout with IRCTCAppShell & Razorpay script
+│   │   ├── page.tsx                   ← Official IRCTC Home Portal (3-tab card)
+│   │   ├── globals.css                ← IRCTC Corporate CSS Design System & print styles
+│   │   ├── trains/page.tsx            ← Live train search & seat matrix
+│   │   ├── pnr/page.tsx               ← Live PNR status tracker
+│   │   ├── live/page.tsx              ← Live GPS train running tracker
+│   │   ├── stations/page.tsx          ← Live station departure boards
+│   │   ├── bookings/page.tsx          ← Confirmed bookings list
+│   │   ├── bookings/[pnr]/page.tsx    ← Printable official ERS ticket slip
+│   │   └── settings/page.tsx          ← Language & system diagnostics
 │   │
-│   ├── hooks/
-│   │   └── useChatStream.ts           ← Consumes FastAPI SSE stream (/api/chat)
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── IRCTCTopUtilityBar.tsx ← Live IST clock, font scaling & language bar
+│   │   │   ├── IRCTCHeader.tsx        ← Indian Railways emblem, IRCTC logo & nav
+│   │   │   ├── IRCTCFooter.tsx        ← CRIS compliance, legal & safety badges
+│   │   │   └── IRCTCAppShell.tsx      ← Global client shell managing Copilot & modals
+│   │   │
+│   │   └── copilot/
+│   │       ├── MasterCopilotDrawer.tsx    ← AI सारथी slide-over assistant with voice mic
+│   │       ├── RazorpayCheckoutModal.tsx  ← In-app test payment checkout
+│   │       └── DocumentDropModal.tsx      ← Concession proof upload modal
 │   │
-│   └── components/
-│       ├── cards/
-│       │   ├── LiveStatusCard.tsx     ← GPS delay & station progress card
-│       │   ├── TrainSearchCard.tsx    ← Timetables & class badges card
-│       │   ├── PNRStatusCard.tsx      ← RAC/CNF badge & berth allocation
-│       │   ├── PolicyCard.tsx         ← Official policy citation card
-│       │   └── IRCTCBookingCard.tsx   ← IRCTC checkout handoff card
-│       │
-│       └── telemetry/
-│           └── TelemetryInspector.tsx ← Real-time 8-agent swarm inspector
+│   └── hooks/
+│       ├── useChatStream.ts           ← Consumes FastAPI SSE stream (/api/chat)
+│       └── useUIRemoteControl.ts      ← Listens to copilot ui_actions for DOM control
 │
-├── next.config.ts                     ← Next.js API proxy rewrites
+├── next.config.ts                     ← Next.js API proxy rewrites to :8000
 ├── tsconfig.json                      ← TypeScript configuration
 └── package.json                       ← Project dependencies
 ```
 
 ---
 
-## 🚀 4. Running Locally
+## 🚀 5. Running Locally
 
+### Development Server
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
 
+### Production Build & Server (Fastest)
+```bash
+cd frontend
+npm run build
+npm run start
+```
+
 Open 👉 **`http://localhost:3000`** in your browser.
-The frontend automatically proxies `/api/*` requests to the FastAPI backend running on `http://127.0.0.1:8000`.
-
----
-
-## ☁️ 5. 1-Click Deployment (Vercel)
-
-1. Push your repository to GitHub.
-2. Go to [vercel.com](https://vercel.com) and import the `frontend` folder.
-3. Set the environment variable:
-   ```env
-   NEXT_PUBLIC_BACKEND_URL=https://your-backend.onrender.com
-   ```
-4. Click **Deploy**. Vercel will automatically provision a permanent, global HTTPS URL at **$0 cost**.

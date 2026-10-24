@@ -5,7 +5,7 @@
 [![Next.js](https://img.shields.io/badge/Frontend-Next.js%20PWA-000000.svg?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![PyTorch](https://img.shields.io/badge/Model-TinyLlama--1.1B%20LoRA-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org)
 [![Docker](https://img.shields.io/badge/Container-Docker%20Compose-2496ED.svg?logo=docker&logoColor=white)](https://docker.com)
-[![Tests](https://img.shields.io/badge/Tests-12%2F12%20Passing%20(100%25)-10B981.svg)](./test_backend_full.py)
+[![Tests](https://img.shields.io/badge/Tests-15%2F15%20Passing%20(100%25)-10B981.svg)](./backend/test_backend_full_v2.py)
 
 ---
 
@@ -27,15 +27,17 @@ All components of the project are modularized with dedicated handbooks and archi
 
 ## 🌟 Executive Summary
 
-**IRCTC-Query** is a production-grade, domain-specific AI conversational assistant for Indian Railways. Designed specifically for India's linguistic diversity, it allows passengers to interact naturally using **Voice or Text across 7 Indian languages** (English, Hindi, Hinglish, Marathi, Bengali, Telugu, and Tamil).
+**IRCTC-Query** is a production-grade, domain-specific autonomous AI portal and multi-agent assistant for Indian Railways. Designed specifically for India's linguistic diversity and digital divide, it combines an **authentic official IRCTC government portal** with an **autonomous Master Flow Copilot (सारथी)** that can operate the interface on behalf of semi-literate or visually impaired passengers using **Voice or Text across 7 Indian languages** (English, Hindi, Hinglish, Marathi, Bengali, Telugu, and Tamil).
 
-Unlike generic AI demos that hallucinate or rely on costly third-party LLM API wrappers, IRCTC-Query is built on:
-1. **Fine-Tuned Multilingual Action SLM (TinyLlama-1.1B-Chat + QLoRA)**: Converged to a **0.0448 loss** on Google Colab T4 GPU, delivering **100% valid JSON tool calling** and **100% tool selection accuracy** with an ultra-compact **50.5 MB LoRA adapter package**.
-2. **Hierarchical Multi-Agent Swarm (8 Micro-Agents)**: Coordinated by an asynchronous State Graph supervisor, enforcing security guardrails, intent slot-filling, and real-time Server-Sent Events (SSE) telemetry streaming.
-3. **Real-Time Live Railway API Integration (RailRadar 2026)**: Authentic live GPS train running status, station delay metrics, timetables, and PNR tracking.
-4. **Official IRCTC Policy RAG Knowledge Base**: 95 pre-computed 384-dimensional dense semantic chunks embedded with `all-MiniLM-L6-v2` covering Tatkal booking windows, cancellation refund slabs, TDR filing, and senior concessions.
-5. **Next.js PWA Dual-Pane Experience**: Responsive Web & Installable Mobile App (Android/iOS) featuring interactive action cards (`LiveStatusCard`, `TrainSearchCard`, `PNRStatusCard`, `PolicyCard`, `IRCTCBookingCard`) and regional voice recording.
-6. **100% Free Live Cloud Deployment ($0 Budget)**: Runs locally with live cloud connections or packages cleanly via Docker Compose.
+Unlike generic AI demos that hallucinate or redirect users away to external portals, IRCTC-Query features:
+1. **Authentic Official IRCTC Multi-Page Portal**: Navy Blue (`#213d77`) & Saffron (`#fb792b`) design, Live IST Clock, accessibility font resizers, Vande Bharat hero banner, and 3-tab Reservation Card (`टिकट आरक्षण`, `पीएनआर स्थिति`, `चार्ट / वेकेंसी`).
+2. **Autonomous Master Flow Copilot (सारथी)**: Listens in native Indic dialects and actively remote-controls the UI—filling forms, popping up document upload modals, navigating pages, and triggering checkout.
+3. **In-App Razorpay Test Payment & 10-Digit PNR Issuance**: Built-in test checkout with HMAC-SHA256 cryptographic verification, realistic coach/berth allocation, and SQLite/Supabase persistence.
+4. **Official Electronic Reservation Slip (ERS) & Free Email Engine**: Generates authentic printable HTML/SVG tickets with scannable QR codes and barcodes, dispatches email copies automatically, and stores them in `/tickets/`.
+5. **In-App Concession Document Drop Tool**: In-app modal for uploading Senior Citizen / Divyangjan concession ID proofs with instant backend attachment.
+6. **Fine-Tuned Multilingual Action SLM (TinyLlama-1.1B-Chat + QLoRA)**: Converged to a **0.0448 loss** on Google Colab T4 GPU, delivering **100% valid JSON tool calling** and station extraction across Dravidian and Indo-Aryan scripts.
+7. **Hierarchical Multi-Agent Swarm (8 Micro-Agents)**: Coordinated by an asynchronous State Graph supervisor, enforcing security guardrails, intent slot-filling, and real-time Server-Sent Events (SSE) telemetry streaming.
+8. **Real-Time Live Railway API Integration (RailRadar 2026)**: Authentic live GPS train running status, seat availability matrix, dynamic fare breakdown, coach composition, and station departure boards.
 
 ---
 
@@ -115,6 +117,29 @@ npm run start
 ```
 - **Frontend Web & PWA URL:** [`http://localhost:3000`](http://localhost:3000)
 - **Mobile Installation:** Click **"Install App"** in your browser URL bar on Desktop, or select **"Add to Home Screen"** on Chrome for Android / Safari for iOS.
+
+### 🌐 Multi-Page Portal Directory
+| Route | Page Name | Core Responsibility |
+|---|---|---|
+| `/` | **Home & 3-Tab Reservation** | Official IRCTC header, Vande Bharat banner, Ticket Booking / PNR / Charts card |
+| `/trains` | **Train Search & Seat Matrix** | Live seat availability, dynamic fare breakdown, and 1-click in-app booking |
+| `/pnr` | **Live PNR Status Tracker** | 10-digit PNR lookup with ML confirmation probability score and chart status |
+| `/live` | **Live Train Running Status** | Real-time GPS station halt timeline, delay minutes, and next scheduled station |
+| `/stations` | **Station Live Departure Board** | Digital railway platform board with upcoming arrivals & departures |
+| `/bookings` | **My Bookings (`मेरी बुकिंग`)** | History of confirmed e-tickets, PNRs, passenger records, and ERS links |
+| `/bookings/[pnr]` | **Printable ERS Ticket** | Official Electronic Reservation Slip with scannable QR code, CRIS barcode & print |
+| `/settings` | **Language & System Health** | Indic voice/dialect switcher and live system liveness diagnostics |
+
+---
+
+## 💳 In-App Autonomous Booking & Payment Workflow
+
+1. **Station & Train Search**: Passenger or AI Copilot searches routes (`MMCT` ➔ `MAS`).
+2. **Seat Matrix & Quota**: Live availability is fetched via RailRadar (`GN`, `TQ`, `PT`, `SS`).
+3. **Concession Document Drop**: If senior citizen or Divyangjan, passenger uploads ID proof via the in-app modal.
+4. **Razorpay In-App Checkout**: Secure checkout modal powered by test keys (`rzp_test_...`), verifying payments locally without external redirects.
+5. **HMAC-SHA256 Signature Verification**: Backend verifies payment cryptographic signature, issues a real 10-digit PNR, and allocates coach/berth.
+6. **Electronic Reservation Slip (ERS)**: Generates printable HTML/SVG ticket with QR code and dispatches an automated email to the passenger.
 
 ---
 
