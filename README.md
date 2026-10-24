@@ -9,6 +9,22 @@
 
 ---
 
+## 📚 Complete Project Documentation & Module Links
+
+All components of the project are modularized with dedicated handbooks and architectural blueprints:
+
+| Component | Architecture & Guides | Engineering Build Plan | Core Responsibility |
+|---|---|---|---|
+| **Autonomous Backend & Swarm** | [📖 `backend/README.md`](./backend/README.md) | [📋 `backend/BUILD_PLAN.md`](./backend/BUILD_PLAN.md) | 8-Agent Swarm, RailRadar API client, SSE streaming, multi-tier cache |
+| **Next.js 16 PWA Frontend** | [📖 `frontend/README.md`](./frontend/README.md) | [📋 `frontend/BUILD_PLAN.md`](./frontend/BUILD_PLAN.md) | Dual-pane interface, Web Speech voice input, PWA manifest, action cards |
+| **Database & Vector RAG** | [📖 `db/README.md`](./db/README.md) | [📋 `db/BUILD_PLAN.md`](./db/BUILD_PLAN.md) | Supabase/SQLite unified manager, 95 policy embeddings (`all-MiniLM-L6-v2`) |
+| **Fine-Tuned SLM Engine** | [📖 `slm/README.md`](./slm/README.md) | [📋 `slm/BUILD_PLAN.md`](./slm/BUILD_PLAN.md) | TinyLlama-1.1B + QLoRA adapter (50.5 MB), 100% JSON tool calling |
+| **Neural Architecture Deep Dive** | [🧠 `slm/ARCHITECTURE.md`](./slm/ARCHITECTURE.md) | [🛠️ `slm/SETUP.MD`](./slm/SETUP.MD) | GQA, SwiGLU, NF4 quantization, and LoRA rank math |
+| **Master Production Roadmap** | [🚀 `PLAN_FOR_NEXT.md`](./PLAN_FOR_NEXT.md) | — | Production scale migration blueprint |
+| **Examiner Q&A & Viva Defense** | [🎓 `QNA_FineTunedModel.md`](./QNA_FineTunedModel.md) | [📑 `PPT_SLIDES.md`](./PPT_SLIDES.md) | Complete oral defense, metric tables, error analyses, and slides |
+
+---
+
 ## 🌟 Executive Summary
 
 **IRCTC-Query** is a production-grade, domain-specific AI conversational assistant for Indian Railways. Designed specifically for India's linguistic diversity, it allows passengers to interact naturally using **Voice or Text across 7 Indian languages** (English, Hindi, Hinglish, Marathi, Bengali, Telugu, and Tamil).
@@ -73,81 +89,70 @@ Unlike generic AI demos that hallucinate or rely on costly third-party LLM API w
 
 ---
 
-## 🗂️ Project Repository Map
+## ⚡ Execution Commands Reference (Run Locally)
 
+Execute these commands in two separate terminal windows:
+
+### Terminal 1: Launch FastAPI Backend Server
+```bash
+# From the project root (BE_PROJECT):
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
 ```
-BE_PROJECT/
-├── README.md                          ← GLOBAL ARCHITECTURE & SYSTEM GUIDE
-├── docker-compose.yml                 ← Multi-container orchestration (Backend + Redis)
-├── .dockerignore                      ← Docker build ignore rules
-├── test_backend_full.py               ← Comprehensive 12-test automated verification suite
-│
-├── slm/                               ← AI Small Language Model Module (Member 1)
-│   ├── ARCHITECTURE.md                ← Deep neural architecture & LoRA math
-│   ├── BUILD_PLAN.md                  ← Inference serving & optimization plan
-│   ├── COLAB_TRAINED_MODEL/           ← PRODUCTION DELIVERABLE FOLDER
-│   │   ├── irctc_slm_lora_package/    ← Fine-tuned LoRA adapter (50.5 MB, tracked in Git)
-│   │   └── TinyLlama-1.1B-Chat-v1.0/  ← Local base foundation model
-│   └── datasets/                      ← Training records & official circulars
-│
-├── backend/                           ← FastAPI Backend & Multi-Agent Swarm (Lead)
-│   ├── Dockerfile                     ← Production backend container
-│   ├── requirements.txt               ← Backend dependencies
-│   ├── README.md                      ← Backend engineering handbook
-│   └── app/                           ← Agents, services, schemas, and API routes
-│
-├── db/                                ← Database & Vector RAG Layer (Member 4)
-│   ├── __init__.py                    ← Python package export
-│   ├── database.py                    ← Unified Database Manager (Supabase + SQLite)
-│   ├── ingest_policies.py             ← 11-document semantic chunking pipeline
-│   ├── policy_vectors.json            ← 95 pre-computed 384-dim policy embeddings
-│   ├── schema.sql                     ← PostgreSQL 16 + pgvector DDL schema
-│   └── README.md                      ← DB and RAG handbook
-│
-└── frontend/                          ← Next.js PWA & Mobile Web (Member 3)
-    ├── package.json                   ← Next.js dependencies
-    ├── next.config.ts                 ← API proxy rewrites to FastAPI
-    ├── public/
-    │   ├── manifest.json              ← PWA Web App Manifest
-    │   └── sw.js                      ← PWA Service Worker for offline caching
-    └── src/
-        ├── app/                       ← App router, layout, and global styling
-        ├── hooks/                     ← useChatStream.ts (SSE consumer)
-        └── components/                ← Action cards & Swarm Telemetry Inspector
+- **Backend API URL:** `http://localhost:8000`
+- **Interactive Swagger Documentation:** [`http://localhost:8000/docs`](http://localhost:8000/docs)
+- **Health Liveness Probe:** [`http://localhost:8000/api/health`](http://localhost:8000/api/health)
+
+### Terminal 2: Launch Next.js PWA Frontend
+```bash
+# Navigate to the frontend directory:
+cd frontend
+
+# Run the optimized production server (Fastest & pre-compiled):
+npm run start
+
+# Alternatively, run development mode:
+# npm run dev
 ```
+- **Frontend Web & PWA URL:** [`http://localhost:3000`](http://localhost:3000)
+- **Mobile Installation:** Click **"Install App"** in your browser URL bar on Desktop, or select **"Add to Home Screen"** on Chrome for Android / Safari for iOS.
 
 ---
 
-## ⚡ Quick Start: Running the Entire System Locally
+## 🧪 Verification & Maintenance Commands
 
-### Step 1: Start the Multi-Agent Backend Server
-```bash
-# In the project root directory:
-python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
-```
-- Interactive Swagger Documentation: 👉 **`http://localhost:8000/docs`**
-- Health probe: 👉 **`http://localhost:8000/api/health`**
-
-### Step 2: Start the Next.js PWA Frontend
-```bash
-cd frontend
-npm run dev
-```
-- Open in Browser: 👉 **`http://localhost:3000`**
-- Install as App: Click **"Install App"** in your browser address bar on Desktop, or **"Add to Home Screen"** on Chrome for Android / Safari for iOS!
-
-### Step 3: Run Full Automated Verification Suite
+### Run Full End-to-End Automated Test Suite
 ```bash
 python test_backend_full.py
 ```
-Validates all 12 test assertions (sessions, guardrails, GPS tracking, PNR prediction, RAG vectors, deep-links, multilingual synthesis, and audit traces).
+Validates all 12 test assertions:
+- Database session creation & persistent history
+- Guardrail safety evaluation and jailbreak prevention
+- Live GPS tracking via authentic RailRadar API
+- Route train search between stations
+- PNR prediction and chart status
+- Policy vector similarity search (Tatkal, refund slabs)
+- Multi-Agent stream execution across Hindi, Marathi, Bengali, and English
+- Audit trace logging in `agent_traces` table
+
+### Re-Ingest Policy Knowledge Base (RAG)
+```bash
+python db/ingest_policies.py
+```
+Re-chunks all 11 official circulars in `slm/datasets/rag_docs/`, regenerates dense 384-dimensional embeddings, and writes to `db/policy_vectors.json`.
 
 ---
 
-## 🐳 Docker Deployment
+## 🐳 Docker Container Deployment
 
-To launch the complete containerized stack in one command:
+To launch the containerized backend and Redis cache using Docker Compose:
+
 ```bash
-docker compose up --build
+# Build and run containers in detached mode:
+docker compose up --build -d
+
+# View container logs:
+docker compose logs -f backend
+
+# Stop all containers:
+docker compose down
 ```
-This boots the FastAPI backend service and Redis cache connected via internal bridge network.
