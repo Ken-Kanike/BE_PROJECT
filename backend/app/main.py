@@ -24,12 +24,19 @@ from app.api.booking import router as booking_router
 from app.api.health import router as health_router
 
 
+from app.api.payment import router as payment_router
+from app.api.upload import router as upload_router
+from app.api.bookings import router as bookings_router
+from fastapi.staticfiles import StaticFiles
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("=" * 65)
     print("🚀 Starting IRCTC-Query Multi-Agent Backend Orchestrator")
     print(f"📦 Model: TinyLlama-1.1B + LoRA (slm/COLAB_TRAINED_MODEL)")
     print(f"🔑 Live RailRadar API: Connected")
+    print(f"💳 Razorpay Payment Gateway: Ready")
     print("=" * 65)
     
     # Preload SLM in a background task so server binds to port immediately
@@ -54,6 +61,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Static file mounts for tickets and uploads
+app.mount("/tickets", StaticFiles(directory=str(settings.TICKETS_DIR)), name="tickets")
+app.mount("/uploads", StaticFiles(directory=str(settings.UPLOADS_DIR)), name="uploads")
+
 # Register API Routers
 app.include_router(chat_router, prefix=settings.API_PREFIX)
 app.include_router(train_router, prefix=settings.API_PREFIX)
@@ -61,7 +72,11 @@ app.include_router(search_router, prefix=settings.API_PREFIX)
 app.include_router(pnr_router, prefix=settings.API_PREFIX)
 app.include_router(policy_router, prefix=settings.API_PREFIX)
 app.include_router(booking_router, prefix=settings.API_PREFIX)
+app.include_router(payment_router, prefix=settings.API_PREFIX)
+app.include_router(upload_router, prefix=settings.API_PREFIX)
+app.include_router(bookings_router, prefix=settings.API_PREFIX)
 app.include_router(health_router, prefix=settings.API_PREFIX)
+
 
 
 @app.get("/")

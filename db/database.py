@@ -74,6 +74,27 @@ class DatabaseManager:
                 status TEXT DEFAULT 'SUCCESS',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS bookings (
+                booking_id TEXT PRIMARY KEY,
+                pnr_number TEXT UNIQUE NOT NULL,
+                train_number TEXT NOT NULL,
+                train_name TEXT NOT NULL,
+                source_station TEXT NOT NULL,
+                destination_station TEXT NOT NULL,
+                journey_date TEXT NOT NULL,
+                travel_class TEXT NOT NULL,
+                quota TEXT DEFAULT 'GN',
+                passengers_json TEXT NOT NULL,
+                total_fare REAL NOT NULL,
+                payment_status TEXT DEFAULT 'PENDING',
+                razorpay_order_id TEXT,
+                razorpay_payment_id TEXT,
+                contact_email TEXT,
+                contact_phone TEXT,
+                document_attached TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
         """)
         conn.commit()
         conn.close()
@@ -185,5 +206,88 @@ class DatabaseManager:
         conn.close()
         return [dict(r) for r in rows]
 
+    def create_booking(self, booking_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Creates a new booking record."""
+        conn = self._get_sqlite_conn()
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO bookings (
+                booking_id, pnr_number, train_number, train_name,
+                source_station, destination_station, journey_date, travel_class,
+                quota, passengers_json, total_fare, payment_status,
+                razorpay_order_id, razorpay_payment_id, contact_email,
+                contact_phone, document_attached
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            booking_data["booking_id"],
+            booking_data["pnr_number"],
+            booking_data["train_number"],
+            booking_data.get("train_name", "Express"),
+            booking_data["source_station"],
+            booking_data["destination_station"],
+            booking_data["journey_date"],
+            booking_data.get("travel_class", "3A"),
+            booking_data.get("quota", "GN"),
+            json.dumps(booking_data.get("passengers", []), ensure_ascii=False) if isinstance(booking_data.get("passengers"), (list, dict)) else str(booking_data.get("passengers_json", "[]")),
+            float(booking_data.get("total_fare", 0.0)),
+            booking_data.get("payment_status", "PENDING"),
+            booking_data.get("razorpay_order_id", ""),
+            booking_data.get("razorpay_payment_id", ""),
+            booking_data.get("contact_email", ""),
+            booking_data.get("contact_phone", ""),
+            booking_data.get("document_attached", "")
+        ))
+        conn.commit()
+        conn.close()
+        return booking_data
+
+    def update_booking_payment(self, booking_id: str, payment_id: str, status: str = "PAID") -> bool:
+        """Updates payment status and Razorpay payment ID for a booking."""
+        conn = self._get_sqlite_conn()
+        cur = conn.cursor()
+        cur.execute("""
+            UPDATE bookings
+            SET payment_status = ?, razorpay_payment_id = ?
+            WHERE booking_id = ? OR razorpay_order_id = ?
+        """, (status, payment_id, booking_id, booking_id))
+        updated = cur.rowcount > 0
+        conn.commit()
+        conn.close()
+        return updated
+
+    def get_booking_by_pnr(self, pnr: str) -> Optional[Dict[str, Any]]:
+        """Retrieves booking record by 10-digit PNR."""
+        conn = self._get_sqlite_conn()
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM bookings WHERE pnr_number = ?", (str(pnr).strip(),))
+        row = cur.fetchone()
+        conn.close()
+        if not row:
+            return None
+        res = dict(row)
+        try:
+            res["passengers"] = json.loads(res.get("passengers_json", "[]"))
+        except Exception:
+            res["passengers"] = []
+        return res
+
+    def list_bookings(self, limit: int = 50) -> List[Dict[str, Any]]:
+        """Lists recent bookings for the user."""
+        conn = self._get_sqlite_conn()
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM bookings ORDER BY created_at DESC LIMIT ?", (limit,))
+        rows = cur.fetchall()
+        conn.close()
+        result = []
+        for r in rows:
+            item = dict(r)
+            try:
+                item["passengers"] = json.loads(item.get("passengers_json", "[]"))
+            except Exception:
+                item["passengers"] = []
+            result.append(item)
+        return result
+
 
 db_manager = DatabaseManager()
+

@@ -61,9 +61,11 @@ class MultilingualSynthesizerAgent:
             elif lang in ("bn", "bengali"):
                 return f"{src} থেকে {dst}-এর জন্য {count}টি প্রধান ট্রেন পাওয়া গেছে:"
             elif lang in ("ta", "tamil"):
-                return f"{src} முதல் {dst} வரை {count} ரயில்கள் கிடைக்கின்றன:"
+                return f"{src} முதல் {dst} வரை {count} ரயில்கள் கிடைக்கின்றன. விவரங்கள் கீழே உள்ள கார்டில் கொடுக்கப்பட்டுள்ளன:"
             elif lang in ("te", "telugu"):
-                return f"{src} నుండి {dst} వరకు {count} రైళ్లు అందుబాటులో ఉన్నాయి:"
+                return f"{src} నుండి {dst} వరకు {count} ప్రధాన రైళ్లు అందుబాటులో ఉన్నాయి:"
+            elif lang in ("gu", "gujarati"):
+                return f"{src} થી {dst} વચ્ચે {count} મુખ્ય ટ્રેનો ઉપલબ્ધ છે:"
             else:
                 return f"Found {count} scheduled trains operating between {src} and {dst}. View options below:"
 
@@ -85,33 +87,125 @@ class MultilingualSynthesizerAgent:
             elif lang in ("bn", "bengali"):
                 return f"PNR {pnr} স্ট্যাটাস: {first_status} ({train_name})। কনফার্মেশনের সম্ভাবনা: {prob}।"
             elif lang in ("ta", "tamil"):
-                return f"PNR {pnr} நிலை: {first_status} ({train_name}). உறுதிப்படுத்தல் வாய்ப்பு: {prob}."
+                return f"PNR {pnr} நிலை: {first_status} ({train_name}). சார்ட் நிலை: {chart} (உறுதிப்படுத்தல் வாய்ப்பு: {prob})."
             elif lang in ("te", "telugu"):
-                return f"PNR {pnr} స్థితి: {first_status} ({train_name}). కన్ఫర్మేషన్ అవకాశం: {prob}."
+                return f"PNR {pnr} స్థితి: {first_status} ({train_name}). చార్ట్: {chart} (కన్ఫర్మేషన్ అవకాశం: {prob})."
+            elif lang in ("gu", "gujarati"):
+                return f"PNR {pnr} સ્થિતિ: {first_status} ({train_name}). ચાર્ટ: {chart} (કન્ફર્મેશન સંભાવના: {prob})."
             else:
                 return f"PNR {pnr} for {train_name}: Current status is {first_status}. Chart status: {chart} (Confirmation probability: {prob})."
 
-        # 4. POLICY / RAG ANSWER SYNTHESIS
+        # 4. SEAT AVAILABILITY SYNTHESIS
+        elif card_type == "SEAT_AVAILABILITY" and card_data:
+            train_no = card_data.get("train_number", "")
+            train_name = card_data.get("train_name", "")
+            if lang in ("ta", "tamil"):
+                return f"ரயில் {train_no} ({train_name}) க்கான இருக்கை லభ్యత விவரங்கள் தயாராக உள்ளன:"
+            elif lang in ("te", "telugu"):
+                return f"రైలు {train_no} ({train_name}) కోసం సీట్ల లభ్యత వివరాలు క్రింద ఇవ్వబడ్డాయి:"
+            elif lang in ("gu", "gujarati"):
+                return f"ટ્રેન {train_no} ({train_name}) માટે સીટ ઉપલબ્ધતા વિગતો નીચે મુજબ છે:"
+            elif lang in ("bn", "bengali"):
+                return f"ট্রেন {train_no} ({train_name})-এর আসন লভ্যতার বিবরণ নিচে দেওয়া হলো:"
+            elif lang in ("mr", "marathi"):
+                return f"गाडी {train_no} ({train_name}) साठी आसन उपलब्धता तपशील खालीलप्रमाणे आहेत:"
+            elif lang in ("hi", "hindi", "hinglish"):
+                return f"ट्रेन {train_no} ({train_name}) के लिए सीट उपलब्धता विवरण नीचे दिया गया है:"
+            else:
+                return f"Live seat availability forecast for Train {train_no} ({train_name}) is detailed below:"
+
+        # 5. FARE BREAKDOWN SYNTHESIS
+        elif card_type == "FARE_BREAKDOWN" and card_data:
+            train_no = card_data.get("train_number", "")
+            total = card_data.get("fare_components", {}).get("total_fare", 0)
+            cls_ = card_data.get("travel_class", "3A")
+            if lang in ("ta", "tamil"):
+                return f"ரயில் {train_no} ({cls_}) வகுப்புக்கான மொத்த கட்டணம் ₹{total} ஆகும் (அனைத்து வரிகளும் உட்பட):"
+            elif lang in ("te", "telugu"):
+                return f"రైలు {train_no} ({cls_}) తరగతికి మొత్తం ఛార్జీ ₹{total} (పన్నులతో సహా):"
+            elif lang in ("gu", "gujarati"):
+                return f"ટ્રેન {train_no} ({cls_}) માટે કુલ ભાડું ₹{total} થાય છે:"
+            elif lang in ("bn", "bengali"):
+                return f"ট্রেন {train_no} ({cls_}) ক্লাসের জন্য মোট ভাড়া ₹{total}:"
+            elif lang in ("mr", "marathi"):
+                return f"गाडी {train_no} ({cls_}) वर्गासाठी एकूण भाडे ₹{total} आहे:"
+            elif lang in ("hi", "hindi", "hinglish"):
+                return f"ट्रेन {train_no} ({cls_}) का कुल किराया ₹{total} है (जीएसटी सहित):"
+            else:
+                return f"Estimated distance-based fare for Train {train_no} ({cls_}) is ₹{total} (inclusive of GST):"
+
+        # 6. DOCUMENT DROP REQUEST SYNTHESIS
+        elif card_type == "DOCUMENT_DROP_REQUEST":
+            if lang in ("ta", "tamil"):
+                return "தயவுசெய்து உங்கள் மாற்றுத்திறனாளி / முதியோர் சலுகை சான்றிதழ் அல்லது ஆதார் அட்டையை கீழே உள்ள பெட்டியில் பதிவேற்றவும்."
+            elif lang in ("te", "telugu"):
+                return "దయచేసి మీ వికలాంగుల / సీనియర్ సిటిజన్ సర్టిఫికెట్ లేదా ఆధార్ కార్డును క్రింది బాక్స్‌లో అప్‌లోడ్ చేయండి."
+            elif lang in ("gu", "gujarati"):
+                return "કૃપા કરીને તમારું દિવ્યાંગ / સિનિયર સિટિઝન પ્રમાણપત્ર અથવા આધાર કાર્ડ નીચે અપલોડ કરો."
+            elif lang in ("bn", "bengali"):
+                return "অনুগ্রহ করে আপনার প্রতিবন্ধী / প্রবীণ নাগরিক শংসাপত্র বা আধার কার্ড নিচে আপলোড করুন।"
+            elif lang in ("mr", "marathi"):
+                return "कृपया आपले दिव्यांग / ज्येष्ठ नागरिक सवलत प्रमाणपत्र किंवा आधार कार्ड खाली अपलोड करा."
+            elif lang in ("hi", "hindi", "hinglish"):
+                return "कृपया अपना दिव्यांग / वरिष्ठ नागरिक रियायत प्रमाण पत्र या आधार कार्ड नीचे दिए गए बॉक्स में अपलोड करें।"
+            else:
+                return "Please upload your concession certificate (Divyangjan / Senior Citizen) or Aadhaar card in the drop zone below."
+
+        # 7. POLICY / RAG ANSWER SYNTHESIS
         elif card_type == "POLICY_ANSWER" and card_data:
             summary = card_data.get("official_rule_summary", "")
             title = card_data.get("title", "IRCTC Policy")
-            if lang in ("hi", "hindi", "hinglish"):
+            if lang in ("ta", "tamil"):
+                return f"ரயில்வே அதிகாரப்பூர்வ விதி ({title}): {summary}"
+            elif lang in ("te", "telugu"):
+                return f"రైల్వే అధికారిక నిబంధన ({title}): {summary}"
+            elif lang in ("gu", "gujarati"):
+                return f"રેલ્વે સત્તાવાર નિયમ ({title}): {summary}"
+            elif lang in ("bn", "bengali"):
+                return f"রেলওয়ে অফিসিয়াল নিয়ম ({title}): {summary}"
+            elif lang in ("mr", "marathi"):
+                return f"रेल्वे अधिकृत नियम ({title}): {summary}"
+            elif lang in ("hi", "hindi", "hinglish"):
                 return f"रेलवे आधिकारिक नियम ({title}): {summary}"
             else:
                 return f"Official Indian Railways Rule ({title}): {summary}"
 
-        # 5. IRCTC BOOKING SYNTHESIS
+        # 8. IRCTC BOOKING SYNTHESIS
         elif card_type == "IRCTC_BOOKING" and card_data:
             train_no = card_data.get("train_number", "")
             src = card_data.get("source_code", "")
             dst = card_data.get("destination_code", "")
-            if lang in ("hi", "hindi", "hinglish"):
-                return f"ट्रेन {train_no} ({src} -> {dst}) की टिकट बुकिंग के लिए आधिकारिक IRCTC लिंक तैयार है। आगे बढ़ने के लिए बटन पर क्लिक करें।"
+            if lang in ("ta", "tamil"):
+                return f"ரயில் {train_no} ({src} -> {dst}) முன்பதிவு செய்வதற்கு கீழே உள்ள தொடரவும் பொத்தானைக் கிளிக் செய்யவும்."
+            elif lang in ("te", "telugu"):
+                return f"రైలు {train_no} ({src} -> {dst}) టిక్కెట్ బుకింగ్ కోసం క్రింది బటన్‌పై క్లిక్ చేయండి."
+            elif lang in ("gu", "gujarati"):
+                return f"ટ્રેન {train_no} ({src} -> {dst}) ની ટિકિટ બુકિંગ માટે નીચેના બટન પર ક્લિક કરો."
+            elif lang in ("bn", "bengali"):
+                return f"ট্রেন {train_no} ({src} -> {dst}) টিকিট বুকিং করতে নিচের বাটনে ক্লিক করুন।"
+            elif lang in ("mr", "marathi"):
+                return f"गाडी {train_no} ({src} -> {dst}) चे तिकीट बुक करण्यासाठी खालील बटनावर क्लिक करा."
+            elif lang in ("hi", "hindi", "hinglish"):
+                return f"ट्रेन {train_no} ({src} -> {dst}) की टिकट बुकिंग के लिए आधिकारिक लिंक तैयार है। आगे बढ़ने के लिए बटन पर क्लिक करें।"
             else:
-                return f"Official IRCTC booking deep-link for Train {train_no} ({src} to {dst}) is ready. Click the button below to proceed."
+                return f"Official IRCTC booking checkout for Train {train_no} ({src} to {dst}) is ready. Click the button below to proceed."
 
-        # Default conversational reply
-        return "मैं आपकी रेलवे सहायता के लिए उपस्थित हूँ। आप ट्रेन की स्थिति, PNR, या टिकट नियमों के बारे में पूछ सकते हैं।"
+        # Default conversational native greetings
+        if lang in ("ta", "tamil"):
+            return "வணக்கம்! நான் உங்கள் IRCTC ரயில்வே உதவியாளர். ரயில் இயங்கும் நிலை, PNR நிலை, டிக்கெட் முன்பதிவு அல்லது ரயில்வே விதிகள் பற்றி கேட்கலாம்."
+        elif lang in ("te", "telugu"):
+            return "నమస్కారం! నేను మీ IRCTC రైల్వే అసిస్టెంట్‌ని. రైలు స్థితి, PNR లేదా టిక్కెట్ నిబంధనల గురించి నన్ను అడగవచ్చు."
+        elif lang in ("gu", "gujarati"):
+            return "નમસ્તે! હું તમારો IRCTC રેલ્વે સહાયક છું. તમે ટ્રેનની સ્થિતિ, PNR અથવા ટિકિટ નિયમો વિશે પૂછી શકો છો."
+        elif lang in ("bn", "bengali"):
+            return "নমস্কার! আমি আপনার IRCTC রেলওয়ে সহকারী। আপনি ট্রেনের স্থিতি, PNR বা টিকিট নিয়ম সম্পর্কে জিজ্ঞাসা করতে পারেন।"
+        elif lang in ("mr", "marathi"):
+            return "नमस्कार! मी आपला IRCTC रेल्वे सहाय्यक आहे. आपण ट्रेन स्थिती, PNR किंवा तिकीट नियमांबद्दल विचारू शकता."
+        elif lang in ("hi", "hindi", "hinglish"):
+            return "नमस्ते! मैं आपका IRCTC रेलवे सहायक हूँ। आप ट्रेन की स्थिति, PNR, या टिकट नियमों के बारे में पूछ सकते हैं।"
+        else:
+            return "Hello! I am your IRCTC Railway Assistant. Ask me about train running status, PNR enquiry, seat availability, or booking rules."
+
 
 
 synthesizer_agent = MultilingualSynthesizerAgent()

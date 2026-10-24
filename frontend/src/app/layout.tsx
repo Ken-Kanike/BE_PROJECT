@@ -4,23 +4,19 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+import { IRCTCAppShell } from "@/components/layout/IRCTCAppShell";
+
 export const viewport: Viewport = {
-  themeColor: "#070B14",
+  themeColor: "#213d77",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata: Metadata = {
-  title: "IRCTC-Query — Multilingual Indian Railways AI Assistant",
-  description: "Autonomous Multi-Agent AI Assistant for Indian Railways with real-time GPS tracking, PNR prediction, and official policy RAG.",
+  title: "IRCTC Official Portal — Indian Railways Multi-Agent AI System",
+  description: "Official Indian Railways reservation, PNR tracking, live GPS running status, and multilingual AI Copilot.",
   manifest: "/manifest.json",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: "IRCTC Query",
-  },
 };
 
 export default function RootLayout({
@@ -29,16 +25,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark h-full">
+    <html lang="en">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className={`${inter.className} bg-[#070B14] text-slate-100 min-h-screen overflow-x-hidden selection:bg-blue-600/30 selection:text-blue-300`}>
-        {children}
+      <body>
+        <IRCTCAppShell>
+          {children}
+        </IRCTCAppShell>
       </body>
     </html>
   );
 }
+

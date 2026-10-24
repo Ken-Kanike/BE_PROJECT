@@ -211,6 +211,53 @@ class RailwayOrchestratorSupervisor:
                 card_data = res["card_data"]
                 api_endpoint = res["api_endpoint"]
 
+            elif tool_name == "get_seat_availability":
+                active_agent = railradar_live_agent.agent_name
+                train_no = args.get("train_number", "12951")
+                quota = args.get("quota", "GN")
+                res = await railradar_client.get_seat_availability(train_no, quota)
+                card_type = "SEAT_AVAILABILITY"
+                card_data = res
+                api_endpoint = f"/trains/{train_no}/seats"
+
+            elif tool_name == "get_fare_breakdown":
+                active_agent = railradar_live_agent.agent_name
+                train_no = args.get("train_number", "12951")
+                src = args.get("source", "MMCT")
+                dst = args.get("destination", "NDLS")
+                cls_ = args.get("travel_class", "3A")
+                res = await railradar_client.get_fare_breakdown(train_no, src, dst, cls_)
+                card_type = "FARE_BREAKDOWN"
+                card_data = res
+                api_endpoint = f"/trains/{train_no}/fare"
+
+            elif tool_name == "get_coach_position":
+                active_agent = railradar_live_agent.agent_name
+                train_no = args.get("train_number", "12951")
+                stn = args.get("station_code", "NDLS")
+                res = await railradar_client.get_coach_position(train_no, stn)
+                card_type = "COACH_POSITION"
+                card_data = res
+                api_endpoint = f"/trains/{train_no}/coaches/{stn}"
+
+            elif tool_name == "get_station_live_board":
+                active_agent = railradar_live_agent.agent_name
+                stn = args.get("station_code", "NDLS")
+                res = await railradar_client.get_station_live_board(stn, 4)
+                card_type = "STATION_LIVE_BOARD"
+                card_data = res
+                api_endpoint = f"/stations/{stn}/live"
+
+            elif tool_name == "request_document_drop":
+                active_agent = "SaarthiDocumentAgent"
+                card_type = "DOCUMENT_DROP_REQUEST"
+                card_data = {
+                    "doc_type": args.get("document_type", "CONCESSION_PROOF"),
+                    "title": args.get("title", "Concession Certificate / ID Required"),
+                    "description": args.get("description", "Please drop your document in the box below.")
+                }
+                api_endpoint = "ui_action"
+
         else:
             # Fallback: check RAG similarity for policy questions
             res = await policy_agent.query_policy(query)
@@ -219,6 +266,18 @@ class RailwayOrchestratorSupervisor:
                 card_type = res["card_type"]
                 card_data = res["card_data"]
                 api_endpoint = res["api_endpoint"]
+
+        # Compute UI remote control actions
+        ui_actions = []
+        if card_type == "TRAIN_SEARCH_RESULTS" and card_data:
+            src = card_data.get("source_station", "MMCT")
+            dst = card_data.get("destination_station", "NDLS")
+            ui_actions.append({"action": "FORM_AUTOFILL", "form_id": "reservation_card", "fields": {"source": src, "destination": dst}})
+            ui_actions.append({"action": "NAVIGATE", "target_url": f"/trains?from={src}&to={dst}"})
+        elif card_type == "DOCUMENT_DROP_REQUEST":
+            ui_actions.append({"action": "POPUP_DOCUMENT_DROP", "doc_type": card_data.get("doc_type", "CONCESSION_PROOF")})
+        elif card_type == "IRCTC_BOOKING":
+            ui_actions.append({"action": "TRIGGER_CHECKOUT_MODAL", "train_number": card_data.get("train_number")})
 
         # -------------------------------------------------------------
         # STEP 5: Multilingual Response Synthesis & Card Packaging
@@ -276,9 +335,11 @@ class RailwayOrchestratorSupervisor:
             "card_type": card_type,
             "card_data": card_data,
             "text_response": text_response,
+            "ui_actions": ui_actions,
             "elapsed_ms": elapsed,
             "timestamp": time.time()
         }
+
 
 
 supervisor_orchestrator = RailwayOrchestratorSupervisor()

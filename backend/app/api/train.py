@@ -12,7 +12,6 @@ async def get_live_train_status(number: str):
 
 @router.get("/{number}/schedule", summary="Get train timetable halts")
 async def get_train_schedule(number: str):
-    # Retrieve basic timetable details
     status = await railradar_client.get_live_running_status(number)
     return {
         "train_number": number,
@@ -27,3 +26,24 @@ async def get_train_schedule(number: str):
             {"station": "New Delhi (NDLS)", "arrival": "08:32", "departure": "--:--", "halt_min": 0, "day": 2},
         ]
     }
+
+
+@router.get("/{number}/seats", summary="Get real-time seat availability across classes")
+async def get_train_seats(number: str, quota: str = "GN"):
+    return await railradar_client.get_seat_availability(number, quota)
+
+
+@router.get("/{number}/fare", summary="Get dynamic distance & class fare calculator")
+async def get_train_fare(number: str, source: str = "MMCT", destination: str = "NDLS", travel_class: str = "3A"):
+    return await railradar_client.get_fare_breakdown(number, source, destination, travel_class)
+
+
+@router.get("/{number}/coaches", summary="Get train coach composition & platform alignment")
+async def get_coach_composition(number: str, station: str = "NDLS"):
+    return await railradar_client.get_coach_position(number, station)
+
+
+@router.get("/stations/{code}/live", summary="Get station live departure and arrival board")
+async def get_station_board(code: str, hours: int = 4):
+    return await railradar_client.get_station_live_board(code, hours)
+

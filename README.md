@@ -20,7 +20,7 @@ All components of the project are modularized with dedicated handbooks and archi
 | **Database & Vector RAG** | [📖 `db/README.md`](./db/README.md) | [📋 `db/BUILD_PLAN.md`](./db/BUILD_PLAN.md) | Supabase/SQLite unified manager, 95 policy embeddings (`all-MiniLM-L6-v2`) |
 | **Fine-Tuned SLM Engine** | [📖 `slm/README.md`](./slm/README.md) | [📋 `slm/BUILD_PLAN.md`](./slm/BUILD_PLAN.md) | TinyLlama-1.1B + QLoRA adapter (50.5 MB), 100% JSON tool calling |
 | **Neural Architecture Deep Dive** | [🧠 `slm/ARCHITECTURE.md`](./slm/ARCHITECTURE.md) | [🛠️ `slm/SETUP.MD`](./slm/SETUP.MD) | GQA, SwiGLU, NF4 quantization, and LoRA rank math |
-| **Master Production Roadmap** | [🚀 `PLAN_FOR_NEXT.md`](./PLAN_FOR_NEXT.md) | — | Production scale migration blueprint |
+| **Deep Architecture Blueprint** | [🏛️ `DEEP_ARCHITECTURE_PLAN.md`](./DEEP_ARCHITECTURE_PLAN.md) | [🎯 `MASTER_EXECUTION_PLAN.md`](./MASTER_EXECUTION_PLAN.md) | Complete multi-page redesign, Razorpay, Copilot remote control & ERS |
 | **Examiner Q&A & Viva Defense** | [🎓 `QNA_FineTunedModel.md`](./QNA_FineTunedModel.md) | [📑 `PPT_SLIDES.md`](./PPT_SLIDES.md) | Complete oral defense, metric tables, error analyses, and slides |
 
 ---
@@ -120,19 +120,23 @@ npm run start
 
 ## 🧪 Verification & Maintenance Commands
 
-### Run Full End-to-End Automated Test Suite
+### Run Full End-to-End Automated Test Suite (15/15 Passing - 100%)
 ```bash
-python test_backend_full.py
+python backend/test_backend_full_v2.py
 ```
-Validates all 12 test assertions:
-- Database session creation & persistent history
-- Guardrail safety evaluation and jailbreak prevention
+Validates all 15 comprehensive test assertions:
+- Database session creation, bookings table persistence & retrieval
+- Guardrail safety evaluation and prompt injection prevention
 - Live GPS tracking via authentic RailRadar API
-- Route train search between stations
-- PNR prediction and chart status
+- Multilingual station entity extraction across 7 Indic scripts (Tamil, Telugu, Gujarati, Bengali, Marathi, Hindi, English)
+- PNR prediction and ML chart status score
 - Policy vector similarity search (Tatkal, refund slabs)
-- Multi-Agent stream execution across Hindi, Marathi, Bengali, and English
+- Multi-Agent stream execution across Hindi, Tamil, and English
 - Audit trace logging in `agent_traces` table
+- RailRadar live seat availability, dynamic fare breakdown, coach composition, and station departure boards
+- Concession document upload endpoint (`/api/upload/document`)
+- Razorpay order creation (`/api/payment/create-order`) and cryptographic HMAC-SHA256 signature verification (`/api/payment/verify`)
+- High-fidelity IRCTC Electronic Reservation Slip (ERS) HTML/SVG ticket generation with QR code and local file persistence
 
 ### Re-Ingest Policy Knowledge Base (RAG)
 ```bash
