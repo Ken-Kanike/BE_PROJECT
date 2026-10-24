@@ -23,6 +23,8 @@ venv.bak/
 .coverage
 htmlcov/
 *.log
+*.db
+*.sqlite3
 
 # IDE & Editor configs
 .vscode/
