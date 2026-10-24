@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+*.db
+*.sqlite3
+frontend/node_modules
+frontend/.next
+slm/TinyLlama-1.1B-Chat-v1.0/model.safetensors
+slm/COLAB_TRAINED_MODEL/TinyLlama-1.1B-Chat-v1.0/model.safetensors
+*.log
+.env.local

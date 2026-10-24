@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: irctc-query-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - RAIL_RADAR_API_KEY=${RAIL_RADAR_API_KEY:-rg_75495a710a984eee9d21b6f7082a25bc}
+      - RAIL_RADAR_BASE_URL=https://api.railradar.in/v1
+      - DATABASE_URL=${DATABASE_URL:-}
+      - REDIS_URL=redis://redis:6379/0
+      - HOST=0.0.0.0
+      - PORT=8000
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./db:/app/db
+      - ./backend:/app/backend
+    networks:
+      - irctc-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: irctc-query-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - irctc-network
+
+networks:
+  irctc-network:
+    driver: bridge
+
+volumes:
+  redis_data:
