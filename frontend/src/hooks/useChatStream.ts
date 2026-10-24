@@ -58,8 +58,13 @@ export function useChatStream() {
       message: 'Recalling session memory and travel scratchpad...'
     });
 
+    const backendUrl = typeof window !== 'undefined'
+      ? (process.env.NEXT_PUBLIC_BACKEND_URL || `${window.location.protocol}//${window.location.hostname}:8000`)
+      : 'http://127.0.0.1:8000';
+
     try {
-      const response = await fetch('/api/chat?stream=true', {
+      // Direct high-speed connection to FastAPI backend
+      const response = await fetch(`${backendUrl}/api/chat?stream=true`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -135,14 +140,44 @@ export function useChatStream() {
         setMessages((prev) => [...prev, assistantMsg]);
       }
     } catch (err: any) {
-      console.error('Chat streaming failed:', err);
-      const errMsg: ChatMessage = {
-        id: `err_${Date.now()}`,
-        sender: 'assistant',
-        text: 'सर्वर से कनेक्ट करने में कठिनाई हुई। कृपया सुनिश्चित करें कि बैकएंड पोर्ट 8000 पर चल रहा है।',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      };
-      setMessages((prev) => [...prev, errMsg]);
+      console.warn('Direct stream attempt failed, attempting direct JSON fallback:', err);
+      // Failover to synchronous JSON endpoint
+      try {
+        const fallbackRes = await fetch(`${backendUrl}/api/chat?stream=false`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_id: 'sess_pwa_client',
+            query: query.trim(),
+            language: language
+          })
+        });
+        const fallbackData = await fallbackRes.json();
+        const assistantMsg: ChatMessage = {
+          id: `asst_${Date.now()}`,
+          sender: 'assistant',
+          text: fallbackData.text_response || 'ट्रेन विवरण प्राप्त हुआ।',
+          cardType: fallbackData.card_type,
+          cardData: fallbackData.card_data,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+        setMessages((prev) => [...prev, assistantMsg]);
+        setTelemetry({
+          step: 5,
+          status: 'COMPLETED',
+          agent: 'MultilingualSynthesizerAgent',
+          elapsedMs: fallbackData.elapsed_ms,
+          parsedTool: fallbackData.parsed_tool
+        });
+      } catch (fallbackErr) {
+        const errMsg: ChatMessage = {
+          id: `err_${Date.now()}`,
+          sender: 'assistant',
+          text: 'सर्वर से कनेक्ट करने में कठिनाई हुई। कृपया सुनिश्चित करें कि बैकएंड पोर्ट 8000 पर चल रहा है।',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+        setMessages((prev) => [...prev, errMsg]);
+      }
     } finally {
       setIsStreaming(false);
     }
