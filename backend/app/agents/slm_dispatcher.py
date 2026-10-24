@@ -143,9 +143,6 @@ class SLMDispatcherAgent:
             }
 
         # 3. User Profile & Account Details Update Intent
-        if any(past in q_lower for past in ["अपडेट कर दी", "अपडेट कर दिया", "अपडेट हो गया", "अपडेट हो गई", "updated my details", "updated profile", "already updated"]):
-            return None
-
         profile_keywords = [
             "update details", "change details", "my details", "profile", "update profile", "change name",
             "change address", "edit details", "my account", "save details", "user details", "my info",

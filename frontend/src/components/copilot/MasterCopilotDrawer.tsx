@@ -21,9 +21,9 @@ interface Message {
   cardData?: any;
 }
 
-const InlineProfileCard: React.FC<{ initialProfile: any; onProfileSaved?: (savedProfile: any) => void }> = ({
+const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated: (msg: string) => void }> = ({
   initialProfile,
-  onProfileSaved
+  onProfileUpdated
 }) => {
   const [formData, setFormData] = useState({
     full_name: initialProfile?.full_name || 'Rahul Sharma',
@@ -70,9 +70,7 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileSaved?: (saved
         window.dispatchEvent(new CustomEvent('PROFILE_UPDATED', { detail: savedData }));
         setSaved(true);
         setTimeout(() => setSaved(false), 3500);
-        if (onProfileSaved) {
-          onProfileSaved(savedData);
-        }
+        onProfileUpdated(`मैंने अपनी प्रोफ़ाइल अपडेट कर दी: ${savedData.full_name}, ${savedData.age} वर्ष, ${savedData.berth_preference} बर्थ`);
       } else {
         alert('अपडेट विफल रहा');
       }
@@ -220,29 +218,6 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, currentStepMsg, isStreaming]);
-
-  // Handle local confirmation when profile is saved without re-triggering AI workflow
-  const handleProfileSaved = (savedData: any) => {
-    const confirmText = `✅ प्रोफ़ाइल विवरण सुरक्षित कर लिया गया है: ${savedData.full_name}, ${savedData.age} वर्ष (${savedData.berth_preference || 'LB'} बर्थ)।`;
-    setMessages((prev) => {
-      const last = prev[prev.length - 1];
-      if (last && last.role === 'assistant' && last.content.startsWith('✅ प्रोफ़ाइल विवरण सुरक्षित')) {
-        return [
-          ...prev.slice(0, -1),
-          { ...last, content: confirmText, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
-        ];
-      }
-      return [
-        ...prev,
-        {
-          id: Date.now().toString(),
-          role: 'assistant',
-          content: confirmText,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ];
-    });
-  };
 
   // Voice Recognition via Web Speech API
   const handleVoiceToggle = () => {
@@ -720,7 +695,7 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
             {m.cardType === 'INLINE_PROFILE_CARD' && (
               <InlineProfileCard
                 initialProfile={m.cardData}
-                onProfileSaved={handleProfileSaved}
+                onProfileUpdated={(updatedMsg) => handleSendMessage(updatedMsg)}
               />
             )}
 
