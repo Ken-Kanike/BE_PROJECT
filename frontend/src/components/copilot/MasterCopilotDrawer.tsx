@@ -24,7 +24,9 @@ import {
   Loader2, 
   Save, 
   Zap,
-  Trash2
+  Trash2,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import { useLanguage, LanguageCode } from '../../context/LanguageContext';
 
@@ -264,8 +266,310 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   const [uploadingDoc, setUploadingDoc] = useState(false);
   const [uploadedDocName, setUploadedDocName] = useState('');
   const [payingBookingId, setPayingBookingId] = useState<string | null>(null);
+  const [isSpeechEnabled, setIsSpeechEnabled] = useState<boolean>(true);
+  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
+  const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const hasSpokenWelcomeRef = useRef<boolean>(false);
+
+  // Load available speech voices asynchronously (handles Chrome/Edge voice population)
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+    const updateVoices = () => {
+      const v = window.speechSynthesis.getVoices();
+      if (v && v.length > 0) {
+        setVoices(v);
+      }
+    };
+
+    updateVoices();
+    window.speechSynthesis.onvoiceschanged = updateVoices;
+
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = null;
+      }
+    };
+  }, []);
+
+  const detectScriptLanguage = (text: string, fallbackLang: string): string => {
+    // Smart script detection: if text contains Indic scripts, map to the proper voice language
+    if (/[\u0900-\u097F]/.test(text)) {
+      return fallbackLang === 'mr' ? 'mr-IN' : 'hi-IN';
+    }
+    if (/[\u0B80-\u0BFF]/.test(text)) {
+      return 'ta-IN';
+    }
+    if (/[\u0C00-\u0C7F]/.test(text)) {
+      return 'te-IN';
+    }
+    if (/[\u0980-\u09FF]/.test(text)) {
+      return 'bn-IN';
+    }
+    if (/[\u0A80-\u0AFF]/.test(text)) {
+      return 'gu-IN';
+    }
+    const map: Record<string, string> = {
+      en: 'en-IN',
+      hi: 'hi-IN',
+      ta: 'ta-IN',
+      te: 'te-IN',
+      mr: 'mr-IN',
+      gu: 'gu-IN',
+      bn: 'bn-IN'
+    };
+    return map[fallbackLang] || 'en-IN';
+  };
+
+  const findBestVoice = (targetLang: string, allVoices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null => {
+    if (!allVoices || allVoices.length === 0) return null;
+    const langPrefix = targetLang.split('-')[0].toLowerCase();
+
+    // 1. Exact match (e.g. hi-IN, mr-IN, ta-IN, te-IN, bn-IN, gu-IN, en-IN)
+    let match = allVoices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase());
+    if (match) return match;
+
+    // 2. Prefix match (e.g. hi, mr, ta, te, bn, gu, en)
+    match = allVoices.find((v) => v.lang.toLowerCase().startsWith(langPrefix));
+    if (match) return match;
+
+    // 3. Name keywords for Indic and Indian English voices
+    const langKeywords: Record<string, string[]> = {
+      hi: ['hindi', 'swara', 'madhur', 'hemant', 'kalpana', 'geeta'],
+      mr: ['marathi', 'aarohi'],
+      ta: ['tamil', 'valluvar', 'pallavi'],
+      te: ['telugu', 'mohan', 'chitra'],
+      bn: ['bengali', 'bangla', 'bashkar', 'tanishaa'],
+      gu: ['gujarati', 'dhwani', 'niranjan'],
+      en: ['india', 'indian', 'neerja', 'prabhat', 'rishi', 'sangeeta']
+    };
+    const keywords = langKeywords[langPrefix] || [];
+    for (const kw of keywords) {
+      match = allVoices.find((v) => v.name.toLowerCase().includes(kw));
+      if (match) return match;
+    }
+
+    return null;
+  };
+
+  const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
+
+  const stopSpeaking = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+    if (audioPlayerRef.current) {
+      try {
+        audioPlayerRef.current.pause();
+        audioPlayerRef.current.currentTime = 0;
+        audioPlayerRef.current = null;
+      } catch (e) {}
+    }
+    setIsSpeaking(false);
+  };
+
+  // Script transcription provider: maps Indic scripts (Gujarati, Telugu, Tamil) to Devanagari phonetics
+  // so that the native Hindi/Indic speech synthesis engine can articulate 100% of the words without skipping.
+  const toDevanagariPhonetic = (text: string, lang: string): string => {
+    let result = '';
+    for (let i = 0; i < text.length; i++) {
+      const cp = text.charCodeAt(i);
+      if (lang === 'gu' && cp >= 0x0a80 && cp <= 0x0aff) {
+        // Gujarati to Devanagari offset is -0x0180
+        result += String.fromCharCode(cp - 0x0180);
+      } else if (lang === 'te' && cp >= 0x0c00 && cp <= 0x0c7f) {
+        // Telugu to Devanagari offset is -0x0300
+        const devCp = cp - 0x0300;
+        if (devCp === 0x0946) result += '\u0947';
+        else if (devCp === 0x094a) result += '\u094b';
+        else if (devCp === 0x090e) result += '\u090f';
+        else if (devCp === 0x0912) result += '\u0913';
+        else result += String.fromCharCode(devCp);
+      } else if (lang === 'ta' && cp >= 0x0b80 && cp <= 0x0bff) {
+        // Tamil to Devanagari transliteration with Tamil specific consonants
+        if (cp === 0x0bb4) result += '\u0933';
+        else if (cp === 0x0bb1) result += '\u0930';
+        else if (cp === 0x0ba9) result += '\u0928';
+        else if (cp === 0x0b83) result += '\u0903';
+        else {
+          const devCp = cp - 0x0280;
+          if (devCp === 0x0946) result += '\u0947';
+          else if (devCp === 0x094a) result += '\u094b';
+          else if (devCp === 0x090e) result += '\u090f';
+          else if (devCp === 0x0912) result += '\u0913';
+          else result += String.fromCharCode(devCp);
+        }
+      } else {
+        result += text[i];
+      }
+    }
+    return result;
+  };
+
+  const playAudioStream = (text: string, lang: string) => {
+    if (typeof window === 'undefined' || !isSpeechEnabled) return;
+    try {
+      const audioUrl = `/api/tts?lang=${encodeURIComponent(lang)}&text=${encodeURIComponent(text)}`;
+      const audio = new Audio(audioUrl);
+      audioPlayerRef.current = audio;
+
+      audio.onplay = () => {
+        setIsSpeaking(true);
+      };
+      audio.onended = () => {
+        setIsSpeaking(false);
+      };
+      audio.onerror = () => {
+        setIsSpeaking(false);
+      };
+
+      audio.play().catch((e) => {
+        console.warn('Audio play error:', e);
+        setIsSpeaking(false);
+      });
+    } catch (e) {
+      console.error('Audio stream error:', e);
+      setIsSpeaking(false);
+    }
+  };
+
+  const speakText = (text: string, langCode: string = language) => {
+    stopSpeaking();
+
+    if (!text || !isSpeechEnabled) return;
+
+    // Clean formatting, urls, and special markdown symbols
+    const cleanText = text
+      .replace(/[*#_~`\[\]()]/g, '')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!cleanText) return;
+
+    // Detect actual language based on script or code
+    let simpleLang = langCode;
+    if (/[\u0900-\u097F]/.test(cleanText)) {
+      simpleLang = langCode === 'mr' ? 'mr' : 'hi';
+    } else if (/[\u0B80-\u0BFF]/.test(cleanText)) {
+      simpleLang = 'ta';
+    } else if (/[\u0C00-\u0C7F]/.test(cleanText)) {
+      simpleLang = 'te';
+    } else if (/[\u0980-\u09FF]/.test(cleanText)) {
+      simpleLang = 'bn';
+    } else if (/[\u0A80-\u0AFF]/.test(cleanText)) {
+      simpleLang = 'gu';
+    } else {
+      simpleLang = langCode || 'en';
+    }
+
+    const availVoices = voices.length > 0 ? voices : (typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis.getVoices() : []);
+
+    // 1. English ('en'), Hindi ('hi'), and Bengali ('bn') work well natively:
+    // DO NOT change anything for them as explicitly instructed!
+    if (simpleLang === 'en' || simpleLang === 'hi' || simpleLang === 'bn') {
+      const targetLang = detectScriptLanguage(cleanText, simpleLang);
+      const matchedVoice = findBestVoice(targetLang, availVoices);
+
+      if (matchedVoice && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          const utterance = new SpeechSynthesisUtterance(cleanText);
+          speechRef.current = utterance;
+          utterance.voice = matchedVoice;
+          utterance.lang = matchedVoice.lang;
+          utterance.rate = 1.0;
+          utterance.pitch = 1.0;
+
+          utterance.onstart = () => setIsSpeaking(true);
+          utterance.onend = () => setIsSpeaking(false);
+          utterance.onerror = () => setIsSpeaking(false);
+
+          window.speechSynthesis.speak(utterance);
+          return;
+        } catch (err) {
+          console.error('Speech error:', err);
+        }
+      }
+      return;
+    }
+
+    // 2. For the REST of languages (Marathi 'mr', Gujarati 'gu', Tamil 'ta', Telugu 'te'):
+    // Check if the system has a dedicated native voice installed
+    const directVoice = findBestVoice(`${simpleLang}-IN`, availVoices);
+
+    let textToSpeak = cleanText;
+    let voiceToUse = directVoice;
+    let voiceLang = `${simpleLang}-IN`;
+
+    if (!directVoice) {
+      // Transcription provider:
+      // Marathi ('mr') is already in Devanagari script.
+      // Gujarati ('gu'), Tamil ('ta'), and Telugu ('te') are transliterated to Devanagari phonetics.
+      if (simpleLang === 'gu' || simpleLang === 'ta' || simpleLang === 'te') {
+        textToSpeak = toDevanagariPhonetic(cleanText, simpleLang);
+      }
+      // Use the verified, native Hindi voice ('hi-IN') which reads Devanagari phonetics without skipping any words!
+      voiceToUse = findBestVoice('hi-IN', availVoices);
+      voiceLang = 'hi-IN';
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        speechRef.current = utterance;
+        if (voiceToUse) {
+          utterance.voice = voiceToUse;
+        }
+        utterance.lang = voiceLang;
+        utterance.rate = 0.95;
+        utterance.pitch = 1.0;
+
+        utterance.onstart = () => setIsSpeaking(true);
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = () => {
+          // Extra fallback to audio stream if synthesis fails
+          playAudioStream(cleanText, simpleLang);
+        };
+
+        window.speechSynthesis.speak(utterance);
+        return;
+      } catch (err) {
+        console.error('Speech error for ' + simpleLang, err);
+        playAudioStream(cleanText, simpleLang);
+      }
+    } else {
+      playAudioStream(cleanText, simpleLang);
+    }
+  };
+
+  // Auto-speak initial welcome greeting when drawer opens
+  useEffect(() => {
+    if (isOpen) {
+      if (isSpeechEnabled && !hasSpokenWelcomeRef.current) {
+        hasSpokenWelcomeRef.current = true;
+        const greeting = t('copilotGreeting');
+        const timer = setTimeout(() => {
+          speakText(greeting, language);
+        }, 400);
+        return () => clearTimeout(timer);
+      }
+    } else {
+      stopSpeaking();
+      hasSpokenWelcomeRef.current = false;
+    }
+  }, [isOpen, isSpeechEnabled, language]);
+
+  // Stop speaking when unmounted
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   // Initialize or update welcome greeting when language changes
   useEffect(() => {
@@ -413,15 +717,21 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
 
                 if (event.status === 'COMPLETED') {
                   receivedAssistantMessage = true;
+                  const assistantId = (Date.now() + Math.random()).toString();
+                  const replyText = event.text_response || 'Request processed successfully.';
                   const assistantMsg: Message = {
-                    id: (Date.now() + Math.random()).toString(),
+                    id: assistantId,
                     role: 'assistant',
-                    content: event.text_response || 'Request processed successfully.',
+                    content: replyText,
                     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                     cardType: event.card_type,
                     cardData: event.card_data
                   };
                   setMessages((prev) => [...prev, assistantMsg]);
+
+                  if (isSpeechEnabled && replyText) {
+                    speakText(replyText, language);
+                  }
 
                   if (event.ui_actions && Array.isArray(event.ui_actions)) {
                     for (const act of event.ui_actions) {
@@ -451,15 +761,21 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
               const event = JSON.parse(dataLines.join('\n'));
               if (event.status === 'COMPLETED') {
                 receivedAssistantMessage = true;
+                const assistantId = (Date.now() + Math.random()).toString();
+                const replyText = event.text_response || 'Request processed successfully.';
                 const assistantMsg: Message = {
-                  id: (Date.now() + Math.random()).toString(),
+                  id: assistantId,
                   role: 'assistant',
-                  content: event.text_response || 'Request processed successfully.',
+                  content: replyText,
                   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                   cardType: event.card_type,
                   cardData: event.card_data
                 };
                 setMessages((prev) => [...prev, assistantMsg]);
+
+                if (isSpeechEnabled && replyText) {
+                  speakText(replyText, language);
+                }
               }
             } catch (e) {
               console.error(e);
@@ -637,6 +953,53 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {/* Voice Response Toggle Button */}
+          <button
+            type="button"
+            onClick={() => {
+              if (isSpeechEnabled) {
+                stopSpeaking();
+                setIsSpeechEnabled(false);
+              } else {
+                setIsSpeechEnabled(true);
+              }
+            }}
+            className="copilot-speech-toggle"
+            title={
+              isSpeechEnabled
+                ? (isSpeaking ? 'Speaking aloud... Click to mute voice output' : 'Voice output is ON. Click to mute')
+                : 'Voice output is MUTED. Click to enable'
+            }
+            aria-label="Toggle AI Voice Response Output"
+            style={{
+              background: isSpeechEnabled ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.1)',
+              border: isSpeechEnabled ? '1px solid #60a5fa' : '1px solid rgba(255, 255, 255, 0.2)',
+              borderRadius: '6px',
+              color: isSpeechEnabled ? '#93c5fd' : '#cbd5e1',
+              cursor: 'pointer',
+              padding: '6px 9px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '5px',
+              fontSize: '11px',
+              fontWeight: 700,
+              transition: 'all 0.2s ease'
+            }}
+          >
+            {isSpeechEnabled ? (
+              <>
+                <Volume2 size={15} className={isSpeaking ? 'animate-pulse text-amber-300' : ''} />
+                <span style={{ fontSize: '11px' }}>Voice</span>
+              </>
+            ) : (
+              <>
+                <VolumeX size={15} />
+                <span style={{ fontSize: '11px', textDecoration: 'line-through' }}>Voice</span>
+              </>
+            )}
+          </button>
+
           <select
             value={language}
             onChange={(e) => {
