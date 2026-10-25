@@ -32,12 +32,16 @@ All components of the project are modularized with dedicated handbooks and archi
 Unlike generic AI demos that hallucinate or redirect users away to external portals, IRCTC-Query features:
 1. **Authentic Official IRCTC Multi-Page Portal**: Navy Blue (`#213d77`) & Saffron (`#fb792b`) design, Live IST Clock, accessibility font resizers, Vande Bharat hero banner, and 3-tab Reservation Card (`टिकट आरक्षण`, `पीएनआर स्थिति`, `चार्ट / वेकेंसी`).
 2. **Autonomous Master Flow Copilot (सारथी)**: Listens in native Indic dialects and actively remote-controls the UI—filling forms, popping up document upload modals, navigating pages, and triggering checkout.
+   - **Full Multilingual Voice Speech Synthesis**: Speaks responses automatically across all 7 supported Indian languages (English, Hindi, Bengali, Marathi, Gujarati, Telugu, and Tamil).
+   - **Brahmic Transcription Provider**: Integrates a client-side Unicode transliterator (`toDevanagariPhonetic`) mapping Gujarati, Telugu, and Tamil scripts into Devanagari phonetics so local/Windows speech engines articulate 100% of non-English words without dropping syllables or skipping text.
+   - **Single-Tap Master Voice Toggle**: Global voice toggle in the Copilot header (enabled by default) for effortless hands-free interaction without message bubble clutter.
 3. **In-App Razorpay Test Payment & 10-Digit PNR Issuance**: Built-in test checkout with HMAC-SHA256 cryptographic verification, realistic coach/berth allocation, and SQLite/Supabase persistence.
 4. **Official Electronic Reservation Slip (ERS) & Free Email Engine**: Generates authentic printable HTML/SVG tickets with scannable QR codes and barcodes, dispatches email copies automatically, and stores them in `/tickets/`.
 5. **In-App Concession Document Drop Tool**: In-app modal for uploading Senior Citizen / Divyangjan concession ID proofs with instant backend attachment.
 6. **Fine-Tuned Multilingual Action SLM (TinyLlama-1.1B-Chat + QLoRA)**: Converged to a **0.0448 loss** on Google Colab T4 GPU, delivering **100% valid JSON tool calling** and station extraction across Dravidian and Indo-Aryan scripts.
 7. **Hierarchical Multi-Agent Swarm (8 Micro-Agents)**: Coordinated by an asynchronous State Graph supervisor, enforcing security guardrails, intent slot-filling, and real-time Server-Sent Events (SSE) telemetry streaming.
 8. **Real-Time Live Railway API Integration (RailRadar 2026)**: Authentic live GPS train running status, seat availability matrix, dynamic fare breakdown, coach composition, and station departure boards.
+9. **Streaming TTS Proxy Route (`/api/tts`)**: Server-side audio streaming proxy for chunked regional TTS audio delivery without browser referrer restrictions.
 
 ---
 
@@ -129,6 +133,7 @@ npm run start
 | `/bookings` | **My Bookings (`मेरी बुकिंग`)** | History of confirmed e-tickets, PNRs, passenger records, and ERS links |
 | `/bookings/[pnr]` | **Printable ERS Ticket** | Official Electronic Reservation Slip with scannable QR code, CRIS barcode & print |
 | `/settings` | **Language & System Health** | Indic voice/dialect switcher and live system liveness diagnostics |
+| `/api/tts` | **Streaming Indic TTS** | Server-side proxy for chunked regional audio delivery with automatic header sanitization |
 
 ---
 

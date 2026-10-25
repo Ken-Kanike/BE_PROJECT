@@ -26,6 +26,11 @@ Designed to mirror the official **Indian Railway Catering and Tourism Corporatio
    - Slide-over drawer accessible from the floating action badge (`🤖 सारथी AI Copilot`).
    - Integrated Web Speech API microphone for hands-free regional voice input.
    - **Remote UI Control:** Can auto-fill forms, navigate between portal pages, pop up the document upload tool, or trigger checkout for illiterate or elderly passengers.
+   - **Full Multilingual Voice Output & Brahmic Transcription Engine:**
+     - Automatic voice output speaking responses across all 7 supported Indian languages (English, Hindi, Bengali, Marathi, Gujarati, Telugu, and Tamil).
+     - **Brahmic Transcription Provider (`toDevanagariPhonetic`):** Transliterates Gujarati (`0x0A80`), Telugu (`0x0C00`), and Tamil (`0x0B80`) into Devanagari phonetics, allowing native Indic TTS engines (e.g. `hi-IN` on Windows) to articulate 100% of regional words without skipping non-Latin characters. Marathi and English/Hindi/Bengali are routed to their verified native voices.
+     - **Master Voice Toggle:** Clean, single-tap master mute/unmute control in the Copilot header (enabled by default) with automatic welcome greeting playback.
+     - **Streaming TTS Fallback:** Next.js backend proxy route (`/api/tts`) delivering chunked natural Indic voice streaming without browser referrer restrictions.
 
 ---
 
@@ -41,6 +46,7 @@ Designed to mirror the official **Indian Railway Catering and Tourism Corporatio
 | `/bookings` | **My Bookings (`मेरी बुकिंग`)** | History of confirmed e-tickets, PNRs, passenger records, and ERS links. |
 | `/bookings/[pnr]` | **Printable ERS Ticket** | Official Electronic Reservation Slip with scannable QR code, CRIS barcode & print button. |
 | `/settings` | **Language & System Health** | Indic voice/dialect switcher and live system liveness diagnostics. |
+| `/api/tts` | **Streaming TTS Engine** | Server-side proxy for chunked regional audio delivery with automatic header sanitization. |
 
 ---
 
@@ -72,7 +78,8 @@ frontend/
 │   │   ├── stations/page.tsx          ← Live station departure boards
 │   │   ├── bookings/page.tsx          ← Confirmed bookings list
 │   │   ├── bookings/[pnr]/page.tsx    ← Printable official ERS ticket slip
-│   │   └── settings/page.tsx          ← Language & system diagnostics
+│   │   ├── settings/page.tsx          ← Language & system diagnostics
+│   │   └── api/tts/route.ts           ← Streaming Indic TTS audio route proxy
 │   │
 │   ├── components/
 │   │   ├── layout/
