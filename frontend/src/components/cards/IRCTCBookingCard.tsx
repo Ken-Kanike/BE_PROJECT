@@ -1,4 +1,5 @@
 import React from 'react';
+import { Lock, ArrowRight, ExternalLink } from 'lucide-react';
 
 interface IRCTCBookingCardProps {
   data: {
@@ -23,7 +24,7 @@ export const IRCTCBookingCard: React.FC<IRCTCBookingCardProps> = ({ data }) => {
           </span>
           <div className="card-title">#{data.train_number} - {data.train_name}</div>
           <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
-            {data.source_code} ➔ {data.destination_code} | Date: {data.journey_date}
+            {data.source_code} to {data.destination_code} | Date: {data.journey_date}
           </div>
         </div>
         <div>
@@ -33,8 +34,9 @@ export const IRCTCBookingCard: React.FC<IRCTCBookingCardProps> = ({ data }) => {
         </div>
       </div>
 
-      <div style={{ background: 'rgba(7, 12, 22, 0.6)', padding: '10px 12px', borderRadius: '10px', fontSize: '11px', color: '#cbd5e1', marginBottom: '8px' }}>
-        🔒 Verified Deep-Link: Opens official IRCTC portal with pre-selected train, date, and stations.
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(7, 12, 22, 0.6)', padding: '10px 12px', borderRadius: '10px', fontSize: '11px', color: '#cbd5e1', marginBottom: '8px' }}>
+        <Lock size={14} style={{ color: '#34d399', flexShrink: 0 }} />
+        <span>Verified Deep-Link: Opens official IRCTC portal with pre-selected train, date, and stations.</span>
       </div>
 
       <a
@@ -44,7 +46,7 @@ export const IRCTCBookingCard: React.FC<IRCTCBookingCardProps> = ({ data }) => {
         className="booking-cta-btn"
       >
         <span>Proceed to Official IRCTC Checkout</span>
-        <span>➔</span>
+        <ExternalLink size={14} />
       </a>
     </div>
   );

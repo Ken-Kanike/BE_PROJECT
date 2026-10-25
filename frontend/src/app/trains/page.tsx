@@ -2,10 +2,24 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { 
+  Calendar, 
+  Radio, 
+  Loader2, 
+  AlertTriangle, 
+  Clock, 
+  CreditCard, 
+  ArrowRight, 
+  Train 
+} from 'lucide-react';
 import { RazorpayCheckoutModal } from '@/components/copilot/RazorpayCheckoutModal';
+import { useLanguage } from '@/context/LanguageContext';
 
 function TrainSearchContent() {
   const searchParams = useSearchParams();
+  const { language, t } = useLanguage();
+  const isHi = language === 'hi';
+
   const source = searchParams.get('from') || 'MMCT';
   const destination = searchParams.get('to') || 'NDLS';
   const date = searchParams.get('date') || '2026-10-26';
@@ -47,105 +61,124 @@ function TrainSearchContent() {
   return (
     <div style={{ maxWidth: '1100px', margin: '24px auto', padding: '0 20px' }}>
       {/* Route Header Strip */}
-      <div className="irctc-card" style={{ background: '#213d77', color: '#ffffff', marginBottom: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+      <div className="irctc-card" style={{ background: '#213d77', color: '#ffffff', marginBottom: '20px', borderRadius: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', padding: '16px 20px' }}>
           <div>
-            <div style={{ fontSize: '12px', color: '#93c5fd', textTransform: 'uppercase', fontWeight: 700 }}>
-              ट्रेन खोज परिणाम (Search Results)
+            <div style={{ fontSize: '11px', color: '#93c5fd', textTransform: 'uppercase', fontWeight: 800, letterSpacing: '0.5px' }}>
+              {isHi ? 'ट्रेन खोज परिणाम' : 'Train Search Results'}
             </div>
-            <div style={{ fontSize: '22px', fontWeight: 900 }}>
-              {source} ➔ {destination}
+            <div style={{ fontSize: '22px', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
+              <span>{source}</span>
+              <ArrowRight size={18} />
+              <span>{destination}</span>
             </div>
           </div>
-          <div style={{ textAlign: 'right', fontSize: '13px' }}>
-            <div>📅 यात्रा तिथि: <strong>{date}</strong></div>
-            <div style={{ color: '#86efac', fontWeight: 700 }}>✅ RailRadar 2026 Live PRS Telemetry Active</div>
+          <div style={{ textAlign: 'right', fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', justifyContent: 'flex-end' }}>
+              <Calendar size={13} />
+              <span>{isHi ? 'यात्रा तिथि:' : 'Journey Date:'} <strong>{date}</strong></span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#86efac', fontWeight: 700, fontSize: '12px' }}>
+              <Radio size={12} className="animate-pulse" />
+              <span>{t('telemetryActive')}</span>
+            </div>
           </div>
         </div>
       </div>
 
       {isLoading ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#213d77', fontWeight: 700 }}>
-          ⏳ RailRadar 2026 सर्वर से लाइव सीटें व ट्रेन अनुसूची लोड हो रही है...
+        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#213d77', fontWeight: 700, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+          <Loader2 size={32} className="animate-spin text-blue-700" />
+          <span>{isHi ? 'लाइव सीटें व ट्रेन अनुसूची लोड हो रही है...' : 'Fetching live seats and train schedule...'}</span>
         </div>
       ) : trains.length === 0 ? (
-        <div className="irctc-card" style={{ textAlign: 'center', padding: '40px' }}>
-          ⚠️ दिए गए मार्ग के लिए कोई सीधी ट्रेन उपलब्ध नहीं है। कृपया स्टेशन बदलें।
+        <div className="irctc-card" style={{ textAlign: 'center', padding: '40px', background: '#ffffff', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+          <AlertTriangle size={32} style={{ color: '#f59e0b', margin: '0 auto 10px' }} />
+          <div style={{ fontWeight: 700, color: '#1e293b' }}>
+            {isHi ? 'दिए गए मार्ग के लिए कोई सीधी ट्रेन उपलब्ध नहीं है। कृपया स्टेशन बदलें।' : 'No direct trains available for this route. Please check alternative stations.'}
+          </div>
         </div>
       ) : (
-        <div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {trains.map((train, idx) => (
-            <div key={idx} className="irctc-card">
+            <div key={idx} className="irctc-card" style={{ background: '#ffffff', borderRadius: '10px', padding: '20px', border: '1px solid #cbd5e1', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
               {/* Train Header */}
-              <div className="train-header-row">
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <span className="train-number-badge">#{train.train_number}</span>
-                  <span className="train-name-title">{train.train_name}</span>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #f1f5f9', paddingBottom: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 900, padding: '3px 8px', borderRadius: '4px', fontSize: '13px' }}>
+                    #{train.train_number}
+                  </span>
+                  <span style={{ fontSize: '17px', fontWeight: 800, color: '#213d77' }}>
+                    {train.train_name}
+                  </span>
                 </div>
                 <div style={{ fontSize: '12px', color: '#64748b' }}>
-                  चलने के दिन: <strong style={{ color: '#16a34a' }}>M T W T F S S (Daily)</strong>
+                  {isHi ? 'संचालन:' : 'Runs On:'} <strong style={{ color: '#16a34a' }}>M T W T F S S (Daily)</strong>
                 </div>
               </div>
 
               {/* Schedule Info */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px dashed #cbd5e1', flexWrap: 'wrap', gap: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', borderBottom: '1px dashed #cbd5e1', flexWrap: 'wrap', gap: '14px' }}>
                 <div>
-                  <div style={{ fontSize: '18px', fontWeight: 800, color: '#213d77' }}>{train.departure_time}</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>{train.from_station} (प्रस्थान)</div>
+                  <div style={{ fontSize: '20px', fontWeight: 900, color: '#213d77' }}>{train.departure_time}</div>
+                  <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>{train.from_station}</div>
                 </div>
 
                 <div style={{ textAlign: 'center', color: '#64748b', fontSize: '11px', fontWeight: 700 }}>
-                  <div>⏱️ {train.duration}</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', justifyContent: 'center' }}>
+                    <Clock size={12} />
+                    <span>{train.duration}</span>
+                  </div>
                   <div style={{ borderTop: '2px dashed #93c5fd', width: '80px', margin: '4px auto' }}></div>
                   <div>Direct Non-Stop</div>
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '18px', fontWeight: 800, color: '#213d77' }}>{train.arrival_time}</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>{train.to_station} (आगमन)</div>
+                  <div style={{ fontSize: '20px', fontWeight: 900, color: '#213d77' }}>{train.arrival_time}</div>
+                  <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>{train.to_station}</div>
                 </div>
               </div>
 
               {/* Live Seat Availability & Fare Matrix */}
-              <div style={{ marginTop: '14px' }}>
-                <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', marginBottom: '8px' }}>
-                  लाइव सीट उपलब्धता व किराया (Live Seat Availability & Fare):
+              <div style={{ marginTop: '16px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', marginBottom: '10px' }}>
+                  {isHi ? 'लाइव सीट उपलब्धता व किराया:' : 'Live Seat Availability & Fare:'}
                 </div>
-                <div className="seats-matrix-grid">
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
                   <div
-                    className="seat-class-card"
                     onClick={() => handleBookClick(train, '3A', 1820)}
+                    style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', textAlign: 'center', cursor: 'pointer', transition: 'border-color 0.15s' }}
                   >
-                    <div className="class-badge">3A (AC 3 Tier)</div>
-                    <div className="status-badge status-green">AVL 38</div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', marginTop: '4px' }}>₹1,820</div>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569' }}>3A (AC 3 Tier)</div>
+                    <div style={{ background: '#ecfdf5', color: '#047857', fontWeight: 900, fontSize: '12px', padding: '2px 6px', borderRadius: '4px', margin: '4px 0' }}>AVL 38</div>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77' }}>₹1,820</div>
                   </div>
 
                   <div
-                    className="seat-class-card"
                     onClick={() => handleBookClick(train, '2A', 2580)}
+                    style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', textAlign: 'center', cursor: 'pointer' }}
                   >
-                    <div className="class-badge">2A (AC 2 Tier)</div>
-                    <div className="status-badge status-orange">RAC 6</div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', marginTop: '4px' }}>₹2,580</div>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569' }}>2A (AC 2 Tier)</div>
+                    <div style={{ background: '#fffbeb', color: '#b45309', fontWeight: 900, fontSize: '12px', padding: '2px 6px', borderRadius: '4px', margin: '4px 0' }}>RAC 6</div>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77' }}>₹2,580</div>
                   </div>
 
                   <div
-                    className="seat-class-card"
                     onClick={() => handleBookClick(train, '1A', 4350)}
+                    style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', textAlign: 'center', cursor: 'pointer' }}
                   >
-                    <div className="class-badge">1A (First AC)</div>
-                    <div className="status-badge status-red">WL 2</div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', marginTop: '4px' }}>₹4,350</div>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569' }}>1A (First AC)</div>
+                    <div style={{ background: '#fef2f2', color: '#b91c1c', fontWeight: 900, fontSize: '12px', padding: '2px 6px', borderRadius: '4px', margin: '4px 0' }}>WL 2</div>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77' }}>₹4,350</div>
                   </div>
 
                   <div
-                    className="seat-class-card"
                     onClick={() => handleBookClick(train, 'SL', 640)}
+                    style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '10px', textAlign: 'center', cursor: 'pointer' }}
                   >
-                    <div className="class-badge">SL (Sleeper)</div>
-                    <div className="status-badge status-green">AVL 112</div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', marginTop: '4px' }}>₹640</div>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569' }}>SL (Sleeper)</div>
+                    <div style={{ background: '#ecfdf5', color: '#047857', fontWeight: 900, fontSize: '12px', padding: '2px 6px', borderRadius: '4px', margin: '4px 0' }}>AVL 112</div>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77' }}>₹640</div>
                   </div>
                 </div>
               </div>
@@ -154,9 +187,23 @@ function TrainSearchContent() {
               <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
                 <button
                   onClick={() => handleBookClick(train, '3A', 1820)}
-                  className="book-now-cta"
+                  style={{
+                    background: '#fb792b',
+                    color: '#ffffff',
+                    border: 'none',
+                    padding: '9px 18px',
+                    borderRadius: '6px',
+                    fontSize: '13px',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
                 >
-                  💳 इन-ऐप टिकट बुक करें (In-App Book Now) ➔
+                  <CreditCard size={15} />
+                  <span>{isHi ? 'इन-ऐप टिकट बुक करें' : 'Book Ticket In-App'}</span>
+                  <ArrowRight size={14} />
                 </button>
               </div>
             </div>

@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import Script from 'next/script';
+import { Bot, Sparkles } from 'lucide-react';
+import { LanguageProvider, useLanguage } from '../../context/LanguageContext';
 import { IRCTCTopUtilityBar } from './IRCTCTopUtilityBar';
 import { IRCTCHeader } from './IRCTCHeader';
 import { IRCTCFooter } from './IRCTCFooter';
@@ -10,11 +12,11 @@ import { DocumentDropModal } from '../copilot/DocumentDropModal';
 import { RazorpayCheckoutModal } from '../copilot/RazorpayCheckoutModal';
 import { useUIRemoteControl } from '../../hooks/useUIRemoteControl';
 
-export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const IRCTCAppShellInner: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { language, setLanguage, t } = useLanguage();
   const [isCopilotOpen, setIsCopilotOpen] = useState(false);
-  const [language, setLanguage] = useState('hi');
   const [isDropModalOpen, setIsDropModalOpen] = useState(false);
-  const [dropTitle, setDropTitle] = useState('दिव्यांगजन / रियायत प्रमाण पत्र अपलोड करें');
+  const [dropTitle, setDropTitle] = useState('Concession ID Verification Required');
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutTrainNo, setCheckoutTrainNo] = useState('12951');
 
@@ -31,20 +33,17 @@ export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   return (
-    <>
+    <div className="irctc-app-root">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
       {/* Top Utility Bar */}
-      <IRCTCTopUtilityBar
-        currentLanguage={language}
-        onLanguageChange={(l) => setLanguage(l)}
-      />
+      <IRCTCTopUtilityBar />
 
       {/* Main Header & Navbar */}
       <IRCTCHeader onToggleCopilot={() => setIsCopilotOpen(!isCopilotOpen)} />
 
       {/* Main Page Body */}
-      <main style={{ flex: 1 }}>
+      <main className="irctc-main-content">
         {children}
       </main>
 
@@ -55,9 +54,12 @@ export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ childre
       <div
         className="floating-copilot-badge"
         onClick={() => setIsCopilotOpen(true)}
+        role="button"
+        tabIndex={0}
+        aria-label="Open IRCTC Saarthi Copilot"
       >
-        <span>🤖</span>
-        <span>सारथी Copilot</span>
+        <Bot size={18} />
+        <span>{t('copilotBtnText')}</span>
       </div>
 
       {/* Slide-over Copilot Drawer */}
@@ -65,7 +67,7 @@ export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ childre
         isOpen={isCopilotOpen}
         onClose={() => setIsCopilotOpen(false)}
         language={language}
-        onLanguageChange={(l) => setLanguage(l)}
+        onLanguageChange={(l: any) => setLanguage(l)}
         onOpenDocumentDrop={() => setIsDropModalOpen(true)}
         onOpenCheckout={(tNo) => {
           if (tNo) setCheckoutTrainNo(tNo);
@@ -79,7 +81,7 @@ export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ childre
         onClose={() => setIsDropModalOpen(false)}
         title={dropTitle}
         onUploadSuccess={(url, name) => {
-          alert(`✅ प्रमाण पत्र सफलतापूर्वक संलग्न किया गया: ${name}`);
+          alert(`Document attached successfully: ${name}`);
         }}
       />
 
@@ -89,6 +91,14 @@ export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ childre
         onClose={() => setIsCheckoutOpen(false)}
         trainNumber={checkoutTrainNo}
       />
-    </>
+    </div>
+  );
+};
+
+export const IRCTCAppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  return (
+    <LanguageProvider>
+      <IRCTCAppShellInner>{children}</IRCTCAppShellInner>
+    </LanguageProvider>
   );
 };

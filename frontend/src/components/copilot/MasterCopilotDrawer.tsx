@@ -2,6 +2,31 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { 
+  Bot, 
+  Sparkles, 
+  X, 
+  Train, 
+  Radio, 
+  Search, 
+  FileText, 
+  User, 
+  UserCheck, 
+  Edit3, 
+  Clock, 
+  CheckCircle2, 
+  Upload, 
+  CreditCard, 
+  Ticket, 
+  ArrowRight, 
+  Mic, 
+  Send, 
+  Loader2, 
+  Save, 
+  Zap,
+  Trash2
+} from 'lucide-react';
+import { useLanguage, LanguageCode } from '../../context/LanguageContext';
 
 interface CopilotDrawerProps {
   isOpen: boolean;
@@ -25,6 +50,9 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated?: (sav
   initialProfile,
   onProfileUpdated
 }) => {
+  const { language } = useLanguage();
+  const isHi = language === 'hi';
+
   const [formData, setFormData] = useState({
     full_name: initialProfile?.full_name || 'Rahul Sharma',
     age: initialProfile?.age || 28,
@@ -86,10 +114,10 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated?: (sav
           onProfileUpdated(savedData);
         }
       } else {
-        alert('अपडेट विफल रहा');
+        alert(isHi ? 'अपडेट विफल रहा' : 'Update failed');
       }
     } catch {
-      alert('सर्वर त्रुटि');
+      alert(isHi ? 'सर्वर त्रुटि' : 'Server error');
     } finally {
       setIsSaving(false);
     }
@@ -98,81 +126,85 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated?: (sav
   return (
     <div style={{ marginTop: '10px', background: '#f8fafc', borderRadius: '8px', padding: '12px', border: '1.5px solid #213d77', color: '#1e293b' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
-        <strong style={{ fontSize: '12px', color: '#213d77' }}>👤 व्यक्तिगत प्रोफ़ाइल विवरण (In-Chat Edit)</strong>
-        <Link href="/settings" style={{ fontSize: '10px', color: '#2563eb', fontWeight: 700, textDecoration: 'none' }}>
-          पूर्ण सेटिंग्स ➔
-        </Link>
+        <div style={{ fontSize: '12px', fontWeight: 800, color: '#213d77', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <Edit3 size={13} />
+          <span>{isHi ? 'यात्री प्रोफ़ाइल विवरण' : 'Passenger Profile Details'}</span>
+        </div>
+        {saved && (
+          <span style={{ fontSize: '10px', color: '#16a34a', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
+            <CheckCircle2 size={11} />
+            {isHi ? 'सुरक्षित हो गया' : 'Saved'}
+          </span>
+        )}
       </div>
 
-      {saved && (
-        <div style={{ background: '#dcfce7', color: '#15803d', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, marginBottom: '8px' }}>
-          ✅ प्रोफ़ाइल सफलतापूर्वक सुरक्षित हो गई!
+      <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div>
+          <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>{isHi ? 'पूरा नाम' : 'Full Name'}</label>
+          <input
+            type="text"
+            value={formData.full_name}
+            onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+            style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+            required
+          />
         </div>
-      )}
 
-      <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
           <div>
-            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>पूरा नाम</label>
-            <input
-              type="text"
-              value={formData.full_name}
-              onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-              style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
-            />
-          </div>
-          <div>
-            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>उम्र</label>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>{isHi ? 'उम्र' : 'Age'}</label>
             <input
               type="number"
               value={formData.age}
-              onChange={(e) => setFormData({ ...formData, age: parseInt(e.target.value) || 20 })}
+              onChange={(e) => setFormData({ ...formData, age: parseInt(e.target.value) || 18 })}
               style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+              min={1}
+              max={120}
+              required
             />
           </div>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
           <div>
-            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>लिंग</label>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>{isHi ? 'लिंग' : 'Gender'}</label>
             <select
               value={formData.gender}
               onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
               style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1', background: '#fff' }}
             >
-              <option value="M">पुरुष (Male)</option>
-              <option value="F">महिला (Female)</option>
-              <option value="T">अन्य (Other)</option>
+              <option value="M">{isHi ? 'पुरुष' : 'Male'}</option>
+              <option value="F">{isHi ? 'महिला' : 'Female'}</option>
+              <option value="T">{isHi ? 'अन्य' : 'Transgender'}</option>
             </select>
           </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
           <div>
-            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>पसंदीदा बर्थ</label>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>{isHi ? 'बर्थ पसंद' : 'Berth Preference'}</label>
             <select
               value={formData.berth_preference}
               onChange={(e) => setFormData({ ...formData, berth_preference: e.target.value })}
               style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1', background: '#fff' }}
             >
-              <option value="LB">लोअर बर्थ (LB)</option>
-              <option value="MB">मिडिल बर्थ (MB)</option>
-              <option value="UB">अपर बर्थ (UB)</option>
-              <option value="SL">साइड लोअर (SL)</option>
-              <option value="SU">साइड अपर (SU)</option>
+              <option value="LB">Lower Berth (LB)</option>
+              <option value="MB">Middle Berth (MB)</option>
+              <option value="UB">Upper Berth (UB)</option>
+              <option value="SL">Side Lower (SL)</option>
+              <option value="SU">Side Upper (SU)</option>
             </select>
+          </div>
+          <div>
+            <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>{isHi ? 'मोबाइल' : 'Mobile'}</label>
+            <input
+              type="tel"
+              value={formData.mobile}
+              onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+              style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+            />
           </div>
         </div>
 
         <div>
-          <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>मोबाइल नंबर</label>
-          <input
-            type="tel"
-            value={formData.mobile}
-            onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-            style={{ width: '100%', padding: '4px 6px', fontSize: '11px', borderRadius: '4px', border: '1px solid #cbd5e1' }}
-          />
-        </div>
-
-        <div>
-          <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>पता (Address)</label>
+          <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748b' }}>{isHi ? 'पता' : 'Address'}</label>
           <input
             type="text"
             value={formData.address}
@@ -188,15 +220,29 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated?: (sav
             background: '#fb792b',
             color: '#fff',
             border: 'none',
-            padding: '6px',
+            padding: '7px',
             borderRadius: '4px',
             fontSize: '11px',
             fontWeight: 800,
             cursor: 'pointer',
-            marginTop: '2px'
+            marginTop: '4px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px'
           }}
         >
-          {isSaving ? '⏳ सहेजा जा रहा है...' : '💾 विवरण सहेजें (Save Profile)'}
+          {isSaving ? (
+            <>
+              <Loader2 size={12} className="animate-spin" />
+              <span>{isHi ? 'सहेजा जा रहा है...' : 'Saving...'}</span>
+            </>
+          ) : (
+            <>
+              <Save size={12} />
+              <span>{isHi ? 'विवरण सहेजें' : 'Save Profile Details'}</span>
+            </>
+          )}
         </button>
       </form>
     </div>
@@ -206,19 +252,11 @@ const InlineProfileCard: React.FC<{ initialProfile: any; onProfileUpdated?: (sav
 export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   isOpen,
   onClose,
-  language,
+  language: propLanguage,
   onLanguageChange
 }) => {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 'welcome',
-      role: 'assistant',
-      content: language === 'ta'
-        ? 'வணக்கம்! நான் உங்கள் IRCTC சாரதி AI உதவியாளர். ரயில் தேடல், நேரலை நிலை, PNR அல்லது டிக்கெட் முன்பதிவுக்கு எந்த மொழியிலும் என்னிடம் கூறலாம்.'
-        : 'नमस्ते! मैं आपका IRCTC सारथी AI सहायक हूँ। आप किसी भी भाषा में बोलकर या लिखकर ट्रेन खोजने, स्थिति जांचने या पूरा टिकट इन-ऐप बुक करने में सहायता ले सकते हैं।',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    }
-  ]);
+  const { language, setLanguage, t } = useLanguage();
+  const [messages, setMessages] = useState<Message[]>([]);
   const [inputQuery, setInputQuery] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const [isListening, setIsListening] = useState(false);
@@ -228,6 +266,23 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   const [payingBookingId, setPayingBookingId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
+
+  // Initialize or update welcome greeting when language changes
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 0 || (prev.length === 1 && prev[0].id === 'welcome')) {
+        return [
+          {
+            id: 'welcome',
+            role: 'assistant',
+            content: t('copilotGreeting'),
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          }
+        ];
+      }
+      return prev;
+    });
+  }, [language]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -252,121 +307,196 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
 
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
+    recognitionRef.current = recognition;
 
-    const langCodes: Record<string, string> = {
-      hi: 'hi-IN',
+    const langMap: Record<string, string> = {
       en: 'en-IN',
+      hi: 'hi-IN',
       ta: 'ta-IN',
       te: 'te-IN',
-      gu: 'gu-IN',
       mr: 'mr-IN',
+      gu: 'gu-IN',
       bn: 'bn-IN'
     };
-    recognition.lang = langCodes[language] || 'hi-IN';
 
-    recognition.onstart = () => setIsListening(true);
-    recognition.onend = () => setIsListening(false);
-    recognition.onerror = () => setIsListening(false);
+    recognition.lang = langMap[language] || 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = false;
 
-    recognition.onresult = (event: any) => {
-      let combinedTranscript = '';
-      for (let i = 0; i < event.results.length; i++) {
-        combinedTranscript += event.results[i][0].transcript + ' ';
-      }
-      const finalClean = combinedTranscript.trim();
-      if (finalClean) {
-        setInputQuery(finalClean);
-      }
-      // CRITICAL FIX: Do NOT auto-send! Let text remain in inputQuery for user review until Send button is clicked!
+    recognition.onstart = () => {
+      setIsListening(true);
     };
 
-    recognitionRef.current = recognition;
+    recognition.onresult = (event: any) => {
+      const speechText = event.results[0][0].transcript;
+      setInputQuery(speechText);
+      setIsListening(false);
+      handleSendMessage(speechText);
+    };
+
+    recognition.onerror = () => {
+      setIsListening(false);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
     try {
       recognition.start();
-      setIsListening(true);
-    } catch (err) {
-      console.warn('Speech start error', err);
+    } catch {
+      setIsListening(false);
     }
   };
 
-  const handleSendMessage = async (queryText?: string) => {
-    // If voice recognition is currently listening, stop it on send
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.stop();
-      } catch (e) {}
-    }
-    setIsListening(false);
+  const handleSendMessage = async (textToSend?: string) => {
+    const query = (textToSend || inputQuery).trim();
+    if (!query || isStreaming) return;
 
-    const textToSend = (queryText || inputQuery).trim();
-    if (!textToSend || isStreaming) return;
-
-    setInputQuery('');
     const userMsg: Message = {
       id: Date.now().toString(),
       role: 'user',
-      content: textToSend,
+      content: query,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
+
     setMessages((prev) => [...prev, userMsg]);
+    setInputQuery('');
     setIsStreaming(true);
-    setCurrentStepMsg('AI Agent reasoning...');
+    setCurrentStepMsg(language === 'hi' ? 'विश्लेषण किया जा रहा है...' : 'Analyzing railway request...');
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/chat?stream=false', {
+      const response = await fetch('http://127.0.0.1:8000/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          session_id: 'copilot_session_live',
-          query: textToSend,
+          session_id: 'copilot_' + (typeof window !== 'undefined' ? window.navigator.userAgent.slice(0, 10) : 'user'),
+          query: query,
           language: language
         })
       });
 
       if (!response.ok) {
-        throw new Error('Backend failed to respond.');
+        throw new Error('Backend error: ' + response.statusText);
       }
 
-      const resData = await response.json();
-      setIsStreaming(false);
-      setCurrentStepMsg('');
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let receivedAssistantMessage = false;
 
-      const assistantMsg: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: resData.text_response || 'सहायता उपलब्ध है।',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        cardType: resData.card_type,
-        cardData: resData.card_data
-      };
-      setMessages((prev) => [...prev, assistantMsg]);
+      if (reader) {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
 
-      // Immediate state sync if profile details were extracted/updated by agent
-      if (resData.card_type === 'INLINE_PROFILE_CARD' && resData.card_data) {
-        try {
-          localStorage.setItem('irctc_user_profile', JSON.stringify(resData.card_data));
-          window.dispatchEvent(new CustomEvent('PROFILE_UPDATED', { detail: resData.card_data }));
-        } catch {}
-      }
+          buffer += decoder.decode(value, { stream: true });
+          const blocks = buffer.split(/\r?\n\r?\n/);
+          buffer = blocks.pop() || '';
 
-      // Note: Only background autofill is dispatched; NO page navigation or modal popups over chat
-      if (resData.ui_actions && Array.isArray(resData.ui_actions)) {
-        window.dispatchEvent(new CustomEvent('COPILOT_UI_ACTIONS', { detail: resData.ui_actions }));
+          for (const block of blocks) {
+            const trimmed = block.trim();
+            if (!trimmed) continue;
+
+            const dataLines = trimmed
+              .split(/\r?\n/)
+              .filter((l) => l.startsWith('data:'))
+              .map((l) => l.replace(/^data:\s*/, ''));
+
+            if (dataLines.length > 0) {
+              const jsonStr = dataLines.join('\n');
+              try {
+                const event = JSON.parse(jsonStr);
+                if (event.step && event.message) {
+                  setCurrentStepMsg(event.message);
+                }
+
+                if (event.status === 'COMPLETED') {
+                  receivedAssistantMessage = true;
+                  const assistantMsg: Message = {
+                    id: (Date.now() + Math.random()).toString(),
+                    role: 'assistant',
+                    content: event.text_response || 'Request processed successfully.',
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    cardType: event.card_type,
+                    cardData: event.card_data
+                  };
+                  setMessages((prev) => [...prev, assistantMsg]);
+
+                  if (event.ui_actions && Array.isArray(event.ui_actions)) {
+                    for (const act of event.ui_actions) {
+                      if (act.action === 'FORM_AUTOFILL') {
+                        window.dispatchEvent(new CustomEvent('IRCTC_AUTOFILL_FORM', { detail: act.fields }));
+                      }
+                    }
+                  }
+                }
+              } catch (parseErr) {
+                console.error('SSE JSON parse error:', parseErr, jsonStr);
+              }
+            }
+          }
+        }
+
+        // Flush any remaining trailing event in buffer
+        if (buffer.trim()) {
+          const dataLines = buffer
+            .trim()
+            .split(/\r?\n/)
+            .filter((l) => l.startsWith('data:'))
+            .map((l) => l.replace(/^data:\s*/, ''));
+
+          if (dataLines.length > 0) {
+            try {
+              const event = JSON.parse(dataLines.join('\n'));
+              if (event.status === 'COMPLETED') {
+                receivedAssistantMessage = true;
+                const assistantMsg: Message = {
+                  id: (Date.now() + Math.random()).toString(),
+                  role: 'assistant',
+                  content: event.text_response || 'Request processed successfully.',
+                  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                  cardType: event.card_type,
+                  cardData: event.card_data
+                };
+                setMessages((prev) => [...prev, assistantMsg]);
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          }
+        }
+
+        if (!receivedAssistantMessage) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: (Date.now() + Math.random()).toString(),
+              role: 'assistant',
+              content: language === 'hi' 
+                ? 'अनुरोध संसाधित किया गया।' 
+                : 'Request processed. Please check live train schedule or seat availability.',
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            }
+          ]);
+        }
       }
     } catch (err: any) {
-      setIsStreaming(false);
-      setCurrentStepMsg('');
+      console.error('Chat error:', err);
       setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: (Date.now() + Math.random()).toString(),
           role: 'assistant',
-          content: '⚠️ क्षमा करें, सेवा अभी उपलब्ध नहीं है। कृपया पुनः प्रयास करें।',
+          content: language === 'hi'
+            ? 'सर्वर से कनेक्ट करने में त्रुटि। कृपया पुनः प्रयास करें।'
+            : 'Could not connect to railway server. Please verify backend is running.',
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
+    } finally {
+      setIsStreaming(false);
+      setCurrentStepMsg('');
     }
   };
 
@@ -378,8 +508,8 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
     setUploadingDoc(true);
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('document_type', 'CONCESSION_PROOF');
-    formData.append('passenger_name', 'Passenger');
+    formData.append('document_type', 'CONCESSION_ID');
+    formData.append('passenger_name', 'Senior Citizen');
 
     try {
       const res = await fetch('http://127.0.0.1:8000/api/upload/document', {
@@ -387,18 +517,15 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
         body: formData
       });
       if (res.ok) {
-        const data = await res.json();
-        setUploadedDocName(data.filename || file.name);
+        setUploadedDocName(file.name);
         setUploadingDoc(false);
-        // Inform the AI copilot that document is attached
-        handleSendMessage('मैंने रियायत प्रमाण पत्र अपलोड कर दिया है। कृपया टिकट तैयार करें।');
+        handleSendMessage(language === 'hi' ? `मैंने प्रमाण पत्र (${file.name}) अपलोड कर दिया है।` : `I have uploaded the certificate (${file.name}).`);
       } else {
-        alert('दस्तावेज़ अपलोड विफल रहा। कृपया पुनः प्रयास करें।');
+        alert('Upload failed.');
         setUploadingDoc(false);
       }
-    } catch (err) {
-      console.error(err);
-      alert('अपलोड त्रुटि।');
+    } catch {
+      alert('Upload error.');
       setUploadingDoc(false);
     }
   };
@@ -408,7 +535,6 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
     setPayingBookingId(cardData.booking_id);
 
     try {
-      // 1. Create order on backend
       const orderRes = await fetch('http://127.0.0.1:8000/api/payment/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -426,9 +552,7 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
         })
       });
 
-      if (!orderRes.ok) {
-        throw new Error('Order creation failed');
-      }
+      if (!orderRes.ok) throw new Error('Order creation failed');
 
       const orderData = await orderRes.json();
       const razorpayKey = orderData.key_id || 'rzp_test_fllYL7w4K3aJOZ';
@@ -445,14 +569,11 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
           })
         });
 
-        if (!verifyRes.ok) {
-          throw new Error('Payment verification failed');
-        }
+        if (!verifyRes.ok) throw new Error('Payment verification failed');
 
         const verifyData = await verifyRes.json();
         setPayingBookingId(null);
 
-        // Update the message inline to confirmed booking card!
         setMessages((prev) =>
           prev.map((m) =>
             m.id === msgId
@@ -494,7 +615,6 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
         rzp.open();
         setPayingBookingId(null);
       } else {
-        // Fallback test mode
         await executeVerification('pay_TEST_' + Date.now(), 'demo_signature_ok');
       }
     } catch (err: any) {
@@ -504,69 +624,81 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
   };
 
   return (
-    <aside className={`copilot-drawer ${isOpen ? '' : 'closed'}`}>
+    <aside className={`copilot-drawer ${isOpen ? '' : 'closed'}`} aria-label="IRCTC Saarthi Copilot Drawer">
       {/* Header */}
       <div className="copilot-header">
         <div className="copilot-title">
-          <span>🤖</span>
+          <Bot size={20} className="text-amber-400" />
           <div>
-            <div>IRCTC सारथी (Saarthi)</div>
+            <div style={{ fontWeight: 800 }}>{t('copilotDrawerTitle')}</div>
             <div style={{ fontSize: '11px', color: '#93c5fd', fontWeight: 600 }}>
-              Autonomous 8-Agent Swarm (In-Chat Booking)
+              {t('copilotDrawerSubtitle')}
             </div>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <select
             value={language}
-            onChange={(e) => onLanguageChange(e.target.value)}
-            style={{ fontSize: '11px', padding: '3px 6px', borderRadius: '4px', background: '#082b5e', color: '#fff', border: '1px solid #93c5fd' }}
+            onChange={(e) => {
+              const newL = e.target.value as LanguageCode;
+              setLanguage(newL);
+              if (onLanguageChange) onLanguageChange(newL);
+            }}
+            className="copilot-lang-select"
+            aria-label="Copilot Language"
           >
-            <option value="hi">हिन्दी</option>
             <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
             <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
             <option value="mr">मराठी</option>
             <option value="gu">ગુજરાતી</option>
             <option value="bn">বাংলা</option>
-            <option value="te">తెలుగు</option>
           </select>
-          <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#ffffff', fontSize: '20px', cursor: 'pointer' }}>
-            ✕
+          <button 
+            onClick={onClose} 
+            className="copilot-close-btn"
+            title="Close Drawer"
+            aria-label="Close Drawer"
+          >
+            <X size={18} />
           </button>
         </div>
       </div>
 
       {/* Quick Prompt Chips */}
-      <div style={{ padding: '8px 12px', background: '#e2e8f0', display: 'flex', gap: '6px', overflowX: 'auto', fontSize: '11px', whiteSpace: 'nowrap' }}>
+      <div className="copilot-quick-chips">
         <button
-          onClick={() => handleSendMessage(language === 'ta' ? 'மும்பையிலிருந்து சென்னை செல்ல வேண்டும்' : 'मुंबई से दिल्ली की ट्रेनें')}
-          style={{ background: '#fff', border: '1px solid #cbd5e1', padding: '4px 8px', borderRadius: '12px', cursor: 'pointer', fontWeight: 600 }}
+          type="button"
+          onClick={() => handleSendMessage(language === 'hi' ? 'मुंबई से दिल्ली की ट्रेनें' : 'Trains from Mumbai to Delhi')}
+          className="prompt-chip"
         >
-          🚆 {language === 'ta' ? 'மும்பை ➔ சென்னை' : 'मुंबई ➔ दिल्ली'}
+          <Train size={12} className="text-blue-600" />
+          <span>{t('quickChipMumbaiDelhi')}</span>
         </button>
         <button
+          type="button"
           onClick={() => handleSendMessage('12951 status')}
-          style={{ background: '#fff', border: '1px solid #cbd5e1', padding: '4px 8px', borderRadius: '12px', cursor: 'pointer', fontWeight: 600 }}
+          className="prompt-chip"
         >
-          📍 #12951 Live GPS
+          <Radio size={12} className="text-emerald-600" />
+          <span>{t('quickChipLiveGps')}</span>
         </button>
         <button
+          type="button"
           onClick={() => handleSendMessage('PNR 4522988041')}
-          style={{ background: '#fff', border: '1px solid #cbd5e1', padding: '4px 8px', borderRadius: '12px', cursor: 'pointer', fontWeight: 600 }}
+          className="prompt-chip"
         >
-          📋 PNR Status
+          <Search size={12} className="text-amber-600" />
+          <span>{t('quickChipPnr')}</span>
         </button>
         <button
-          onClick={() => handleSendMessage('Senior citizen concession proof')}
-          style={{ background: '#fff', border: '1px solid #cbd5e1', padding: '4px 8px', borderRadius: '12px', cursor: 'pointer', fontWeight: 600 }}
+          type="button"
+          onClick={() => handleSendMessage(language === 'hi' ? 'मुझे अपनी डिटेल्स अपडेट करनी है' : 'I want to update my profile details')}
+          className="prompt-chip chip-highlight"
         >
-          📎 रियायत अपलोड
-        </button>
-        <button
-          onClick={() => handleSendMessage('मुझे अपनी डिटेल्स अपडेट करनी है')}
-          style={{ background: '#eff6ff', border: '1px solid #93c5fd', padding: '4px 8px', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, color: '#1e40af' }}
-        >
-          👤 प्रोफ़ाइल / विवरण बदलें
+          <User size={12} className="text-blue-700" />
+          <span>{t('btnEditProfile')}</span>
         </button>
       </div>
 
@@ -578,24 +710,26 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
 
             {/* 1. INLINE TRAIN SELECTION CARD */}
             {(m.cardType === 'INLINE_TRAIN_SELECTION' || m.cardType === 'TRAIN_SEARCH_RESULTS') && m.cardData && (
-              <div style={{ marginTop: '10px', background: '#ffffff', borderRadius: '8px', padding: '10px', border: '1px solid #cbd5e1', color: '#1e293b' }}>
+              <div className="inline-action-card">
                 <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 700, marginBottom: '6px' }}>
-                  उपलब्ध ट्रेनें ({m.cardData.source_station} ➔ {m.cardData.destination_station}):
+                  {language === 'hi' ? `उपलब्ध ट्रेनें (${m.cardData.source_station} ➔ ${m.cardData.destination_station}):` : `Available Trains (${m.cardData.source_station} to ${m.cardData.destination_station}):`}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   {(m.cardData.trains || []).slice(0, 3).map((t: any, tIdx: number) => (
                     <div key={tIdx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', padding: '6px 10px', borderRadius: '6px', border: '1px solid #e2e8f0', fontSize: '12px' }}>
                       <div>
                         <strong>#{t.train_number}</strong> {t.train_name}
-                        <div style={{ fontSize: '10px', color: '#64748b' }}>
-                          ⏰ {t.departure_time} ➔ {t.arrival_time} ({t.duration})
+                        <div style={{ fontSize: '10px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                          <Clock size={10} />
+                          <span>{t.departure_time} to {t.arrival_time} ({t.duration})</span>
                         </div>
                       </div>
                       <button
-                        onClick={() => handleSendMessage(`ट्रेन #${t.train_number} (${t.train_name}) बुक करें`)}
-                        style={{ background: '#213d77', color: '#fff', border: 'none', padding: '4px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                        onClick={() => handleSendMessage(language === 'hi' ? `ट्रेन #${t.train_number} (${t.train_name}) बुक करें` : `Book train #${t.train_number} (${t.train_name})`)}
+                        style={{ background: '#213d77', color: '#fff', border: 'none', padding: '5px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                       >
-                        चुनें ➔
+                        <CheckCircle2 size={12} />
+                        <span>{language === 'hi' ? 'चुनें' : 'Select'}</span>
                       </button>
                     </div>
                   ))}
@@ -606,20 +740,32 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
             {/* 2. INLINE CONCESSION / DOCUMENT DROP CARD */}
             {(m.cardType === 'INLINE_DOCUMENT_DROP' || m.cardType === 'DOCUMENT_DROP_REQUEST') && (
               <div style={{ marginTop: '10px', background: '#f0fdf4', borderRadius: '8px', padding: '12px', border: '1.5px dashed #22c55e', color: '#166534' }}>
-                <div style={{ fontSize: '12px', fontWeight: 800, marginBottom: '4px' }}>
-                  📎 रियायत प्रमाण पत्र / आधार कार्ड अपलोड (In-Chat Drop Tool)
+                <div style={{ fontSize: '12px', fontWeight: 800, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <FileText size={14} />
+                  <span>{language === 'hi' ? 'रियायत प्रमाण पत्र अपलोड' : 'Concession Document Upload'}</span>
                 </div>
                 <div style={{ fontSize: '11px', color: '#15803d', marginBottom: '8px' }}>
-                  वरिष्ठ नागरिक या दिव्यांगजन छूट के लिए अपना दस्तावेज़ चुनें (PDF, JPG, PNG):
+                  {language === 'hi' ? 'छूट के लिए अपना दस्तावेज़ चुनें (PDF, JPG, PNG):' : 'Upload ID or certificate proof for Senior Citizen / Divyangjan concession:'}
                 </div>
 
                 {uploadedDocName ? (
-                  <div style={{ background: '#dcfce7', padding: '6px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, color: '#15803d' }}>
-                    ✅ दस्तावेज़ संलग्न: {uploadedDocName}
+                  <div style={{ background: '#dcfce7', padding: '6px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, color: '#15803d', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <CheckCircle2 size={13} />
+                    <span>{uploadedDocName}</span>
                   </div>
                 ) : (
-                  <label style={{ display: 'inline-block', background: '#16a34a', color: '#fff', padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>
-                    {uploadingDoc ? '⏳ अपलोड हो रहा है...' : '📁 दस्तावेज़ चुनें व जोड़ें'}
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#16a34a', color: '#fff', padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}>
+                    {uploadingDoc ? (
+                      <>
+                        <Loader2 size={12} className="animate-spin" />
+                        <span>{language === 'hi' ? 'अपलोड हो रहा है...' : 'Uploading...'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload size={12} />
+                        <span>{language === 'hi' ? 'दस्तावेज़ चुनें व जोड़ें' : 'Choose Document'}</span>
+                      </>
+                    )}
                     <input
                       type="file"
                       accept=".pdf,image/*"
@@ -636,8 +782,9 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
             {m.cardType === 'INLINE_CHECKOUT_CARD' && m.cardData && (
               <div style={{ marginTop: '10px', background: '#ffffff', borderRadius: '8px', padding: '12px', border: '2px solid #213d77', color: '#1e293b' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '6px', marginBottom: '8px' }}>
-                  <div style={{ fontSize: '13px', fontWeight: 800, color: '#213d77' }}>
-                    🎫 आरक्षण सारांश (Booking Ready)
+                  <div style={{ fontSize: '13px', fontWeight: 800, color: '#213d77', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Ticket size={14} />
+                    <span>{language === 'hi' ? 'आरक्षण सारांश (भुगतान हेतु तैयार)' : 'Reservation Summary (Ready)'}</span>
                   </div>
                   <div style={{ fontSize: '11px', fontWeight: 700, background: '#fef3c7', color: '#b45309', padding: '2px 6px', borderRadius: '4px' }}>
                     {m.cardData.travel_class || '3A'} | {m.cardData.quota || 'GN'}
@@ -645,15 +792,15 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
                 </div>
 
                 <div style={{ fontSize: '11px', color: '#475569', display: 'flex', flexDirection: 'column', gap: '3px', marginBottom: '8px' }}>
-                  <div><strong>ट्रेन:</strong> #{m.cardData.train_number} - {m.cardData.train_name}</div>
-                  <div><strong>मार्ग:</strong> {m.cardData.source} ➔ {m.cardData.destination}</div>
-                  <div><strong>यात्रा तिथि:</strong> {m.cardData.journey_date}</div>
+                  <div><strong>{language === 'hi' ? 'ट्रेन:' : 'Train:'}</strong> #{m.cardData.train_number} - {m.cardData.train_name}</div>
+                  <div><strong>{language === 'hi' ? 'मार्ग:' : 'Route:'}</strong> {m.cardData.source} to {m.cardData.destination}</div>
+                  <div><strong>{language === 'hi' ? 'यात्रा तिथि:' : 'Date:'}</strong> {m.cardData.journey_date}</div>
                   <div>
-                    <strong>यात्री:</strong>{' '}
+                    <strong>{language === 'hi' ? 'यात्री:' : 'Passengers:'}</strong>{' '}
                     {m.cardData.passengers?.map((p: any) => `${p.name} (${p.age}/${p.gender}, ${p.berth_preference || 'LB'})`).join(', ')}
                   </div>
                   <div style={{ fontSize: '14px', fontWeight: 900, color: '#047857', marginTop: '4px' }}>
-                    कुल किराया: ₹{m.cardData.total_fare}
+                    {language === 'hi' ? 'कुल किराया:' : 'Total Fare:'} ₹{m.cardData.total_fare}
                   </div>
                 </div>
 
@@ -676,7 +823,17 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
                     gap: '6px'
                   }}
                 >
-                  {payingBookingId === m.cardData.booking_id ? '⏳ भुगतान सत्यापित हो रहा है...' : `💳 ₹${m.cardData.total_fare} का भुगतान करें (Razorpay In-App)`}
+                  {payingBookingId === m.cardData.booking_id ? (
+                    <>
+                      <Loader2 size={13} className="animate-spin" />
+                      <span>{language === 'hi' ? 'सत्यापित हो रहा है...' : 'Verifying Payment...'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard size={13} />
+                      <span>{language === 'hi' ? `₹${m.cardData.total_fare} का भुगतान करें (Razorpay)` : `Pay ₹${m.cardData.total_fare} via Razorpay`}</span>
+                    </>
+                  )}
                 </button>
               </div>
             )}
@@ -684,31 +841,36 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
             {/* 4. INLINE BOOKING CONFIRMED CARD */}
             {m.cardType === 'INLINE_BOOKING_CONFIRMED' && m.cardData && (
               <div style={{ marginTop: '10px', background: '#ecfdf5', borderRadius: '8px', padding: '12px', border: '1.5px solid #10b981', color: '#065f46' }}>
-                <div style={{ fontSize: '13px', fontWeight: 900, marginBottom: '6px' }}>
-                  ✅ टिकट सफलतापूर्वक बुक हो गया! (Booking Confirmed)
+                <div style={{ fontSize: '13px', fontWeight: 900, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <CheckCircle2 size={15} style={{ color: '#059669' }} />
+                  <span>{language === 'hi' ? 'टिकट सफलतापूर्वक बुक हो गया!' : 'Ticket Confirmed Successfully!'}</span>
                 </div>
                 <div style={{ fontSize: '11px', display: 'flex', flexDirection: 'column', gap: '3px', marginBottom: '10px' }}>
-                  <div><strong>10-अंकीय PNR:</strong> <span style={{ letterSpacing: '1px', fontWeight: 900, color: '#047857' }}>{m.cardData.pnr_number}</span></div>
-                  <div><strong>कोच / बर्थ:</strong> {m.cardData.coach}-{m.cardData.berth}</div>
-                  <div><strong>ट्रेन:</strong> #{m.cardData.train_number} ({m.cardData.source} ➔ {m.cardData.destination})</div>
-                  <div><strong>स्थिति:</strong> CNF / CONFIRMED (PAID)</div>
+                  <div><strong>10-Digit PNR:</strong> <span style={{ letterSpacing: '1px', fontWeight: 900, color: '#047857' }}>{m.cardData.pnr_number}</span></div>
+                  <div><strong>Coach / Berth:</strong> {m.cardData.coach}-{m.cardData.berth}</div>
+                  <div><strong>Train:</strong> #{m.cardData.train_number} ({m.cardData.source} to {m.cardData.destination})</div>
+                  <div><strong>Status:</strong> CNF / CONFIRMED (PAID)</div>
                 </div>
 
                 <Link
                   href={`/bookings/${m.cardData.pnr_number}`}
                   style={{
-                    display: 'block',
-                    textAlign: 'center',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
                     background: '#213d77',
                     color: '#ffffff',
-                    padding: '7px 12px',
+                    padding: '8px 12px',
                     borderRadius: '6px',
                     fontSize: '11px',
                     fontWeight: 800,
                     textDecoration: 'none'
                   }}
                 >
-                  📄 आधिकारिक ई-टिकट (ERS) देखें व प्रिंट करें ➔
+                  <FileText size={13} />
+                  <span>{language === 'hi' ? 'आधिकारिक ई-टिकट (ERS) देखें व प्रिंट करें' : 'View & Print Official E-Ticket (ERS)'}</span>
+                  <ArrowRight size={13} />
                 </Link>
               </div>
             )}
@@ -723,7 +885,9 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
                     {
                       id: Date.now().toString(),
                       role: 'assistant',
-                      content: `✅ आपकी प्रोफ़ाइल सफलतापूर्वक सुरक्षित कर ली गई है (${savedData.full_name}, ${savedData.age} वर्ष, ${savedData.berth_preference || 'LB'} बर्थ)।`,
+                      content: language === 'hi' 
+                        ? `आपकी प्रोफ़ाइल सुरक्षित कर ली गई है (${savedData.full_name}, ${savedData.age} वर्ष, ${savedData.berth_preference || 'LB'} बर्थ)।`
+                        : `Your profile has been saved successfully (${savedData.full_name}, ${savedData.age} yrs, ${savedData.berth_preference || 'LB'}).`,
                       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                     }
                   ]);
@@ -734,12 +898,13 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
             {/* 6. AWAITING PASSENGERS ACTION BAR */}
             {m.cardType === 'AWAITING_PASSENGERS_PROMPT' && m.cardData && (
               <div style={{ marginTop: '10px', background: '#f8fafc', borderRadius: '8px', padding: '10px', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '11px', color: '#475569', marginBottom: '8px', fontWeight: 700 }}>
-                  ⚡ त्वरित विकल्प (Quick Actions):
+                <div style={{ fontSize: '11px', color: '#475569', marginBottom: '8px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                  <Zap size={13} className="text-amber-500" />
+                  <span>{t('quickActionsLabel')}</span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   <button
-                    onClick={() => handleSendMessage('हाँ, मेरे लिए बुक करो')}
+                    onClick={() => handleSendMessage(language === 'hi' ? 'हाँ, मेरे लिए बुक करो' : 'Yes, book ticket for me')}
                     style={{
                       background: '#213d77',
                       color: '#ffffff',
@@ -748,13 +913,17 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
                       borderRadius: '4px',
                       fontSize: '11px',
                       fontWeight: 700,
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px'
                     }}
                   >
-                    👤 मेरे लिए बुक करें (Use My Profile)
+                    <UserCheck size={12} />
+                    <span>{t('btnBookForMe')}</span>
                   </button>
                   <button
-                    onClick={() => handleSendMessage('मुझे अपनी डिटेल्स अपडेट करनी है')}
+                    onClick={() => handleSendMessage(language === 'hi' ? 'मुझे अपनी डिटेल्स अपडेट करनी है' : 'I want to update my profile details')}
                     style={{
                       background: '#ffffff',
                       color: '#213d77',
@@ -763,10 +932,14 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
                       borderRadius: '4px',
                       fontSize: '11px',
                       fontWeight: 700,
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px'
                     }}
                   >
-                    ✏️ प्रोफ़ाइल विवरण बदलें
+                    <Edit3 size={12} />
+                    <span>{t('btnEditProfile')}</span>
                   </button>
                 </div>
               </div>
@@ -779,8 +952,9 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
         ))}
 
         {isStreaming && (
-          <div style={{ alignSelf: 'flex-start', background: '#f1f5f9', padding: '8px 12px', borderRadius: '8px', fontSize: '12px', color: '#213d77', fontWeight: 600 }}>
-            ⏳ {currentStepMsg}
+          <div style={{ alignSelf: 'flex-start', background: '#f1f5f9', padding: '8px 12px', borderRadius: '8px', fontSize: '12px', color: '#213d77', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <Loader2 size={13} className="animate-spin text-blue-700" />
+            <span>{currentStepMsg}</span>
           </div>
         )}
         <div ref={messagesEndRef} />
@@ -789,11 +963,13 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
       {/* Input Bar */}
       <div className="copilot-input-bar">
         <button
+          type="button"
           onClick={handleVoiceToggle}
           className={`voice-mic-btn ${isListening ? 'listening' : ''}`}
           title={isListening ? 'Listening... click to stop' : 'Click to Speak'}
+          aria-label="Voice input microphone"
         >
-          {isListening ? '🔴' : '🎙️'}
+          <Mic size={16} />
         </button>
 
         <input
@@ -801,16 +977,19 @@ export const MasterCopilotDrawer: React.FC<CopilotDrawerProps> = ({
           value={inputQuery}
           onChange={(e) => setInputQuery(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-          placeholder={language === 'ta' ? 'ரயில், PNR, அல்லது பயணியின் பெயர்...' : 'ट्रेन, PNR, या यात्री विवरण (उदा. राहुल, २८)...'}
+          placeholder={t('inputPlaceholder')}
           className="copilot-input"
+          aria-label="Chat query input"
         />
 
         <button
+          type="button"
           onClick={() => handleSendMessage()}
           disabled={!inputQuery.trim() || isStreaming}
-          style={{ background: '#213d77', color: '#fff', border: 'none', padding: '10px 14px', borderRadius: '6px', fontWeight: 700, cursor: 'pointer' }}
+          className="copilot-send-btn"
+          aria-label="Send query"
         >
-          ➔
+          <Send size={15} />
         </button>
       </div>
     </aside>

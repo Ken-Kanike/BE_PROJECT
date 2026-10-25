@@ -1,9 +1,24 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { 
+  Settings, 
+  User, 
+  RefreshCw, 
+  ShieldCheck, 
+  CheckCircle2, 
+  Save, 
+  Globe, 
+  Volume2, 
+  Activity, 
+  Loader2 
+} from 'lucide-react';
+import { useLanguage, LanguageCode } from '@/context/LanguageContext';
 
 export default function SettingsPage() {
-  const [selectedLang, setSelectedLang] = useState('hi');
+  const { language, setLanguage } = useLanguage();
+  const isHi = language === 'hi';
+
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [healthStatus, setHealthStatus] = useState<any>(null);
   const [isLoadingHealth, setIsLoadingHealth] = useState(true);
@@ -25,19 +40,16 @@ export default function SettingsPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [saveSuccessMsg, setSaveSuccessMsg] = useState('');
 
-  // 1. Fetch User Profile with Cache-busting & localStorage sync
+  // 1. Fetch User Profile
   const fetchProfile = async () => {
     setIsRefreshing(true);
-    // Check localStorage first
     try {
       const local = localStorage.getItem('irctc_user_profile');
       if (local) {
         const parsed = JSON.parse(local);
         setProfile((prev) => ({ ...prev, ...parsed }));
       }
-    } catch (e) {
-      // ignore
-    }
+    } catch {}
 
     try {
       let res = await fetch('/api/profile', { cache: 'no-store' });
@@ -56,7 +68,7 @@ export default function SettingsPage() {
           localStorage.setItem('irctc_user_profile', JSON.stringify(loaded));
         }
       }
-    } catch (err) {
+    } catch {
       console.warn('Could not fetch backend profile, using local state');
     } finally {
       setIsRefreshing(false);
@@ -66,7 +78,6 @@ export default function SettingsPage() {
   useEffect(() => {
     fetchProfile();
 
-    // Listen for live updates from Copilot drawer
     const handleProfileUpdated = (e: any) => {
       if (e.detail) {
         setProfile((prev) => ({ ...prev, ...e.detail }));
@@ -76,31 +87,27 @@ export default function SettingsPage() {
     };
     window.addEventListener('PROFILE_UPDATED', handleProfileUpdated);
 
-    // 2. Health check
+    // Health check
     const checkHealth = async () => {
       try {
-        const res = await fetch('http://127.0.0.1:8000/api/health', { cache: 'no-store' });
+        const res = await fetch('http://127.0.0.1:8000/api/health');
         if (res.ok) {
           setHealthStatus(await res.json());
         }
-      } catch (err) {
-        setHealthStatus({ status: 'OFFLINE', error: 'Cannot connect to backend' });
+      } catch {
+        setHealthStatus({ status: 'OFFLINE' });
       } finally {
         setIsLoadingHealth(false);
       }
     };
     checkHealth();
 
-    return () => {
-      window.removeEventListener('PROFILE_UPDATED', handleProfileUpdated);
-    };
+    return () => window.removeEventListener('PROFILE_UPDATED', handleProfileUpdated);
   }, []);
 
   const handleProfileSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSavingProfile(true);
-    setSaveSuccessMsg('');
-
     try {
       let res = await fetch('/api/profile', {
         method: 'POST',
@@ -114,46 +121,46 @@ export default function SettingsPage() {
           body: JSON.stringify(profile)
         });
       }
-
       if (res.ok) {
         const data = await res.json();
         const savedData = { ...profile, ...(data.profile || {}) };
         setProfile(savedData);
         localStorage.setItem('irctc_user_profile', JSON.stringify(savedData));
         window.dispatchEvent(new CustomEvent('PROFILE_UPDATED', { detail: savedData }));
-        setSaveSuccessMsg('✅ आपकी प्रोफ़ाइल और यात्री विवरण डेटाबेस में सफलतापूर्वक सुरक्षित कर दिए गए हैं!');
+        setSaveSuccessMsg(isHi ? 'आपकी प्रोफ़ाइल और यात्री विवरण डेटाबेस में सुरक्षित कर दिए गए हैं।' : 'Your profile has been saved successfully in database.');
         setTimeout(() => setSaveSuccessMsg(''), 4000);
       } else {
-        alert('प्रोफ़ाइल सहेजने में विफल। कृपया पुनः प्रयास करें।');
+        alert(isHi ? 'प्रोफ़ाइल सहेजने में विफल। कृपया पुनः प्रयास करें।' : 'Failed to save profile. Please try again.');
       }
-    } catch (err) {
-      alert('सर्वर कनेक्टिविटी त्रुटि।');
+    } catch {
+      alert(isHi ? 'सर्वर कनेक्टिविटी त्रुटि।' : 'Server connection error.');
     } finally {
       setIsSavingProfile(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: '850px', margin: '28px auto', padding: '0 20px' }}>
+    <div style={{ maxWidth: '850px', margin: '28px auto', padding: '0 20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* Page Banner */}
-      <div className="irctc-card" style={{ background: '#213d77', color: '#fff', textAlign: 'center', padding: '24px' }}>
+      <div className="irctc-card" style={{ background: '#213d77', color: '#fff', textAlign: 'center', padding: '24px', borderRadius: '10px' }}>
         <h1 style={{ fontSize: '22px', fontWeight: 800, margin: 0 }}>
-          ⚙️ मेरी प्रोफ़ाइल व पोर्टल सेटिंग्स (User Profile & Settings)
+          {isHi ? 'मेरी प्रोफ़ाइल व पोर्टल सेटिंग्स' : 'User Profile & Portal Settings'}
         </h1>
         <p style={{ fontSize: '13px', color: '#93c5fd', marginTop: '6px' }}>
-          व्यक्तिगत यात्री विवरण, संपर्क जानकारी, भाषा एवं स्वायत्त AI प्राथमिकताएं
+          {isHi ? 'व्यक्तिगत यात्री विवरण, संपर्क जानकारी, भाषा एवं स्वायत्त AI प्राथमिकताएं' : 'Manage your passenger profile, contact info, language, and AI preferences'}
         </p>
       </div>
 
       {/* USER PROFILE SECTION */}
-      <div className="irctc-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', borderBottom: '2px solid #e2e8f0', paddingBottom: '10px' }}>
+      <div className="irctc-card" style={{ background: '#ffffff', borderRadius: '10px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', borderBottom: '2px solid #e2e8f0', paddingBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <h2 style={{ fontSize: '17px', fontWeight: 800, color: '#213d77', margin: 0 }}>
-              👤 प्राथमिक यात्री विवरण (My Profile & Passenger Details)
+            <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <User size={18} />
+              <span>{isHi ? 'प्राथमिक यात्री विवरण' : 'Primary Passenger Profile'}</span>
             </h2>
             <p style={{ fontSize: '12px', color: '#64748b', margin: '4px 0 0' }}>
-              यह विवरण टिकट आरक्षण व AI सारथी चैटबॉट द्वारा स्वतः उपयोग किया जाएगा।
+              {isHi ? 'यह विवरण टिकट आरक्षण व AI सारथी चैटबॉट द्वारा स्वतः उपयोग किया जाएगा।' : 'Auto-populated during conversational booking and one-click checkout.'}
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -164,25 +171,31 @@ export default function SettingsPage() {
               style={{
                 background: '#f1f5f9',
                 border: '1px solid #cbd5e1',
-                padding: '4px 10px',
+                padding: '6px 12px',
                 borderRadius: '4px',
                 fontSize: '11px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                color: '#334155'
+                color: '#334155',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px'
               }}
             >
-              {isRefreshing ? '⏳ लोड हो रहा है...' : '🔄 रीफ्रेश करें (Refresh)'}
+              <RefreshCw size={11} className={isRefreshing ? 'animate-spin' : ''} />
+              <span>{isHi ? 'रीफ्रेश' : 'Refresh'}</span>
             </button>
-            <span style={{ background: '#ecfdf5', color: '#047857', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 700 }}>
-              🔒 256-Bit SSL सुरक्षित
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#ecfdf5', color: '#047857', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 700 }}>
+              <ShieldCheck size={12} />
+              <span>{isHi ? '256-बिट सुरक्षित' : '256-Bit SSL'}</span>
             </span>
           </div>
         </div>
 
         {saveSuccessMsg && (
-          <div style={{ background: '#dcfce7', border: '1px solid #22c55e', color: '#15803d', padding: '10px 14px', borderRadius: '6px', fontSize: '13px', fontWeight: 700, marginBottom: '16px' }}>
-            {saveSuccessMsg}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#dcfce7', border: '1px solid #22c55e', color: '#15803d', padding: '10px 14px', borderRadius: '6px', fontSize: '13px', fontWeight: 700, marginBottom: '16px' }}>
+            <CheckCircle2 size={16} />
+            <span>{saveSuccessMsg}</span>
           </div>
         )}
 
@@ -191,22 +204,22 @@ export default function SettingsPage() {
             {/* Full Name */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                पूरा नाम (Full Name) *
+                {isHi ? 'पूरा नाम *' : 'Full Name *'}
               </label>
               <input
                 type="text"
                 required
                 value={profile.full_name}
                 onChange={(e) => setProfile({ ...profile, full_name: e.target.value })}
-                placeholder="उदा. राहुल शर्मा"
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
+                placeholder={isHi ? 'उदा. राहुल शर्मा' : 'e.g. Rahul Sharma'}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
               />
             </div>
 
             {/* Age */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                आयु (Age in Years) *
+                {isHi ? 'आयु (वर्ष) *' : 'Age (Years) *'}
               </label>
               <input
                 type="number"
@@ -215,30 +228,30 @@ export default function SettingsPage() {
                 required
                 value={profile.age}
                 onChange={(e) => setProfile({ ...profile, age: parseInt(e.target.value) || 25 })}
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
               />
             </div>
 
             {/* Gender */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                लिंग (Gender) *
+                {isHi ? 'लिंग *' : 'Gender *'}
               </label>
               <select
                 value={profile.gender}
                 onChange={(e) => setProfile({ ...profile, gender: e.target.value })}
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
               >
-                <option value="M">पुरुष (Male)</option>
-                <option value="F">महिला (Female)</option>
-                <option value="T">ट्रांसजेंडर (Other)</option>
+                <option value="M">{isHi ? 'पुरुष' : 'Male'}</option>
+                <option value="F">{isHi ? 'महिला' : 'Female'}</option>
+                <option value="T">{isHi ? 'अन्य' : 'Transgender'}</option>
               </select>
             </div>
 
             {/* Mobile Number */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                मोबाइल नंबर (Mobile Number) *
+                {isHi ? 'मोबाइल नंबर *' : 'Mobile Number *'}
               </label>
               <input
                 type="tel"
@@ -246,101 +259,87 @@ export default function SettingsPage() {
                 value={profile.mobile}
                 onChange={(e) => setProfile({ ...profile, mobile: e.target.value })}
                 placeholder="10-digit mobile"
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
               />
             </div>
 
             {/* Email Address */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                ईमेल आईडी (Email ID)
+                {isHi ? 'ईमेल आईडी' : 'Email Address'}
               </label>
               <input
                 type="email"
                 value={profile.email}
                 onChange={(e) => setProfile({ ...profile, email: e.target.value })}
                 placeholder="example@gmail.com"
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
               />
             </div>
 
             {/* Berth Preference */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                पसंदीदा बर्थ (Berth Preference)
+                {isHi ? 'पसंदीदा बर्थ' : 'Berth Preference'}
               </label>
               <select
                 value={profile.berth_preference}
                 onChange={(e) => setProfile({ ...profile, berth_preference: e.target.value })}
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
               >
-                <option value="LB">लोअर बर्थ (Lower Berth - LB)</option>
-                <option value="MB">मिडिल बर्थ (Middle Berth - MB)</option>
-                <option value="UB">अपर बर्थ (Upper Berth - UB)</option>
-                <option value="SL">साइड लोअर (Side Lower - SL)</option>
-                <option value="SU">साइड अपर (Side Upper - SU)</option>
+                <option value="LB">Lower Berth (LB)</option>
+                <option value="MB">Middle Berth (MB)</option>
+                <option value="UB">Upper Berth (UB)</option>
+                <option value="SL">Side Lower (SL)</option>
+                <option value="SU">Side Upper (SU)</option>
               </select>
             </div>
 
             {/* Food Preference */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                भोजन वरीयता (Food Preference)
+                {isHi ? 'भोजन वरीयता' : 'Meal Preference'}
               </label>
               <select
                 value={profile.food_preference}
                 onChange={(e) => setProfile({ ...profile, food_preference: e.target.value })}
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
               >
-                <option value="VEG">शाकाहारी (Veg Meal)</option>
-                <option value="NON_VEG">मांसाहारी (Non-Veg Meal)</option>
-                <option value="NONE">कोई भोजन नहीं (No Meal Required)</option>
+                <option value="VEG">{isHi ? 'शाकाहारी' : 'Vegetarian'}</option>
+                <option value="NON_VEG">{isHi ? 'मांसाहारी' : 'Non-Vegetarian'}</option>
+                <option value="NONE">{isHi ? 'भोजन नहीं' : 'No Meal'}</option>
               </select>
             </div>
 
             {/* Concession Category */}
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                रियायत श्रेणी (Concession Category)
+                {isHi ? 'रियायत श्रेणी' : 'Concession Category'}
               </label>
               <select
                 value={profile.concession_category}
                 onChange={(e) => setProfile({ ...profile, concession_category: e.target.value })}
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
+                style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', background: '#fff' }}
               >
-                <option value="GENERAL">सामान्य (General Quota)</option>
-                <option value="SENIOR_CITIZEN">वरिष्ठ नागरिक (Senior Citizen)</option>
-                <option value="DIVYANGJAN">दिव्यांगजन (Divyangjan Concession)</option>
-                <option value="STUDENT">छात्र रियायत (Student)</option>
+                <option value="GENERAL">{isHi ? 'सामान्य' : 'General Quota'}</option>
+                <option value="SENIOR_CITIZEN">{isHi ? 'वरिष्ठ नागरिक' : 'Senior Citizen'}</option>
+                <option value="DIVYANGJAN">{isHi ? 'दिव्यांगजन' : 'Divyangjan Concession'}</option>
+                <option value="STUDENT">{isHi ? 'छात्र रियायत' : 'Student Concession'}</option>
               </select>
-            </div>
-
-            {/* Aadhaar Number */}
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-                पहचान पत्र / आधार संख्या (ID Proof / Aadhaar)
-              </label>
-              <input
-                type="text"
-                value={profile.aadhaar_number}
-                onChange={(e) => setProfile({ ...profile, aadhaar_number: e.target.value })}
-                placeholder="XXXX-XXXX-1234"
-                style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none' }}
-              />
             </div>
           </div>
 
           {/* Full Postal Address */}
           <div style={{ marginTop: '14px' }}>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
-              स्थायी डाक पता (Permanent Address) *
+              {isHi ? 'स्थायी डाक पता *' : 'Postal Address *'}
             </label>
             <textarea
               rows={2}
               value={profile.address}
               onChange={(e) => setProfile({ ...profile, address: e.target.value })}
-              placeholder="मकान नंबर, गली, शहर, पिनकोड"
-              style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', resize: 'vertical' }}
+              placeholder={isHi ? 'मकान नंबर, गली, शहर, पिनकोड' : 'House number, street, city, pin code'}
+              style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px', outline: 'none', resize: 'vertical' }}
             />
           </div>
 
@@ -352,7 +351,7 @@ export default function SettingsPage() {
                 background: '#fb792b',
                 color: '#ffffff',
                 border: 'none',
-                padding: '10px 24px',
+                padding: '10px 22px',
                 borderRadius: '6px',
                 fontWeight: 800,
                 fontSize: '13px',
@@ -362,88 +361,120 @@ export default function SettingsPage() {
                 gap: '8px'
               }}
             >
-              {isSavingProfile ? '⏳ सहेजा जा रहा है...' : '💾 प्रोफ़ाइल सुरक्षित करें (Save Profile)'}
+              {isSavingProfile ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" />
+                  <span>{isHi ? 'सहेजा जा रहा है...' : 'Saving...'}</span>
+                </>
+              ) : (
+                <>
+                  <Save size={14} />
+                  <span>{isHi ? 'प्रोफ़ाइल सुरक्षित करें' : 'Save Profile Details'}</span>
+                </>
+              )}
             </button>
           </div>
         </form>
       </div>
 
       {/* LANGUAGE PREFERENCE SECTION */}
-      <div className="irctc-card">
-        <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', marginBottom: '14px' }}>
-          भाषा प्राथमिकता (Language Preference)
+      <div className="irctc-card" style={{ background: '#ffffff', borderRadius: '10px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Globe size={18} />
+          <span>{isHi ? 'पोर्टल भाषा प्राथमिकता' : 'Portal Language Preference'}</span>
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
           {[
-            { code: 'hi', label: 'हिन्दी (Hindi)' },
             { code: 'en', label: 'English' },
+            { code: 'hi', label: 'हिन्दी (Hindi)' },
             { code: 'ta', label: 'தமிழ் (Tamil)' },
+            { code: 'te', label: 'తెలుగు (Telugu)' },
             { code: 'mr', label: 'मराठी (Marathi)' },
             { code: 'gu', label: 'ગુજરાતી (Gujarati)' },
-            { code: 'bn', label: 'বাংলা (Bengali)' },
-            { code: 'te', label: 'తెలుగు (Telugu)' }
+            { code: 'bn', label: 'বাংলা (Bengali)' }
           ].map((lang) => (
             <button
               key={lang.code}
-              onClick={() => setSelectedLang(lang.code)}
+              type="button"
+              onClick={() => setLanguage(lang.code as LanguageCode)}
               style={{
-                background: selectedLang === lang.code ? '#eff6ff' : '#ffffff',
-                border: selectedLang === lang.code ? '2px solid #213d77' : '1px solid #cbd5e1',
-                padding: '12px',
+                background: language === lang.code ? '#eff6ff' : '#ffffff',
+                border: language === lang.code ? '2px solid #213d77' : '1px solid #cbd5e1',
+                padding: '12px 14px',
                 borderRadius: '6px',
                 fontWeight: 700,
                 fontSize: '13px',
                 cursor: 'pointer',
-                color: selectedLang === lang.code ? '#213d77' : '#475569',
-                textAlign: 'left'
+                color: language === lang.code ? '#213d77' : '#475569',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between'
               }}
             >
-              {selectedLang === lang.code ? '✓ ' : ''}{lang.label}
+              <span>{lang.label}</span>
+              {language === lang.code && <CheckCircle2 size={16} className="text-blue-700" />}
             </button>
           ))}
         </div>
       </div>
 
       {/* VOICE ASSISTANCE SECTION */}
-      <div className="irctc-card">
-        <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', marginBottom: '14px' }}>
-          ऑडियो व वॉइस सेटिंग्स (Voice Assistance)
+      <div className="irctc-card" style={{ background: '#ffffff', borderRadius: '10px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Volume2 size={18} />
+          <span>{isHi ? 'ऑडियो व वॉइस सेटिंग्स' : 'Voice Assistance Settings'}</span>
         </h2>
         <label style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
           <input
             type="checkbox"
             checked={voiceEnabled}
             onChange={(e) => setVoiceEnabled(e.target.checked)}
-            style={{ width: '18px', height: '18px' }}
+            style={{ width: '18px', height: '18px', accentColor: '#213d77' }}
           />
-          <span>ऑटो वॉइस रिस्पांस सक्षम करें (Enable Voice Speech Feedback in native language)</span>
+          <span>{isHi ? 'ऑटो वॉइस रिस्पांस सक्षम करें' : 'Enable voice speech recognition and audio guidance'}</span>
         </label>
       </div>
 
       {/* SYSTEM DIAGNOSTICS */}
-      <div className="irctc-card">
-        <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', marginBottom: '14px' }}>
-          सिस्टम डायग्नोस्टिक्स (System Diagnostics)
+      <div className="irctc-card" style={{ background: '#ffffff', borderRadius: '10px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#213d77', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Activity size={18} />
+          <span>{isHi ? 'सिस्टम डायग्नोस्टिक्स व स्वास्थ्य' : 'System Telemetry & Health'}</span>
         </h2>
         {isLoadingHealth ? (
-          <div>⏳ सिस्टम स्थिति जांची जा रही है...</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#64748b' }}>
+            <Loader2 size={16} className="animate-spin text-blue-700" />
+            <span>Checking system health...</span>
+          </div>
         ) : healthStatus ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', background: '#f8fafc', borderRadius: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
               <span>Multi-Agent Swarm Backend:</span>
-              <strong style={{ color: '#16a34a' }}>✅ {healthStatus.status || 'ONLINE'}</strong>
+              <span style={{ color: '#16a34a', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <CheckCircle2 size={14} />
+                <span>{healthStatus.status || 'ONLINE'}</span>
+              </span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', background: '#f8fafc', borderRadius: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
               <span>RailRadar 2026 Live Telemetry API:</span>
-              <strong style={{ color: '#16a34a' }}>✅ CONNECTED</strong>
+              <span style={{ color: '#16a34a', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <CheckCircle2 size={14} />
+                <span>CONNECTED</span>
+              </span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', background: '#f8fafc', borderRadius: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
               <span>Razorpay Payment Gateway:</span>
-              <strong style={{ color: '#16a34a' }}>✅ READY (Test Mode)</strong>
+              <span style={{ color: '#16a34a', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <CheckCircle2 size={14} />
+                <span>READY (Test Mode)</span>
+              </span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', background: '#f8fafc', borderRadius: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', background: '#f8fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
               <span>User Profile & Persistence DB:</span>
-              <strong style={{ color: '#16a34a' }}>✅ CONNECTED (SQLite)</strong>
+              <span style={{ color: '#16a34a', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <CheckCircle2 size={14} />
+                <span>CONNECTED (SQLite / Supabase)</span>
+              </span>
             </div>
           </div>
         ) : null}

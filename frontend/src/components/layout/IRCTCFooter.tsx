@@ -2,48 +2,107 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { ShieldCheck, CreditCard, Radio, Landmark, ArrowRight } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const IRCTCFooter: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
-    <footer style={{ background: '#082b5e', color: '#cbd5e1', padding: '32px 24px 20px', marginTop: 'auto', borderTop: '4px solid #fb792b' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px', fontSize: '13px' }}>
+    <footer className="irctc-footer-wrapper">
+      <div className="irctc-footer-container">
+        {/* Col 1: About & Logo */}
         <div>
-          <div style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', marginBottom: '12px' }}>
-            IRCTC Autonomous AI Portal
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+            <Image
+              src="/irctc-logo.svg"
+              alt="IRCTC Logo"
+              width={38}
+              height={44}
+              style={{ filter: 'brightness(0) invert(1)' }}
+            />
+            <div>
+              <div style={{ fontSize: '16px', fontWeight: 900, color: '#ffffff', letterSpacing: '0.5px' }}>
+                {t('portalTitle')}
+              </div>
+              <div style={{ fontSize: '11px', color: '#93c5fd', fontWeight: 600 }}>
+                {t('govTitle')}
+              </div>
+            </div>
           </div>
-          <p style={{ lineHeight: 1.6, color: '#94a3b8' }}>
-            Official Next-Gen Multilingual Indian Railways Assistant powered by fine-tuned TinyLlama LoRA SLM, RailRadar 2026 telemetry, and In-App Razorpay Reservations.
+          <p style={{ lineHeight: 1.6, color: '#94a3b8', fontSize: '12px' }}>
+            {t('footerAboutDesc')}
           </p>
         </div>
 
+        {/* Col 2: Quick Links */}
         <div>
-          <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff', marginBottom: '10px' }}>
-            त्वरित लिंक (Quick Links)
+          <div className="footer-col-title">
+            {t('footerQuickLinks')}
           </div>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <li><Link href="/trains" style={{ color: '#93c5fd' }}>• Train Search & Seat Availability</Link></li>
-            <li><Link href="/pnr" style={{ color: '#93c5fd' }}>• 10-Digit PNR & RAC Confirmation</Link></li>
-            <li><Link href="/live" style={{ color: '#93c5fd' }}>• Live GPS Train Running Status</Link></li>
-            <li><Link href="/stations" style={{ color: '#93c5fd' }}>• Station Live Departure Boards</Link></li>
-            <li><Link href="/bookings" style={{ color: '#93c5fd' }}>• Download Electronic Reservation Slip</Link></li>
+          <ul className="footer-links-list">
+            <li>
+              <Link href="/trains">
+                <ArrowRight size={13} />
+                <span>{t('navTrains')}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/pnr">
+                <ArrowRight size={13} />
+                <span>{t('navPnr')}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/live">
+                <ArrowRight size={13} />
+                <span>{t('navLive')}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/stations">
+                <ArrowRight size={13} />
+                <span>{t('navStations')}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/bookings">
+                <ArrowRight size={13} />
+                <span>{t('navBookings')}</span>
+              </Link>
+            </li>
           </ul>
         </div>
 
+        {/* Col 3: Security & Certifications */}
         <div>
-          <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff', marginBottom: '10px' }}>
-            सुरक्षा व प्रमाणन (Security & Partners)
+          <div className="footer-col-title">
+            {t('footerSecurity')}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', color: '#94a3b8' }}>
-            <span>🔒 256-Bit SSL Encrypted Booking</span>
-            <span>💳 Razorpay Verified Payment Gateway</span>
-            <span>🛰️ RailRadar 2026 Real-Time PRS Telemetry</span>
-            <span>🇮🇳 Indian Railways Official Guidelines Compliant</span>
+          <div className="footer-security-badges">
+            <div className="security-item">
+              <ShieldCheck size={16} style={{ color: '#34d399' }} />
+              <span>{t('sslSecured')}</span>
+            </div>
+            <div className="security-item">
+              <CreditCard size={16} style={{ color: '#60a5fa' }} />
+              <span>{t('pciDssCertified')}</span>
+            </div>
+            <div className="security-item">
+              <Radio size={16} style={{ color: '#fbbf24' }} />
+              <span>{t('telemetryActive')}</span>
+            </div>
+            <div className="security-item">
+              <Landmark size={16} style={{ color: '#a78bfa' }} />
+              <span>{t('crisCompliant')}</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div style={{ maxWidth: '1200px', margin: '24px auto 0', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '16px', textAlign: 'center', fontSize: '11px', color: '#64748b' }}>
-        Copyright © 2026 Indian Railway Catering and Tourism Corporation Ltd. All Rights Reserved. Designed for Smart Mobility.
+      <div className="footer-bottom-bar">
+        <span>{t('footerCopyright')}</span>
       </div>
     </footer>
   );

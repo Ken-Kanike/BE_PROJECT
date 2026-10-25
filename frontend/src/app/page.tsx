@@ -3,20 +3,52 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { 
+  Train, 
+  Search, 
+  BarChart3, 
+  ArrowLeftRight, 
+  ArrowRight, 
+  Calendar, 
+  MapPin, 
+  Radio, 
+  ClipboardList, 
+  Landmark, 
+  Ticket, 
+  ShieldCheck, 
+  Users, 
+  Globe, 
+  Clock,
+  Sparkles,
+  CheckCircle2
+} from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function HomePage() {
   const router = useRouter();
+  const { t, language } = useLanguage();
   const [activeTab, setActiveTab] = useState<'booking' | 'pnr' | 'chart'>('booking');
 
   // Form states
-  const [sourceStation, setSourceStation] = useState('नई दिल्ली (NDLS)');
-  const [destStation, setDestStation] = useState('मुंबई सेंट्रल (MMCT)');
+  const [sourceStation, setSourceStation] = useState('New Delhi (NDLS)');
+  const [destStation, setDestStation] = useState('Mumbai Central (MMCT)');
   const [journeyDate, setJourneyDate] = useState('2026-10-26');
   const [travelClass, setTravelClass] = useState('ALL');
   const [quota, setQuota] = useState('GN');
   const [isDivyangjan, setIsDivyangjan] = useState(false);
   const [isFlexible, setIsFlexible] = useState(false);
   const [isBerthOnly, setIsBerthOnly] = useState(false);
+
+  // Update default station labels if language is Hindi
+  useEffect(() => {
+    if (language === 'hi') {
+      if (sourceStation === 'New Delhi (NDLS)') setSourceStation('नई दिल्ली (NDLS)');
+      if (destStation === 'Mumbai Central (MMCT)') setDestStation('मुंबई सेंट्रल (MMCT)');
+    } else if (language === 'en') {
+      if (sourceStation === 'नई दिल्ली (NDLS)') setSourceStation('New Delhi (NDLS)');
+      if (destStation === 'मुंबई सेंट्रल (MMCT)') setDestStation('Mumbai Central (MMCT)');
+    }
+  }, [language]);
 
   // PNR Tab state
   const [pnrInput, setPnrInput] = useState('');
@@ -54,264 +86,410 @@ export default function HomePage() {
   };
 
   return (
-    <div>
-      {/* Beta Notice Strip (Matching Screenshot) */}
-      <div style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', padding: '10px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '13px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ background: '#2563eb', color: '#fff', fontSize: '11px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px' }}>
-            NEW
-          </span>
-          <span style={{ color: '#1e40af', fontWeight: 600 }}>
-            भारतीय रेल / IRCTC 2026 AI पोर्टल में आपका स्वागत है। बोलकर या टाइप कर टिकट बुक करें।
+    <div className="landing-page-wrapper">
+      {/* Official Government Advisory Notice Strip */}
+      <div className="irctc-advisory-strip">
+        <div className="advisory-content">
+          <div className="advisory-badge">
+            <Sparkles size={12} />
+            <span>OFFICIAL</span>
+          </div>
+          <span className="advisory-text">
+            {t('portalWelcome')}
           </span>
         </div>
-        <Link href="/trains" style={{ background: '#213d77', color: '#fff', padding: '6px 14px', borderRadius: '4px', fontWeight: 700, fontSize: '12px' }}>
-          ➔ ट्रेन खोजें (Search Trains)
+        <Link href="/trains" className="advisory-link">
+          <span>{t('btnFindTrains')}</span>
+          <ArrowRight size={13} />
         </Link>
       </div>
 
-      {/* HERO SECTION WITH VANDE BHARAT & 3-TAB RESERVATION CARD */}
+      {/* HERO SECTION WITH RESIDENTIAL 3-TAB RESERVATION CARD & FORMAL HEADLINE */}
       <section className="irctc-hero-section">
-        <div className="reservation-card-container">
-          {/* Card Tabs Header */}
-          <div className="reservation-card-tabs">
-            <button
-              onClick={() => setActiveTab('booking')}
-              className={`tab-btn ${activeTab === 'booking' ? 'active' : ''}`}
-            >
-              <span>🚆</span>
-              <span>टिकट आरक्षण</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('pnr')}
-              className={`tab-btn ${activeTab === 'pnr' ? 'active' : ''}`}
-            >
-              <span>📋</span>
-              <span>पीएनआर स्थिति</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('chart')}
-              className={`tab-btn ${activeTab === 'chart' ? 'active' : ''}`}
-            >
-              <span>📊</span>
-              <span>चार्ट / वेकेंसी</span>
-            </button>
+        <div className="hero-stacked-container">
+          {/* Top: Hero Headline & Value Props */}
+          <div className="hero-brand-centered">
+            <div className="hero-trust-tag">
+              <ShieldCheck size={14} style={{ color: '#34d399' }} />
+              <span>{t('govTitle')}</span>
+            </div>
+
+            <h1 className="hero-headline">
+              {t('heroHeadline')}
+            </h1>
+
+            <p className="hero-subheadline">
+              {t('heroSubheadline')}
+            </p>
+
+            <div className="hero-features-chips">
+              <div className="chip-badge">
+                <Clock size={13} style={{ color: '#60a5fa' }} />
+                <span>Sub-15ms Telemetry</span>
+              </div>
+              <div className="chip-badge">
+                <Globe size={13} style={{ color: '#34d399' }} />
+                <span>7 Indic Languages</span>
+              </div>
+              <div className="chip-badge">
+                <Radio size={13} style={{ color: '#fbbf24' }} />
+                <span>RailRadar 2026 Live GPS</span>
+              </div>
+              <div className="chip-badge">
+                <CheckCircle2 size={13} style={{ color: '#a78bfa' }} />
+                <span>CRIS / IRCTC Verified</span>
+              </div>
+            </div>
           </div>
 
-          {/* TAB 1: BOOKING RESERVATION BODY */}
-          {activeTab === 'booking' && (
-            <div className="reservation-card-body">
-              <div className="reservation-title">
-                टिकट आरक्षण (Book Train Ticket)
-              </div>
+          {/* Bottom: 3-Tab Reservation Box centered below headline */}
+          <div className="reservation-card-container hero-card-centered">
+            {/* Card Tabs Header */}
+            <div className="reservation-card-tabs" role="tablist">
+              <button
+                type="button"
+                onClick={() => setActiveTab('booking')}
+                className={`tab-btn ${activeTab === 'booking' ? 'active' : ''}`}
+                role="tab"
+                aria-selected={activeTab === 'booking'}
+              >
+                <Train size={15} />
+                <span>{t('tabBooking')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('pnr')}
+                className={`tab-btn ${activeTab === 'pnr' ? 'active' : ''}`}
+                role="tab"
+                aria-selected={activeTab === 'pnr'}
+              >
+                <Search size={15} />
+                <span>{t('tabPnr')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('chart')}
+                className={`tab-btn ${activeTab === 'chart' ? 'active' : ''}`}
+                role="tab"
+                aria-selected={activeTab === 'chart'}
+              >
+                <BarChart3 size={15} />
+                <span>{t('tabChart')}</span>
+              </button>
+            </div>
 
-              {/* From & To Station Row */}
-              <div className="form-group-row">
-                <input
-                  type="text"
-                  placeholder="से (From Station)"
-                  value={sourceStation}
-                  onChange={(e) => setSourceStation(e.target.value)}
-                  className="station-input-box"
-                />
+            {/* TAB 1: BOOKING RESERVATION BODY */}
+            {activeTab === 'booking' && (
+              <div className="reservation-card-body">
+                <div className="reservation-title">
+                  {t('formTitle')}
+                </div>
+
+                {/* From & To Station Row */}
+                <div className="form-group-row">
+                  <div className="input-with-icon">
+                    <MapPin size={15} className="input-icon text-blue-600" />
+                    <input
+                      type="text"
+                      placeholder={t('fromPlaceholder')}
+                      value={sourceStation}
+                      onChange={(e) => setSourceStation(e.target.value)}
+                      className="station-input-box"
+                      aria-label={t('fromLabel')}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSwapStations}
+                    className="swap-btn"
+                    title={t('swapStations')}
+                    aria-label={t('swapStations')}
+                  >
+                    <ArrowLeftRight size={15} />
+                  </button>
+                  <div className="input-with-icon">
+                    <MapPin size={15} className="input-icon text-amber-600" />
+                    <input
+                      type="text"
+                      placeholder={t('toPlaceholder')}
+                      value={destStation}
+                      onChange={(e) => setDestStation(e.target.value)}
+                      className="station-input-box"
+                      aria-label={t('toLabel')}
+                    />
+                  </div>
+                </div>
+
+                {/* Date, Class & Quota 3-Column Row */}
+                <div className="form-grid-3">
+                  <div>
+                    <label className="form-label">
+                      {t('journeyDate')} *
+                    </label>
+                    <div className="input-with-icon">
+                      <Calendar size={15} className="input-icon" />
+                      <input
+                        type="date"
+                        value={journeyDate}
+                        onChange={(e) => setJourneyDate(e.target.value)}
+                        className="station-input-box"
+                        style={{ width: '100%' }}
+                        aria-label={t('journeyDate')}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="form-label">
+                      {t('travelClass')}
+                    </label>
+                    <select
+                      value={travelClass}
+                      onChange={(e) => setTravelClass(e.target.value)}
+                      className="form-select-box"
+                      aria-label={t('travelClass')}
+                    >
+                      <option value="ALL">{t('allClasses')}</option>
+                      <option value="1A">AC First Class (1A)</option>
+                      <option value="2A">AC 2 Tier (2A)</option>
+                      <option value="3A">AC 3 Tier (3A)</option>
+                      <option value="SL">Sleeper (SL)</option>
+                      <option value="CC">AC Chair Car (CC)</option>
+                      <option value="EC">Exec. Chair Car (EC)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="form-label">
+                      {t('quota')}
+                    </label>
+                    <select
+                      value={quota}
+                      onChange={(e) => setQuota(e.target.value)}
+                      className="form-select-box"
+                      aria-label={t('quota')}
+                    >
+                      <option value="GN">{t('quotaGeneral')}</option>
+                      <option value="TQ">{t('quotaTatkal')}</option>
+                      <option value="PT">{t('quotaPremiumTatkal')}</option>
+                      <option value="LD">{t('quotaLadies')}</option>
+                      <option value="HP">{t('quotaDivyangjan')}</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Concession Checkboxes */}
+                <div className="concession-checkboxes">
+                  <label className="concession-item">
+                    <input
+                      type="checkbox"
+                      checked={isDivyangjan}
+                      onChange={(e) => setIsDivyangjan(e.target.checked)}
+                    />
+                    <span>{t('concessionDivyangjan')}</span>
+                  </label>
+                  <label className="concession-item">
+                    <input
+                      type="checkbox"
+                      checked={isFlexible}
+                      onChange={(e) => setIsFlexible(e.target.checked)}
+                    />
+                    <span>{t('concessionFlexible')}</span>
+                  </label>
+                  <label className="concession-item">
+                    <input
+                      type="checkbox"
+                      checked={isBerthOnly}
+                      onChange={(e) => setIsBerthOnly(e.target.checked)}
+                    />
+                    <span>{t('concessionBerthOnly')}</span>
+                  </label>
+                </div>
+
+                {/* Orange CTA Button */}
                 <button
                   type="button"
-                  onClick={handleSwapStations}
-                  className="swap-btn"
-                  title="Swap Stations"
+                  onClick={handleFindTrains}
+                  className="find-trains-btn"
+                  id="btn-home-find-trains"
                 >
-                  ⇄
+                  <Search size={16} />
+                  <span>{t('btnFindTrains')}</span>
+                  <ArrowRight size={16} />
                 </button>
-                <input
-                  type="text"
-                  placeholder="तक (To Destination)"
-                  value={destStation}
-                  onChange={(e) => setDestStation(e.target.value)}
-                  className="station-input-box"
-                />
               </div>
+            )}
 
-              {/* Date & Class Row */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: '#64748b', fontWeight: 700, marginBottom: '4px' }}>
-                    यात्रा तिथि (Date of Journey) *
-                  </label>
+            {/* TAB 2: PNR STATUS BODY */}
+            {activeTab === 'pnr' && (
+              <div className="reservation-card-body">
+                <div className="reservation-title">
+                  {t('pnrTitle')}
+                </div>
+                <p className="tab-instruction-text">
+                  {t('pnrSubtitle')}
+                </p>
+                <form onSubmit={handlePNRSubmit}>
+                  <div className="input-with-icon" style={{ marginBottom: '14px' }}>
+                    <Search size={16} className="input-icon" />
+                    <input
+                      type="text"
+                      placeholder={t('pnrPlaceholder')}
+                      maxLength={10}
+                      value={pnrInput}
+                      onChange={(e) => setPnrInput(e.target.value)}
+                      className="station-input-box"
+                      style={{ width: '100%', fontSize: '15px', letterSpacing: '1px' }}
+                      aria-label="10-digit PNR"
+                    />
+                  </div>
+                  <button type="submit" className="find-trains-btn">
+                    <Search size={16} />
+                    <span>{t('btnCheckPnr')}</span>
+                    <ArrowRight size={16} />
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* TAB 3: CHART / VACANCY BODY */}
+            {activeTab === 'chart' && (
+              <div className="reservation-card-body">
+                <div className="reservation-title">
+                  {t('chartTitle')}
+                </div>
+                <p className="tab-instruction-text">
+                  {t('chartSubtitle')}
+                </p>
+                <div className="input-with-icon" style={{ marginBottom: '14px' }}>
+                  <Train size={16} className="input-icon" />
                   <input
-                    type="date"
-                    value={journeyDate}
-                    onChange={(e) => setJourneyDate(e.target.value)}
+                    type="text"
+                    placeholder={t('trainNumberPlaceholder')}
+                    defaultValue="12951"
                     className="station-input-box"
                     style={{ width: '100%' }}
+                    aria-label="Train number for vacancy"
                   />
                 </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: '#64748b', fontWeight: 700, marginBottom: '4px' }}>
-                    श्रेणी (Class)
-                  </label>
-                  <select
-                    value={travelClass}
-                    onChange={(e) => setTravelClass(e.target.value)}
-                    className="form-select-box"
-                  >
-                    <option value="ALL">सभी श्रेणियाँ (All Classes)</option>
-                    <option value="1A">AC First Class (1A)</option>
-                    <option value="2A">AC 2 Tier (2A)</option>
-                    <option value="3A">AC 3 Tier (3A)</option>
-                    <option value="SL">Sleeper (SL)</option>
-                    <option value="CC">AC Chair Car (CC)</option>
-                    <option value="EC">Exec. Chair Car (EC)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Quota Row */}
-              <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '11px', color: '#64748b', fontWeight: 700, marginBottom: '4px' }}>
-                  कोटा (Quota)
-                </label>
-                <select
-                  value={quota}
-                  onChange={(e) => setQuota(e.target.value)}
-                  className="form-select-box"
+                <button
+                  type="button"
+                  onClick={() => router.push('/trains?from=MMCT&to=NDLS')}
+                  className="find-trains-btn"
                 >
-                  <option value="GN">सामान्य (GENERAL)</option>
-                  <option value="TQ">तत्काल (TATKAL)</option>
-                  <option value="PT">प्रीमियम तत्काल (PREMIUM TATKAL)</option>
-                  <option value="LD">महिला (LADIES)</option>
-                  <option value="HP">दिव्यांगजन (DIVYANGJAN)</option>
-                </select>
-              </div>
-
-              {/* Concession Checkboxes */}
-              <div className="concession-checkboxes">
-                <label className="concession-item">
-                  <input
-                    type="checkbox"
-                    checked={isDivyangjan}
-                    onChange={(e) => setIsDivyangjan(e.target.checked)}
-                  />
-                  <span>दिव्यांगजन रियायत</span>
-                </label>
-                <label className="concession-item">
-                  <input
-                    type="checkbox"
-                    checked={isFlexible}
-                    onChange={(e) => setIsFlexible(e.target.checked)}
-                  />
-                  <span>फ्लेक्सिबल तिथि</span>
-                </label>
-                <label className="concession-item">
-                  <input
-                    type="checkbox"
-                    checked={isBerthOnly}
-                    onChange={(e) => setIsBerthOnly(e.target.checked)}
-                  />
-                  <span>उपलब्ध बर्थ वाली ट्रेन</span>
-                </label>
-              </div>
-
-              {/* Orange CTA Button */}
-              <button
-                type="button"
-                onClick={handleFindTrains}
-                className="find-trains-btn"
-              >
-                ट्रेन खोजें (Find Trains) ➔
-              </button>
-            </div>
-          )}
-
-          {/* TAB 2: PNR STATUS BODY */}
-          {activeTab === 'pnr' && (
-            <div className="reservation-card-body">
-              <div className="reservation-title">
-                10-अंक PNR स्थिति जांचें (PNR Enquiry)
-              </div>
-              <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px', textAlign: 'center' }}>
-                अपना 10-अंक PNR नंबर दर्ज करें और तत्काल चार्ट स्थिति व कन्फर्मेशन संभावना देखें।
-              </p>
-              <form onSubmit={handlePNRSubmit}>
-                <input
-                  type="text"
-                  placeholder="उदा. 4521896325 (10-Digit PNR)"
-                  maxLength={10}
-                  value={pnrInput}
-                  onChange={(e) => setPnrInput(e.target.value)}
-                  className="station-input-box"
-                  style={{ width: '100%', marginBottom: '14px', fontSize: '16px', letterSpacing: '1px' }}
-                />
-                <button type="submit" className="find-trains-btn">
-                  पीएनआर स्थिति देखें ➔
+                  <BarChart3 size={16} />
+                  <span>{t('btnViewVacancy')}</span>
+                  <ArrowRight size={16} />
                 </button>
-              </form>
-            </div>
-          )}
-
-          {/* TAB 3: CHART / VACANCY BODY */}
-          {activeTab === 'chart' && (
-            <div className="reservation-card-body">
-              <div className="reservation-title">
-                चार्ट / वेकेंसी (Online Reservation Chart)
               </div>
-              <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px', textAlign: 'center' }}>
-                ट्रेन संख्या व बोर्डिंग स्टेशन दर्ज कर बची हुई खाली सीटें देखें।
-              </p>
-              <input
-                type="text"
-                placeholder="ट्रेन संख्या (उदा. 12951)"
-                defaultValue="12951"
-                className="station-input-box"
-                style={{ width: '100%', marginBottom: '14px' }}
-              />
-              <button
-                type="button"
-                onClick={() => router.push('/trains?from=MMCT&to=NDLS')}
-                className="find-trains-btn"
-              >
-                वेकेंसी देखें ➔
-              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS SUMMARY RIBBON */}
+      <section className="irctc-stats-section">
+        <div className="stats-container">
+          <div className="stat-card">
+            <div className="stat-icon-wrapper bg-blue-50 text-blue-700">
+              <Users size={22} />
             </div>
-          )}
+            <div>
+              <div className="stat-number">{t('statPassengers')}</div>
+              <div className="stat-label">{t('statPassengersLabel')}</div>
+            </div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper bg-emerald-50 text-emerald-700">
+              <Train size={22} />
+            </div>
+            <div>
+              <div className="stat-number">{t('statTrains')}</div>
+              <div className="stat-label">{t('statTrainsLabel')}</div>
+            </div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper bg-purple-50 text-purple-700">
+              <Globe size={22} />
+            </div>
+            <div>
+              <div className="stat-number">{t('statLanguages')}</div>
+              <div className="stat-label">{t('statLanguagesLabel')}</div>
+            </div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper bg-amber-50 text-amber-700">
+              <ShieldCheck size={22} />
+            </div>
+            <div>
+              <div className="stat-number">{t('statSecurity')}</div>
+              <div className="stat-label">{t('statSecurityLabel')}</div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* QUICK HIGHLIGHTS / FEATURE TILES */}
-      <section style={{ maxWidth: '1200px', margin: '32px auto', padding: '0 24px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+      <section className="irctc-features-section">
+        <div className="features-grid">
           {/* Card 1 */}
-          <Link href="/live" className="irctc-card" style={{ display: 'block', transition: 'transform 0.2s' }}>
-            <div style={{ fontSize: '24px', marginBottom: '8px' }}>🛰️</div>
-            <div style={{ fontSize: '16px', fontWeight: 800, color: '#213d77' }}>लाइव GPS ट्रेन रनिंग</div>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
-              RailRadar 2026 लाइव उपग्रह टेलीमेट्री से ट्रेन का स्थान व देरी मिनटों में जानें।
+          <Link href="/live" className="irctc-feature-tile">
+            <div className="tile-icon-box text-blue-600">
+              <Radio size={24} />
+            </div>
+            <div className="tile-title">{t('featureLiveGpsTitle')}</div>
+            <div className="tile-desc">
+              {t('featureLiveGpsDesc')}
+            </div>
+            <div className="tile-action">
+              <span>{t('navLive')}</span>
+              <ArrowRight size={13} />
             </div>
           </Link>
 
           {/* Card 2 */}
-          <Link href="/pnr" className="irctc-card" style={{ display: 'block', transition: 'transform 0.2s' }}>
-            <div style={{ fontSize: '24px', marginBottom: '8px' }}>📋</div>
-            <div style={{ fontSize: '16px', fontWeight: 800, color: '#213d77' }}>PNR कन्फर्मेशन प्रिडिक्टर</div>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
-              मशीन लर्निंग मॉडल द्वारा वेटिंग लिस्ट (WL) व RAC टिकट के कन्फर्म होने की सटीक संभावना।
+          <Link href="/pnr" className="irctc-feature-tile">
+            <div className="tile-icon-box text-emerald-600">
+              <ClipboardList size={24} />
+            </div>
+            <div className="tile-title">{t('featurePnrTitle')}</div>
+            <div className="tile-desc">
+              {t('featurePnrDesc')}
+            </div>
+            <div className="tile-action">
+              <span>{t('navPnr')}</span>
+              <ArrowRight size={13} />
             </div>
           </Link>
 
           {/* Card 3 */}
-          <Link href="/stations" className="irctc-card" style={{ display: 'block', transition: 'transform 0.2s' }}>
-            <div style={{ fontSize: '24px', marginBottom: '8px' }}>🚉</div>
-            <div style={{ fontSize: '16px', fontWeight: 800, color: '#213d77' }}>स्टेशन लाइव प्रस्थान बोर्ड</div>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
-              नई दिल्ली, मुंबई व अन्य स्टेशनों पर अगले 4 घंटे में आने-जाने वाली सभी गाड़ियां।
+          <Link href="/stations" className="irctc-feature-tile">
+            <div className="tile-icon-box text-amber-600">
+              <Landmark size={24} />
+            </div>
+            <div className="tile-title">{t('featureStationBoardTitle')}</div>
+            <div className="tile-desc">
+              {t('featureStationBoardDesc')}
+            </div>
+            <div className="tile-action">
+              <span>{t('navStations')}</span>
+              <ArrowRight size={13} />
             </div>
           </Link>
 
           {/* Card 4 */}
-          <Link href="/bookings" className="irctc-card" style={{ display: 'block', transition: 'transform 0.2s' }}>
-            <div style={{ fontSize: '24px', marginBottom: '8px' }}>🎫</div>
-            <div style={{ fontSize: '16px', fontWeight: 800, color: '#213d77' }}>ई-टिकट डाउनलोड (ERS)</div>
-            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
-              आधिकारिक क्यूआर कोड युक्त इलेक्ट्रॉनिक रिजर्वेशन स्लिप देखें व प्रिंट करें।
+          <Link href="/bookings" className="irctc-feature-tile">
+            <div className="tile-icon-box text-purple-600">
+              <Ticket size={24} />
+            </div>
+            <div className="tile-title">{t('featureErsTitle')}</div>
+            <div className="tile-desc">
+              {t('featureErsDesc')}
+            </div>
+            <div className="tile-action">
+              <span>{t('navBookings')}</span>
+              <ArrowRight size={13} />
             </div>
           </Link>
         </div>

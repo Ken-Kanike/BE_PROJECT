@@ -1,4 +1,5 @@
 import React from 'react';
+import { Calendar, Clock, ArrowRight } from 'lucide-react';
 
 interface TrainItem {
   train_number: string;
@@ -27,11 +28,12 @@ export const TrainSearchCard: React.FC<TrainSearchCardProps> = ({ data }) => {
         <div>
           <span className="card-tag">Route Search</span>
           <div className="card-title">
-            {data.source_station} ➔ {data.destination_station}
+            {data.source_station} to {data.destination_station}
           </div>
         </div>
-        <div style={{ fontSize: '11px', color: '#94a3b8', background: 'rgba(0,0,0,0.4)', padding: '4px 10px', borderRadius: '8px' }}>
-          📅 {data.journey_date}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: '#94a3b8', background: 'rgba(0,0,0,0.4)', padding: '4px 10px', borderRadius: '8px' }}>
+          <Calendar size={12} />
+          <span>{data.journey_date}</span>
         </div>
       </div>
 
@@ -45,10 +47,11 @@ export const TrainSearchCard: React.FC<TrainSearchCardProps> = ({ data }) => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>
                 <span style={{ color: '#ffffff', fontWeight: 600 }}>{t.departure_time}</span>
-                <span>➔</span>
+                <ArrowRight size={11} />
                 <span style={{ color: '#ffffff', fontWeight: 600 }}>{t.arrival_time}</span>
-                <span style={{ background: 'rgba(255,255,255,0.06)', padding: '2px 6px', borderRadius: '4px' }}>
-                  ⏱️ {t.duration}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'rgba(255,255,255,0.06)', padding: '2px 6px', borderRadius: '4px' }}>
+                  <Clock size={11} />
+                  <span>{t.duration}</span>
                 </span>
               </div>
             </div>
@@ -58,12 +61,13 @@ export const TrainSearchCard: React.FC<TrainSearchCardProps> = ({ data }) => {
                 <span key={cIdx} className="class-pill">{cls}</span>
               ))}
               <a
-                href={`https://www.irctc.co.in/nget/booking?trainNo=${t.train_number}&source=${data.source_station}&destination=${data.destination_station}&journeyDate=${data.journey_date}`}
+                href={`https://www.irctc.co.in/nget/booking/train-list?src=${data.source_station}&dst=${data.destination_station}&date=${data.journey_date}`}
                 target="_blank"
                 rel="noreferrer"
-                className="book-btn-sm"
+                className="select-train-btn"
               >
-                Book
+                <span>Select</span>
+                <ArrowRight size={11} />
               </a>
             </div>
           </div>

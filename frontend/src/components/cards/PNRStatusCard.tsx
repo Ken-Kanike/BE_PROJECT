@@ -1,4 +1,5 @@
 import React from 'react';
+import { CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 
 interface Passenger {
   passenger_number: number;
@@ -31,8 +32,11 @@ export const PNRStatusCard: React.FC<PNRStatusCardProps> = ({ data }) => {
         <div>
           <span className="card-tag">PNR Enquiry</span>
           <div className="card-title">#{data.pnr_number}</div>
-          <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
-            {data.train_number} - {data.train_name} ({data.source_station} ➔ {data.destination_station})
+          <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span>{data.train_number} - {data.train_name}</span>
+            <span>({data.source_station}</span>
+            <ArrowRight size={11} />
+            <span>{data.destination_station})</span>
           </div>
         </div>
 
@@ -41,8 +45,9 @@ export const PNRStatusCard: React.FC<PNRStatusCardProps> = ({ data }) => {
             {data.chart_status}
           </div>
           {data.confirmation_probability && (
-            <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, marginTop: '3px' }}>
-              Confirm: {data.confirmation_probability}
+            <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, marginTop: '3px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
+              <CheckCircle2 size={11} />
+              <span>Confirm: {data.confirmation_probability}</span>
             </div>
           )}
         </div>
@@ -59,19 +64,31 @@ export const PNRStatusCard: React.FC<PNRStatusCardProps> = ({ data }) => {
               background: 'rgba(7, 12, 22, 0.6)',
               padding: '8px 12px',
               borderRadius: '8px',
-              border: '1px solid rgba(255,255,255,0.05)',
+              border: '1px solid rgba(255,255,255,0.06)',
               fontSize: '12px'
             }}
           >
-            <span style={{ color: '#cbd5e1' }}>Passenger {p.passenger_number}</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '11px', color: '#64748b' }}>Booked: {p.booking_status}</span>
-              <span style={{ fontWeight: 800, color: '#34d399', background: 'rgba(16,185,129,0.1)', padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(16,185,129,0.3)' }}>
-                {p.current_status}
-              </span>
+            <div>
+              <span style={{ color: '#94a3b8', marginRight: '6px', fontWeight: 600 }}>Passenger {p.passenger_number}</span>
+              <span style={{ color: '#38bdf8', fontWeight: 700 }}>{p.current_status}</span>
+            </div>
+
+            <div style={{ textAlign: 'right' }}>
+              {p.coach ? (
+                <span style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '2px 8px', borderRadius: '4px', fontWeight: 800 }}>
+                  Coach {p.coach} / Berth {p.berth} ({p.berth_type || 'LB'})
+                </span>
+              ) : (
+                <span style={{ color: '#fbbf24', fontSize: '11px' }}>WL - Seat Allotted on Chart</span>
+              )}
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="card-footer">
+        <span>Class: {data.travel_class}</span>
+        <span>Date: {data.journey_date}</span>
       </div>
     </div>
   );
